@@ -1,74 +1,76 @@
+"use client";
 import Link from "next/link";
-import React, { useEffect } from "react";
+import React from "react";
 import { LuInstagram, LuFacebook, LuGithub, LuLinkedin } from "react-icons/lu";
 import { FaMinus, FaXmark, FaRegFilePdf } from "react-icons/fa6";
 import { FaRegWindowRestore } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
-import { motion, stagger, useAnimate } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Button from "../ui/Button";
 
-export default function Hero() {
-  const [scope, animate] = useAnimate();
+const container: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 },
+  },
+};
 
-  const animateHeroSection = async () => {
-    await animate("#hero-code-section", { borderWidth: 2 }, { duration: 0.1 });
-    await animate("#hero-window-icons", { opacity: 1 }, { duration: 0 });
-    await animate(
-      "#hero-code div",
-      { opacity: 1 },
-      { duration: 0.05, delay: stagger(0.05) }
-    );
-    await animate("#hero-intro span", { opacity: 1 }, { delay: stagger(0.1) });
-    await animate("#hero-socials div", { opacity: 1 }, { delay: stagger(0.1) });
-    await animate("#hero-buttons div", { opacity: 1 }, { delay: stagger(0.1) });
-  };
-  useEffect(() => {
-    animateHeroSection();
-  }, []);
+const item: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 },
+};
+
+export default function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+  const initial = prefersReducedMotion ? "visible" : "hidden";
+
   return (
-    <div
-      ref={scope}
-      className="flex flex-col-reverse lg:h-[calc(100vh-112px)] lg:max-h-[800px] lg:flex-row gap-0 lg:gap-32">
-      <div className="flex flex-col gap-6 w-full lg:w-[37%] font-bold text-offWhite h-full justify-center">
+    <div className="flex flex-col-reverse lg:h-[calc(100vh-112px)] lg:max-h-[800px] lg:flex-row gap-0 lg:gap-32">
+      <motion.div
+        variants={container}
+        initial={initial}
+        animate="visible"
+        className="flex flex-col gap-6 w-full lg:w-[37%] font-bold text-offWhite h-full justify-center">
         <div className="flex flex-col gap-2 text-3xl lg:text-5xl">
-          <div id="hero-intro" className="leading-tight">
-            <motion.span initial={{ opacity: 0 }}>Hi,</motion.span> <br />
-            <motion.span initial={{ opacity: 0 }}>I am</motion.span>{" "}
-            <motion.span initial={{ opacity: 0 }} className="text-green">
+          <div className="leading-tight">
+            <motion.span variants={item}>Hi,</motion.span> <br />
+            <motion.span variants={item}>I am</motion.span>{" "}
+            <motion.span variants={item} className="text-green">
               Bijen Gurung,
             </motion.span>
             <br />
-            <motion.span initial={{ opacity: 0 }}>
-              a professional
-            </motion.span>{" "}
-            <br />
-            <motion.span initial={{ opacity: 0 }} className="text-orange-400">
+            <motion.span variants={item}>a professional</motion.span> <br />
+            <motion.span variants={item} className="text-orange-400">
               Full-Stack Developer
             </motion.span>
           </div>
         </div>
-        <div id="hero-socials" className="flex gap-2 lg:gap-10">
-          {socials.map((item) => (
+        <div className="flex gap-2 lg:gap-10">
+          {socials.map((social) => (
             <motion.div
-              key={item.id}
-              initial={{ opacity: 0 }}
+              key={social.id}
+              variants={item}
               className="text-2xl lg:text-3xl hover:text-navy hover:bg-offWhite p-3 rounded-full transition-colors duration-100">
-              <Link href={item.link} target="_blank">
-                <p className="sr-only">{item.id}</p>
-                {item.icon}
+              <Link
+                href={social.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit my ${social.id} profile`}>
+                {social.icon}
               </Link>
             </motion.div>
           ))}
         </div>
-        <div id="hero-buttons" className="flex gap-6 lg:gap-10">
-          <motion.div initial={{ opacity: 0 }}>
+        <div className="flex gap-6 lg:gap-10">
+          <motion.div variants={item}>
             <Button
-              link="mailto:bijeng695@gmailcom"
+              link="mailto:bijeng695@gmail.com"
               name="contact me"
               icon={<MdOutlineEmail className="text-xl" />}
             />
           </motion.div>
-          <motion.div initial={{ opacity: 0 }}>
+          <motion.div variants={item}>
             <Button
               link="/resume.pdf"
               name="resume"
@@ -76,39 +78,41 @@ export default function Hero() {
             />
           </motion.div>
         </div>
-      </div>
+      </motion.div>
       <div className="w-full lg:w-1 lg:flex-grow pt-10 pb-16">
         <motion.div
-          id="hero-code-section"
-          initial={{ borderWidth: 0 }}
+          initial={prefersReducedMotion ? { borderWidth: 2 } : { borderWidth: 0 }}
+          animate={{ borderWidth: 2 }}
+          transition={{ duration: 0.1 }}
           className="border-2 border-green rounded-lg w-full lg:h-full flex flex-col">
           <motion.div
-            id="hero-window-icons"
-            initial={{ opacity: 0 }}
+            initial={initial}
+            animate="visible"
+            variants={item}
             className="h-8 lg:h-14 border-b-2 border-green w-full flex items-center justify-end gap-6 pr-6 text-slate">
-            {windowIcons.map((item) => (
-              <div key={item.id}>{item.icon}</div>
+            {windowIcons.map((windowIcon) => (
+              <div key={windowIcon.id}>{windowIcon.icon}</div>
             ))}
           </motion.div>
           <div className="px-6 py-6 lg:py-0 lg:h-1 lg:flex-grow flex items-center">
-            <code
-              id="hero-code"
+            <motion.code
+              variants={container}
+              initial={initial}
+              animate="visible"
               className="font-mono text-xs md:text-sm lg:text-base">
-              <motion.div initial={{ opacity: 0 }} className="blink">
+              <motion.div variants={item} className="blink">
                 <span className="mr-2 text-pink-500">const</span>
                 <span className="mr-2 text-white">coder</span>
                 <span className="mr-2 text-pink-500">=</span>
                 <span className="text-gray-400">{"{"}</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-4 lg:ml-8 mr-2 text-white">name:</span>
                 <span className="text-gray-400">{`'`}</span>
                 <span className="text-amber-300">Bijen Gurung</span>
                 <span className="text-gray-400">{`',`}</span>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0 }}
-                className="ml-4 lg:ml-8 mr-2">
+              <motion.div variants={item} className="ml-4 lg:ml-8 mr-2">
                 <span className=" text-white">skills:</span>
                 <span className="text-gray-400">{`['`}</span>
                 <span className="text-amber-300">React</span>
@@ -130,64 +134,64 @@ export default function Hero() {
                 <span className="text-amber-300">Python</span>
                 <span className="text-gray-400">{"'],"}</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-4 lg:ml-8 mr-2 text-white">
                   hardWorker:
                 </span>
                 <span className="text-orange-400">true</span>
                 <span className="text-gray-400">,</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-4 lg:ml-8 mr-2 text-white">
                   quickLearner:
                 </span>
                 <span className="text-orange-400">true</span>
                 <span className="text-gray-400">,</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-4 lg:ml-8 mr-2 text-white">
                   problemSolver:
                 </span>
                 <span className="text-orange-400">true</span>
                 <span className="text-gray-400">,</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-4 lg:ml-8 mr-2 text-green">hireable:</span>
                 <span className="text-orange-400">function</span>
                 <span className="text-gray-400">{"() {"}</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-8 lg:ml-16 mr-2 text-orange-400">
                   return
                 </span>
                 <span className="text-gray-400">{`(`}</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
                 <span className="mr-2 text-white">hardWorker</span>
                 <span className="text-amber-300">&amp;&amp;</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
                 <span className="mr-2 text-white">problemSolver</span>
                 <span className="text-amber-300">&amp;&amp;</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
                 <span className="mr-2 text-white">skills.length</span>
                 <span className="mr-2 text-amber-300">&gt;=</span>
                 <span className="text-orange-400">5</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-8 lg:ml-16 mr-2 text-gray-400">{`);`}</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="ml-4 lg:ml-8 text-gray-400">{`};`}</span>
               </motion.div>
-              <motion.div initial={{ opacity: 0 }}>
+              <motion.div variants={item}>
                 <span className="text-gray-400">{`};`}</span>
               </motion.div>
-            </code>
+            </motion.code>
           </div>
         </motion.div>
       </div>

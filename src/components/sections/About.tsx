@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import React from "react";
 import Title from "../ui/Title";
@@ -36,6 +37,7 @@ export default function About() {
               <Link
                 href={"https://itsansaar.com.np"}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="text-green">
                 I.T. Sansaar
               </Link>
@@ -57,7 +59,7 @@ export default function About() {
               src={"/bijen-headshot.webp"}
               width={350}
               height={350}
-              alt="bijen's image"
+              alt="Bijen Gurung headshot"
             />
           </div>
         </div>

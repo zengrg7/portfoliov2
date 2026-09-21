@@ -1,8 +1,9 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { RxExternalLink } from "react-icons/rx";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function ProjectCard({
   name,
@@ -19,13 +20,16 @@ export default function ProjectCard({
   link: string;
   index: number;
 }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className="relative flex even:flex-row-reverse w-full 2xl:w-4/5 ">
       <motion.div
-        initial={{
-          x: index % 2 === 0 ? -200 : 200,
-          opacity: 0,
-        }}
+        initial={
+          prefersReducedMotion
+            ? { opacity: 0 }
+            : { x: index % 2 === 0 ? -200 : 200, opacity: 0 }
+        }
         whileInView={{
           x: 0,
           opacity: 1,
@@ -36,7 +40,7 @@ export default function ProjectCard({
          hover:cursor-pointer z-10">
         <Image
           src={image}
-          alt={name}
+          alt={`${name} project screenshot`}
           width={639}
           height={355}
           className=" w-full h-full rounded-lg grayscale mix-blend-multiply object-cover
@@ -44,7 +48,11 @@ export default function ProjectCard({
         />
       </motion.div>
       <motion.div
-        initial={{ x: index % 2 === 1 ? -300 : 300, opacity: 0 }}
+        initial={
+          prefersReducedMotion
+            ? { opacity: 0 }
+            : { x: index % 2 === 1 ? -300 : 300, opacity: 0 }
+        }
         whileInView={{ x: 0, opacity: 1, transition: { duration: 0.5 } }}
         viewport={{ margin: "-100px 0px 0px 0px", once: true }}
         className={`z-20 flex flex-col gap-6 justify-center lg:bg-transparent bg-[#0a192fef] p-6 lg:p-0 text-lightSlate
@@ -56,8 +64,8 @@ export default function ProjectCard({
         <Link
           href={link}
           target="_blank"
+          rel="noopener noreferrer"
           className="text-2xl text-offWhite font-semibold hover:text-green">
-          <p className="sr-only">{name}</p>
           {name}
         </Link>
         <p
@@ -73,8 +81,12 @@ export default function ProjectCard({
             </p>
           ))}
         </div>
-        <Link className="w-fit" href={link} target="_blank">
-          <p className="sr-only">{link}</p>
+        <Link
+          className="w-fit"
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${name} live site`}>
           <RxExternalLink className="text-2xl hover:text-green" />
         </Link>
       </motion.div>

@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 
 export default function EducationCard({
@@ -12,7 +13,7 @@ export default function EducationCard({
   degree: string;
   institution: string;
   course?: string;
-  icon: any;
+  icon: ReactNode;
 }) {
   return (
     <motion.div

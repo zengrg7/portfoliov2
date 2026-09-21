@@ -1,7 +1,8 @@
+"use client";
 import React from "react";
 import SkillCard from "../ui/SkillCard";
 import TitleTwo from "../ui/TitleTwo";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function Skills() {
   const mySkills = [
@@ -20,10 +21,12 @@ export default function Skills() {
     { name: "Tailwind", icon: "/tailwind.png" },
     { name: "Bootstrap", icon: "/bootstrap.png" },
   ];
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
       id="skills"
-      initial={{ opacity: 0, scale: 0.5 }}
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
       whileInView={{
         opacity: 1,
         scale: 1,

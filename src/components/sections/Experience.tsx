@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from "react";
 import TitleTwo from "../ui/TitleTwo";
 import { motion, useAnimate } from "framer-motion";

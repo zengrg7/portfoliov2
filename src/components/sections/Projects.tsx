@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import TitleTwo from "../ui/TitleTwo";
 import ProjectCard from "../ui/ProjectCard";
