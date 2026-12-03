@@ -1,23 +1,37 @@
-import About from "@/components/sections/About";
-import Contact from "@/components/sections/Contact";
-import Education from "@/components/sections/Education";
-import Experience from "@/components/sections/Experience";
-import Footer from "@/components/sections/Footer";
-import Hero from "@/components/sections/Hero";
-import Projects from "@/components/sections/Projects";
-import Skills from "@/components/sections/Skills";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { About } from "@/components/sections/About";
+import { Certifications } from "@/components/sections/Certifications";
+import { Contact } from "@/components/sections/Contact";
+import { Education } from "@/components/sections/Education";
+import { Experience } from "@/components/sections/Experience";
+import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
+import { profilePageJsonLd, toJsonLdScript } from "@/lib/structured-data";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="my-container flex flex-col gap-10 lg:gap-20">
-      <Hero />
-      <About />
-      <Skills />
-      <Education />
-      <Experience />
-      <Projects />
-      <Contact />
-      <Footer />
-    </main>
+    // The wrapper is the size container for cqi units and clips the full-bleed glows.
+    <div className="@container relative isolate min-h-dvh overflow-x-clip">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(profilePageJsonLd()) }} />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main" className="[counter-reset:section]">
+        <Hero />
+        <div className="glows mx-auto max-w-[1280px] px-[clamp(16px,4cqi,48px)]">
+          <About />
+          <Experience />
+          <Certifications />
+          <Projects />
+          <Skills />
+          <Education />
+          <Contact />
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

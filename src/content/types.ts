@@ -1,0 +1,104 @@
+import type { StaticImageData } from "next/image";
+
+/** A link to an external profile or page. */
+export interface SocialLink {
+  label: string;
+  /** Visible text, for example a handle. */
+  text: string;
+  href: string;
+}
+
+export interface Site {
+  name: string;
+  givenName: string;
+  familyName: string;
+  jobTitle: string;
+  /** Canonical production origin, no trailing slash. */
+  url: string;
+  title: string;
+  description: string;
+  keywords: string[];
+  locale: string;
+  email: string;
+  location: { label: string; timezone: string; country: string };
+  resume: { href: string; fileName: string };
+  github: SocialLink;
+  linkedin: SocialLink;
+  credly: SocialLink;
+  /** Every public profile, used for schema.org sameAs. */
+  sameAs: string[];
+}
+
+export interface NavItem {
+  label: string;
+  href: `#${string}`;
+}
+
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+export interface Profile {
+  eyebrow: string;
+  availability: string | null;
+  tagline: { before: string; highlight: string; after: string };
+  portrait: { src: StaticImageData; alt: string };
+  stats: Stat[];
+  about: { since: string; lead: string; body: string };
+}
+
+export interface Role {
+  title: string;
+  dates: string;
+  current?: boolean;
+  highlights: string[];
+}
+
+export interface Job {
+  company: string;
+  meta: string;
+  roles: Role[];
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  issued: string;
+  expires: string;
+  /** ISO date, used for structured data. */
+  issuedISO: string;
+  url: string;
+  badge: StaticImageData;
+  description: string;
+  skills: string[];
+}
+
+export interface FeaturedProject {
+  name: string;
+  category: string;
+  description: string;
+  summary: string;
+  stack: string[];
+  url: string;
+  image: StaticImageData;
+}
+
+export interface MoreProject {
+  name: string;
+  kind: string;
+  description: string;
+  url: string;
+  image: StaticImageData;
+}
+
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}
+
+export interface EducationEntry {
+  years: string;
+  degree: string;
+  school: string;
+}

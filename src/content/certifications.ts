@@ -1,0 +1,44 @@
+import architectBadge from "@/assets/certifications/claude-certified-architect.png";
+import developerBadge from "@/assets/certifications/claude-certified-developer.png";
+import type { Certification } from "./types";
+
+export const certifications: Certification[] = [
+  {
+    name: "Claude Certified Architect – Foundations",
+    issuer: "Anthropic",
+    issued: "Nov 2026",
+    expires: "Nov 2027",
+    issuedISO: "2026-11",
+    url: "https://www.credly.com/badges/adaeba29-9f33-4976-ac45-bc262064963c",
+    badge: architectBadge,
+    description:
+      "Designing and building production-grade applications with Claude using Claude Code, the Claude Agent SDK, the Claude API and MCP.",
+    skills: [
+      "AI system design",
+      "Claude Agent SDK",
+      "Multi-agent orchestration",
+      "Tool and MCP design",
+      "Context management",
+      "Prompt engineering",
+    ],
+  },
+  {
+    name: "Claude Certified Developer – Foundations",
+    issuer: "Anthropic",
+    issued: "Sep 2026",
+    expires: "Sep 2027",
+    issuedISO: "2026-09",
+    url: "https://www.credly.com/badges/bf4a1552-1e4b-4b56-a731-00e1861d65f3",
+    badge: developerBadge,
+    description:
+      "Building, integrating and shipping production applications and agents on Claude with the Claude API, Claude Code, custom tools and MCP servers.",
+    skills: [
+      "Agent development",
+      "Claude API integration",
+      "MCP server development",
+      "Context engineering",
+      "Eval and debugging",
+      "Application security",
+    ],
+  },
+];

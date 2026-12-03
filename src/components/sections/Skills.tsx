@@ -1,50 +1,29 @@
-"use client";
-import React from "react";
-import SkillCard from "../ui/SkillCard";
-import TitleTwo from "../ui/TitleTwo";
-import { motion, useReducedMotion } from "framer-motion";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { skills } from "@/content/skills";
 
-export default function Skills() {
-  const mySkills = [
-    { name: "Next.js", icon: "/nextJS.png" },
-    { name: "React", icon: "/react.png" },
-    // { name: "AWS", icon: "/aws.png" },
-    { name: "JavaScript", icon: "/javascript.png" },
-    { name: "TypeScript", icon: "/typescript.png" },
-    { name: "HTML", icon: "/html.png" },
-    { name: "CSS", icon: "/css.png" },
-    // { name: "Figma", icon: "/figma.png" },
-    // { name: "Firebase", icon: "/firebase.png" },
-    { name: "MongoDB", icon: "/mongoDB.png" },
-    { name: "Git", icon: "/git.png" },
-    { name: "Material UI", icon: "/materialui.png" },
-    { name: "Tailwind", icon: "/tailwind.png" },
-    { name: "Bootstrap", icon: "/bootstrap.png" },
-  ];
-  const prefersReducedMotion = useReducedMotion();
-
+export function Skills() {
   return (
-    <motion.div
-      id="skills"
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
-      whileInView={{
-        opacity: 1,
-        scale: 1,
-        transition: {
-          type: "spring",
-          stiffness: 100,
-          duration: 0.5,
-          ease: "backInOut",
-        },
-      }}
-      viewport={{ margin: "-100px 0px 0px 0px", once: true }}
-      className="flex flex-col gap-10 lg:gap-20 items-center pt-10 lg:pt-20">
-      <TitleTwo name="My Expertise" />
-      <div className="flex gap-10 items-center justify-center overflow-hidden flex-wrap">
-        {mySkills.map((skill) => (
-          <SkillCard key={skill.name} name={skill.name} icon={skill.icon} />
+    <section id="skills" aria-labelledby="skills-h" className="flex flex-col gap-8 pt-[clamp(72px,9cqi,128px)]">
+      <SectionHeading id="skills-h" label={`${skills.length} areas`} title="Skills" />
+      <dl className="m-0 grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-4">
+        {skills.map((group) => (
+          <div
+            key={group.group}
+            className="reveal flex flex-col gap-3 rounded-md border border-line bg-surface px-6 py-5 shadow-sm"
+          >
+            <dt className="text-xs font-semibold tracking-[0.12em] text-muted uppercase">{group.group}</dt>
+            <dd className="m-0">
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {group.items.map((item) => (
+                  <li key={item} className="rounded-sm bg-surface-2 px-2.5 py-1 text-sm font-medium">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
         ))}
-      </div>
-    </motion.div>
+      </dl>
+    </section>
   );
 }

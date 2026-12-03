@@ -1,228 +1,105 @@
-"use client";
-import Link from "next/link";
-import React from "react";
-import { LuInstagram, LuFacebook, LuGithub, LuLinkedin } from "react-icons/lu";
-import { FaMinus, FaXmark, FaRegFilePdf } from "react-icons/fa6";
-import { FaRegWindowRestore } from "react-icons/fa";
-import { MdOutlineEmail } from "react-icons/md";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import Button from "../ui/Button";
+import Image from "next/image";
+import { ArrowRight } from "@/components/ui/icons";
+import { certifications } from "@/content/certifications";
+import { profile } from "@/content/profile";
+import { site } from "@/content/site";
 
-const container: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-};
-
-export default function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-  const initial = prefersReducedMotion ? "visible" : "hidden";
-
+export function Hero() {
+  const { tagline } = profile;
   return (
-    <div className="flex flex-col-reverse lg:h-[calc(100vh-112px)] lg:max-h-[800px] lg:flex-row gap-0 lg:gap-32">
-      <motion.div
-        variants={container}
-        initial={initial}
-        animate="visible"
-        className="flex flex-col gap-6 w-full lg:w-[37%] font-bold text-offWhite h-full justify-center">
-        <div className="flex flex-col gap-2 text-3xl lg:text-5xl">
-          <div className="leading-tight">
-            <motion.span variants={item}>Hi,</motion.span> <br />
-            <motion.span variants={item}>I am</motion.span>{" "}
-            <motion.span variants={item} className="text-green">
-              Bijen Gurung,
-            </motion.span>
-            <br />
-            <motion.span variants={item}>a professional</motion.span> <br />
-            <motion.span variants={item} className="text-orange-400">
-              Full-Stack Developer
-            </motion.span>
+    <section id="top" className="hero" aria-labelledby="hero-name">
+      <div className="relative mx-auto flex max-w-[1280px] flex-col gap-[clamp(40px,5cqi,72px)] px-[clamp(16px,4cqi,48px)] pt-[clamp(48px,7cqi,112px)] pb-[clamp(32px,4cqi,56px)]">
+        <div className="flex flex-wrap items-center gap-x-[clamp(40px,6cqi,96px)] gap-y-12">
+          <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[clamp(20px,3cqi,32px)]">
+            <div className="rise rise-1 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <p className="eyebrow-rule m-0 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
+                {profile.eyebrow}
+              </p>
+              {profile.availability ? (
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pr-3 pl-2.5 text-[13px] font-medium text-muted shadow-sm">
+                  <span className="live-dot" aria-hidden="true" />
+                  {profile.availability}
+                </span>
+              ) : null}
+            </div>
+
+            <h1
+              id="hero-name"
+              className="rise rise-2 m-0 font-display text-[clamp(56px,8.4cqi,124px)] leading-[0.92] font-semibold tracking-[-0.02em]"
+            >
+              {site.name}
+            </h1>
+
+            <p className="rise rise-3 m-0 max-w-[22em] font-display text-[clamp(24px,3.2cqi,42px)] leading-[1.2] font-medium tracking-[-0.015em] text-muted italic">
+              {tagline.before}
+              <span className="draw-underline text-accent">{tagline.highlight}</span>
+              {tagline.after}
+            </p>
+
+            <div className="rise rise-4 flex flex-wrap gap-3">
+              <a
+                href="#contact"
+                className="btn nudge inline-flex h-[52px] items-center gap-2 rounded-md px-6 font-semibold text-accent-ink shadow-md [background:var(--accent-grad)]"
+              >
+                <span>Get in touch</span>
+                <ArrowRight />
+              </a>
+              <a
+                href="#projects"
+                className="btn inline-flex h-[52px] items-center rounded-md border border-line-strong bg-surface px-6 font-semibold text-fg shadow-sm"
+              >
+                View projects
+              </a>
+            </div>
+          </div>
+
+          <div className="rise rise-4 relative mx-auto max-w-[360px] flex-[1_1_280px]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-lg border border-line-strong bg-accent-soft"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-surface-2 shadow-lg">
+              <Image
+                src={profile.portrait.src}
+                alt={profile.portrait.alt}
+                fill
+                priority
+                sizes="(max-width: 760px) 90vw, 360px"
+                className="object-cover"
+              />
+              <div className="absolute right-3.5 bottom-3.5 flex gap-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]">
+                {certifications.map((cert) => (
+                  <Image
+                    key={cert.name}
+                    src={cert.badge}
+                    alt={`${cert.name} badge`}
+                    width={47}
+                    height={47}
+                    className="block size-[47px] object-contain"
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-        <div className="flex gap-2 lg:gap-10">
-          {socials.map((social) => (
-            <motion.div
-              key={social.id}
-              variants={item}
-              className="text-2xl lg:text-3xl hover:text-navy hover:bg-offWhite p-3 rounded-full transition-colors duration-100">
-              <Link
-                href={social.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit my ${social.id} profile`}>
-                {social.icon}
-              </Link>
-            </motion.div>
+
+        <ul
+          aria-label="Highlights"
+          className="rise rise-5 m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-px overflow-hidden rounded-lg border border-line bg-line p-0 shadow-sm"
+        >
+          {profile.stats.map((stat) => (
+            <li
+              key={stat.label}
+              className="flex flex-col gap-1.5 bg-surface px-[clamp(20px,2.6cqi,32px)] py-[clamp(18px,2.4cqi,28px)]"
+            >
+              <span className="grad-num font-display text-[clamp(34px,3.6cqi,46px)] leading-none font-semibold tracking-[-0.02em]">
+                {stat.value}
+              </span>
+              <span className="text-sm text-muted">{stat.label}</span>
+            </li>
           ))}
-        </div>
-        <div className="flex gap-6 lg:gap-10">
-          <motion.div variants={item}>
-            <Button
-              link="mailto:bijeng695@gmail.com"
-              name="contact me"
-              icon={<MdOutlineEmail className="text-xl" />}
-            />
-          </motion.div>
-          <motion.div variants={item}>
-            <Button
-              link="/resume.pdf"
-              name="resume"
-              icon={<FaRegFilePdf className="text-lg" />}
-            />
-          </motion.div>
-        </div>
-      </motion.div>
-      <div className="w-full lg:w-1 lg:flex-grow pt-10 pb-16">
-        <motion.div
-          initial={prefersReducedMotion ? { borderWidth: 2 } : { borderWidth: 0 }}
-          animate={{ borderWidth: 2 }}
-          transition={{ duration: 0.1 }}
-          className="border-2 border-green rounded-lg w-full lg:h-full flex flex-col">
-          <motion.div
-            initial={initial}
-            animate="visible"
-            variants={item}
-            className="h-8 lg:h-14 border-b-2 border-green w-full flex items-center justify-end gap-6 pr-6 text-slate">
-            {windowIcons.map((windowIcon) => (
-              <div key={windowIcon.id}>{windowIcon.icon}</div>
-            ))}
-          </motion.div>
-          <div className="px-6 py-6 lg:py-0 lg:h-1 lg:flex-grow flex items-center">
-            <motion.code
-              variants={container}
-              initial={initial}
-              animate="visible"
-              className="font-mono text-xs md:text-sm lg:text-base">
-              <motion.div variants={item} className="blink">
-                <span className="mr-2 text-pink-500">const</span>
-                <span className="mr-2 text-white">coder</span>
-                <span className="mr-2 text-pink-500">=</span>
-                <span className="text-gray-400">{"{"}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-white">name:</span>
-                <span className="text-gray-400">{`'`}</span>
-                <span className="text-amber-300">Bijen Gurung</span>
-                <span className="text-gray-400">{`',`}</span>
-              </motion.div>
-              <motion.div variants={item} className="ml-4 lg:ml-8 mr-2">
-                <span className=" text-white">skills:</span>
-                <span className="text-gray-400">{`['`}</span>
-                <span className="text-amber-300">React</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">NextJS</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">TypeScript</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">JavaScript</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">NodeJS</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">Tailwind</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">MongoDB</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">Git</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">Python</span>
-                <span className="text-gray-400">{"'],"}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-white">
-                  hardWorker:
-                </span>
-                <span className="text-orange-400">true</span>
-                <span className="text-gray-400">,</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-white">
-                  quickLearner:
-                </span>
-                <span className="text-orange-400">true</span>
-                <span className="text-gray-400">,</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-white">
-                  problemSolver:
-                </span>
-                <span className="text-orange-400">true</span>
-                <span className="text-gray-400">,</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-green">hireable:</span>
-                <span className="text-orange-400">function</span>
-                <span className="text-gray-400">{"() {"}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-8 lg:ml-16 mr-2 text-orange-400">
-                  return
-                </span>
-                <span className="text-gray-400">{`(`}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
-                <span className="mr-2 text-white">hardWorker</span>
-                <span className="text-amber-300">&amp;&amp;</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
-                <span className="mr-2 text-white">problemSolver</span>
-                <span className="text-amber-300">&amp;&amp;</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
-                <span className="mr-2 text-white">skills.length</span>
-                <span className="mr-2 text-amber-300">&gt;=</span>
-                <span className="text-orange-400">5</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-8 lg:ml-16 mr-2 text-gray-400">{`);`}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 text-gray-400">{`};`}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="text-gray-400">{`};`}</span>
-              </motion.div>
-            </motion.code>
-          </div>
-        </motion.div>
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }
-
-const socials = [
-  {
-    id: "facebook",
-    icon: <LuFacebook />,
-    link: "https://www.facebook.com/zengrg777",
-  },
-  {
-    id: "instagram",
-    icon: <LuInstagram />,
-    link: "https://www.instagram.com/zengrg77",
-  },
-  { id: "github", icon: <LuGithub />, link: "https://github.com/zengrg7" },
-  {
-    id: "linkedin",
-    icon: <LuLinkedin />,
-    link: "https://www.linkedin.com/in/bijen-gurung-b1067618b/",
-  },
-];
-
-const windowIcons = [
-  { id: "minimize", icon: <FaMinus className="text-sm lg:text-xl" /> },
-  {
-    id: "restore",
-    icon: <FaRegWindowRestore className="text-xs lg:text-base" />,
-  },
-  { id: "remove", icon: <FaXmark className="text-sm lg:text-xl" /> },
-];
