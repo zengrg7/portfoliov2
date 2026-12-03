@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, Download, Mail } from "@/components/ui/icons";
+import { certifications } from "@/content/certifications";
 import { site } from "@/content/site";
 
 function Row({ term, children }: { term: string; children: ReactNode }) {
@@ -47,7 +48,7 @@ export function Contact() {
         <div className="flex max-w-[640px] flex-wrap gap-3">
           <a
             href={`mailto:${site.email}`}
-            className="btn inline-flex h-14 flex-[1_1_240px] items-center justify-center gap-3 rounded-md px-6 font-semibold text-panel-btn-fg shadow-md [background:var(--panel-btn-bg)]"
+            className="btn inline-flex h-14 flex-[1_1_240px] items-center justify-center gap-3 rounded-md px-6 font-semibold text-panel-btn-fg shadow-md [background:var(--panel-btn-bg)] hover:shadow-lg hover:[background:var(--panel-btn-bg-hover)]"
           >
             <Mail />
             <span>{site.email}</span>
@@ -55,7 +56,7 @@ export function Contact() {
           <a
             href={site.resume.href}
             download={site.resume.fileName}
-            className="btn inline-flex h-14 flex-[1_1_240px] items-center justify-center gap-3 rounded-md border-[1.5px] border-panel-line px-6 font-semibold"
+            className="btn inline-flex h-14 flex-[1_1_240px] items-center justify-center gap-3 rounded-md border-[1.5px] border-panel-line px-6 font-semibold hover:border-panel-fg hover:bg-panel-ghost-hover"
           >
             <Download />
             <span>Download résumé (PDF)</span>
@@ -79,7 +80,17 @@ export function Contact() {
           <ProfileLink href={site.linkedin.href} text={site.linkedin.text} label={`LinkedIn profile, ${site.name}`} />
         </Row>
         <Row term={site.credly.label}>
-          <ProfileLink href={site.credly.href} text={site.credly.text} label="Credly badges" />
+          {/* The badges live on two Credly accounts, so each gets its own link. */}
+          <span className="flex flex-wrap justify-end gap-x-4">
+            {certifications.map((cert) => (
+              <ProfileLink
+                key={cert.url}
+                href={cert.url}
+                text={cert.shortName}
+                label={`${cert.name} badge on Credly`}
+              />
+            ))}
+          </span>
         </Row>
       </dl>
     </section>

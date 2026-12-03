@@ -5,6 +5,7 @@ import type { Certification } from "./types";
 export const certifications: Certification[] = [
   {
     name: "Claude Certified Architect – Foundations",
+    shortName: "Architect",
     issuer: "Anthropic",
     issued: "Nov 2026",
     expires: "Nov 2027",
@@ -24,6 +25,7 @@ export const certifications: Certification[] = [
   },
   {
     name: "Claude Certified Developer – Foundations",
+    shortName: "Developer",
     issuer: "Anthropic",
     issued: "Sep 2026",
     expires: "Sep 2027",

@@ -12,8 +12,9 @@ import { profilePageJsonLd, toJsonLdScript } from "@/lib/structured-data";
 
 export default function HomePage() {
   return (
-    // The wrapper is the size container for cqi units and clips the full-bleed glows.
-    <div className="@container relative isolate min-h-dvh overflow-x-clip">
+    // The wrapper is the size container for cqi units and clips the full-bleed glows on both axes,
+    // so the glow that bleeds below the last section adds no scroll space under the footer.
+    <div className="@container relative isolate min-h-dvh overflow-clip">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(profilePageJsonLd()) }} />
       <a className="skip-link" href="#main">
         Skip to content

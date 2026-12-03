@@ -16,7 +16,7 @@ export function Hero() {
                 {profile.eyebrow}
               </p>
               {profile.availability ? (
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pr-3 pl-2.5 text-[13px] font-medium text-muted shadow-sm">
+                <span className="inline-flex items-center gap-2 rounded-full border border-live-line bg-live-soft py-1 pr-3 pl-2.5 text-[13px] font-medium text-live-ink">
                   <span className="live-dot" aria-hidden="true" />
                   {profile.availability}
                 </span>
@@ -39,14 +39,14 @@ export function Hero() {
             <div className="rise rise-4 flex flex-wrap gap-3">
               <a
                 href="#contact"
-                className="btn nudge inline-flex h-[52px] items-center gap-2 rounded-md px-6 font-semibold text-accent-ink shadow-md [background:var(--accent-grad)]"
+                className="btn nudge inline-flex h-[52px] items-center gap-2 rounded-md px-6 font-semibold text-accent-ink shadow-md [background:var(--accent-grad)] hover:shadow-lg hover:[background:var(--accent-grad-hover)]"
               >
                 <span>Get in touch</span>
                 <ArrowRight />
               </a>
               <a
                 href="#projects"
-                className="btn inline-flex h-[52px] items-center rounded-md border border-line-strong bg-surface px-6 font-semibold text-fg shadow-sm"
+                className="btn inline-flex h-[52px] items-center rounded-md border border-line-strong bg-surface px-6 font-semibold text-fg shadow-sm hover:border-accent hover:bg-accent-soft hover:text-accent"
               >
                 View projects
               </a>
@@ -64,6 +64,7 @@ export function Hero() {
                 alt={profile.portrait.alt}
                 fill
                 priority
+                quality={95}
                 sizes="(max-width: 760px) 90vw, 360px"
                 className="object-cover"
               />
@@ -73,9 +74,10 @@ export function Hero() {
                     key={cert.name}
                     src={cert.badge}
                     alt={`${cert.name} badge`}
-                    width={47}
-                    height={47}
-                    className="block size-[47px] object-contain"
+                    width={48}
+                    height={48}
+                    quality={95}
+                    className="block size-12 object-contain"
                   />
                 ))}
               </div>

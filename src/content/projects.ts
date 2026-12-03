@@ -54,14 +54,14 @@ export const moreProjects: MoreProject[] = [
   },
   {
     name: "Lakhey Wears",
-    kind: "E-commerce · Client",
+    kind: "E-commerce · Personal",
     description: "Clothing storefront with product browsing, cart and secure checkout.",
     url: "https://lakhey-wears.vercel.app",
     image: lakheyWears,
   },
   {
     name: "Leaf Holidays",
-    kind: "Travel website · Client",
+    kind: "Travel website · Personal",
     description: "Package browsing, trip booking and online payments for a travel agency.",
     url: "https://leafholidays.vercel.app",
     image: leafHolidays,

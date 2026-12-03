@@ -24,7 +24,7 @@ export interface Site {
   resume: { href: string; fileName: string };
   github: SocialLink;
   linkedin: SocialLink;
-  credly: SocialLink;
+  credly: { label: string };
   /** Every public profile, used for schema.org sameAs. */
   sameAs: string[];
 }
@@ -63,6 +63,8 @@ export interface Job {
 
 export interface Certification {
   name: string;
+  /** Short link text, for example "Architect". */
+  shortName: string;
   issuer: string;
   issued: string;
   expires: string;

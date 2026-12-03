@@ -36,7 +36,13 @@
   --panel-btn-bg: linear-gradient(180deg, #e08a6b 0%, #d97757 100%);
   --panel-btn-fg: #1f1e1d;
   --panel-line: rgb(250 249 245 / 0.3);
+  --accent-grad-hover: linear-gradient(180deg, #c96841 0%, #b0532f 100%);
+  --panel-btn-bg-hover: linear-gradient(180deg, #eb9d80 0%, #e3896a 100%);
+  --panel-ghost-hover: rgb(250 249 245 / 0.1);
   --live: #22a05a;
+  --live-ink: #17733f;
+  --live-soft: rgb(34 160 90 / 0.1);
+  --live-line: rgb(34 160 90 / 0.32);
 }
 
 [data-theme="dark"] {
@@ -68,6 +74,12 @@
   --panel-btn-bg: linear-gradient(180deg, #ad5a3a 0%, #8c4529 100%);
   --panel-btn-fg: #faf9f5;
   --panel-line: rgb(245 244 238 / 0.18);
+  --accent-grad-hover: linear-gradient(180deg, #c16a48 0%, #a05233 100%);
+  --panel-btn-bg-hover: linear-gradient(180deg, #c16a48 0%, #a05233 100%);
+  --panel-ghost-hover: rgb(245 244 238 / 0.08);
+  --live-ink: #6fd39b;
+  --live-soft: rgb(34 160 90 / 0.14);
+  --live-line: rgb(34 160 90 / 0.4);
 }
 
 @theme inline {
@@ -85,6 +97,11 @@
   --color-panel-fg: var(--panel-fg);
   --color-panel-btn-fg: var(--panel-btn-fg);
   --color-panel-line: var(--panel-line);
+  --color-panel-ghost-hover: var(--panel-ghost-hover);
+  --color-live: var(--live);
+  --color-live-ink: var(--live-ink);
+  --color-live-soft: var(--live-soft);
+  --color-live-line: var(--live-line);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
@@ -167,20 +184,23 @@
 
   /* frosted sticky header that slides away while scrolling down */
   .site-header {
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    backdrop-filter: saturate(1.4) blur(12px);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
     transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .site-header[data-hidden="true"]:not(:focus-within) {
     transform: translateY(-100%);
   }
 
-  /* nav links get bolder on hover without shifting their neighbours */
+  /* nav links get bolder on hover without shifting their neighbours:
+     the hidden bold copy in ::after reserves the bold width up front.
+     Hover weight and colour are utilities on the link so they beat its base utilities. */
   .nav-a {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
+    transition: color 0.15s ease;
   }
   .nav-a::after {
     content: attr(data-label);
@@ -188,10 +208,6 @@
     height: 0;
     overflow: hidden;
     visibility: hidden;
-  }
-  .nav-a:hover {
-    font-weight: 700;
-    color: var(--fg);
   }
 
   /* eyebrow with a short gradient rule */
@@ -298,10 +314,14 @@
     animation: ping 2.4s ease-out infinite;
   }
 
+  /* hover colours are utilities on each button (they must beat its base utilities) */
   .btn {
     transition:
       transform 0.15s ease,
-      box-shadow 0.15s ease;
+      box-shadow 0.15s ease,
+      color 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
   .btn:active {
     transform: translateY(1px);
@@ -422,8 +442,12 @@
   .row .thumb img {
     transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .row:hover .arw svg {
+  .row:hover .arw svg,
+  .row:hover .arw-inline {
     transform: translate(1px, -1px);
+  }
+  .arw-inline {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .row:hover .thumb img {
     transform: scale(1.06);
@@ -505,6 +529,7 @@
   .theme-toggle:hover svg,
   .proj:hover .proj-visit svg,
   .row:hover .arw svg,
+  .row:hover .arw-inline,
   .row:hover .thumb img {
     transform: none;
   }

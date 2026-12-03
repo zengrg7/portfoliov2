@@ -31,11 +31,8 @@ export const site = {
     text: "Bijen Gurung",
     href: "https://www.linkedin.com/in/bijen-gurung-b1067618b/",
   },
-  credly: {
-    label: "Credly",
-    text: "2 badges",
-    href: "https://www.credly.com/badges/adaeba29-9f33-4976-ac45-bc262064963c",
-  },
+  // Links come from each certification's own Credly URL; the badges sit on two accounts.
+  credly: { label: "Credly" },
   sameAs: [
     "https://github.com/zengrg7",
     "https://www.linkedin.com/in/bijen-gurung-b1067618b/",

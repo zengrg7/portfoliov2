@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalLink, VisitArrow } from "@/components/ui/icons";
+import { ArrowUpRight, ExternalLink, VisitArrow } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { featuredProjects, moreProjects } from "@/content/projects";
 import type { FeaturedProject } from "@/content/types";
@@ -119,23 +119,26 @@ export function Projects() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.name}, ${project.kind} (opens in new tab)`}
-                className="row flex items-center gap-x-[clamp(16px,2.4cqi,28px)] gap-y-4 border-b border-line px-[clamp(8px,1.2cqi,16px)] py-4"
+                className="row flex items-center gap-x-[clamp(16px,2.4cqi,28px)] gap-y-4 border-b border-line px-[clamp(8px,1.2cqi,16px)] py-4 @max-[560px]:items-start @max-[560px]:gap-x-3.5 @max-[560px]:px-0"
               >
                 <span className="w-6 flex-none font-mono text-xs font-medium text-accent @max-[560px]:hidden">
                   {pad(featuredProjects.length + i + 1)}
                 </span>
-                <span className="thumb aspect-[16/10] w-[clamp(88px,11cqi,128px)] flex-none overflow-hidden rounded-sm border border-line bg-surface-2">
+                <span className="thumb aspect-[16/10] w-[clamp(88px,11cqi,128px)] flex-none overflow-hidden rounded-sm border border-line bg-surface-2 @max-[560px]:mt-1 @max-[560px]:aspect-square">
                   <Image
                     src={project.image}
                     alt=""
-                    sizes="128px"
+                    // Square crop on mobile shows the 16:10 shot about 141px wide.
+                    sizes="(max-width: 560px) 144px, 128px"
                     className="block size-full object-cover object-top"
                   />
                 </span>
                 <span className="flex min-w-0 flex-auto flex-col gap-0.5">
                   <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <span className="font-display text-[clamp(18px,1.8cqi,22px)] font-semibold tracking-[-0.02em]">
+                    <span className="inline-flex items-center gap-1.5 font-display text-[clamp(18px,1.8cqi,22px)] font-semibold tracking-[-0.02em]">
                       {project.name}
+                      {/* On narrow screens a small arrow replaces the boxed link button to free up width. */}
+                      <ArrowUpRight size={16} aria-hidden="true" className="arw-inline hidden flex-none text-accent @max-[560px]:block" />
                     </span>
                     <span className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">{project.kind}</span>
                   </span>
@@ -143,7 +146,7 @@ export function Projects() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="arw grid size-11 flex-none place-items-center rounded-md border border-line-strong text-accent"
+                  className="arw grid size-11 flex-none place-items-center rounded-md border border-line-strong text-accent @max-[560px]:hidden"
                 >
                   <ExternalLink />
                 </span>

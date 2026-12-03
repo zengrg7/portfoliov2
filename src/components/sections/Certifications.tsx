@@ -22,6 +22,7 @@ export function Certifications() {
                   width={104}
                   height={104}
                   sizes="104px"
+                  quality={95}
                   className="block size-[clamp(64px,16cqi,104px)] object-contain"
                 />
               </span>
@@ -58,7 +59,7 @@ export function Certifications() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Verify ${cert.name} on Credly (opens in new tab)`}
-                className="btn inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold shadow-sm"
+                className="btn inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold shadow-sm hover:border-accent hover:bg-accent-soft hover:text-accent"
               >
                 <span>Verify on Credly</span>
                 <ArrowUpRight size={16} />

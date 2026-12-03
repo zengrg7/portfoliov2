@@ -22,7 +22,7 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               data-label={item.label}
-              className="nav-a rounded-sm px-3 py-[11px] text-sm font-medium text-muted"
+              className="nav-a rounded-sm px-3 py-[11px] text-sm font-medium text-muted hover:font-bold hover:text-fg"
             >
               {item.label}
             </a>
@@ -34,7 +34,7 @@ export function SiteHeader() {
           <a
             href={site.resume.href}
             download={site.resume.fileName}
-            className="btn inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm @max-[480px]:px-3 font-semibold text-fg shadow-sm"
+            className="btn inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm @max-[480px]:px-3 font-semibold text-fg shadow-sm hover:border-accent hover:bg-accent-soft hover:text-accent"
           >
             <span>
               Résumé<span className="@max-[480px]:hidden"> (PDF)</span>
