@@ -34,7 +34,7 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 - `src/app/llms.txt/route.ts` builds `/llms.txt` from the content files at build time, so AI assistants get the same facts as the page.
 - Security and cache headers live in `next.config.ts`. CSS is inlined (`experimental.inlineCss`), so the page has no render-blocking stylesheet request.
 - Search console verification tags come from the `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` env vars (see README).
-- `site.url` in `src/content/site.ts` is the canonical origin used by all of them; `absoluteUrl` in `src/lib/url.ts` turns a path into a URL on it, and `displayHost` turns a URL into a short label.
+- `site.url` in `src/content/site.ts` is the canonical origin used by all of them; `absoluteUrl` in `src/lib/url.ts` turns a path into a URL on it, `displayHost` turns a URL into a short label, and `visitLabel` gives a link to a live site its accessible name.
 
 ## Done means
 

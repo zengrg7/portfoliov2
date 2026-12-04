@@ -1,3 +1,4 @@
+import { copy } from "@/content/copy";
 import { site } from "@/content/site";
 
 /** A path on this site as an absolute URL on the canonical origin (`site.url`). */
@@ -8,3 +9,6 @@ export function displayHost(url: string): string {
   const { host, pathname } = new URL(url);
   return `${host.replace(/^www\./, "")}${pathname.replace(/\/$/, "")}`;
 }
+
+/** "Everest Vista, visit everestvista.vercel.app": the accessible name of a link to a live site. */
+export const visitLabel = (name: string, url: string) => `${name}, ${copy.projects.visit} ${displayHost(url)}`;

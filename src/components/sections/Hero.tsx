@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { ArrowRight } from "@/components/ui/icons";
+import { splitWords } from "@/components/ui/WordSpans";
 import { badgeAlt, certifications } from "@/content/certifications";
 import { copy } from "@/content/copy";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
+import type { Stat } from "@/content/types";
 import { cssVars } from "@/lib/css-vars";
 
 /**
@@ -16,7 +18,7 @@ function TypedName({ name }: { name: string }) {
     <>
       <span className="sr-only">{name}</span>
       <span aria-hidden="true">
-        {name.split(" ").map((word, w, words) => {
+        {splitWords(name).map((word, w, words) => {
           const start = words.slice(0, w).join(" ").length + (w > 0 ? 1 : 0);
           return (
             <span key={`${word}-${w}`}>
@@ -91,15 +93,12 @@ function PhrasePause({ phrases, label }: { phrases: readonly string[]; label: st
 }
 
 /** Stat value such as "4+": the number counts up from 0, any suffix stays put. */
-function StatValue({ value }: { value: string }) {
-  const match = /^(\d+)(.*)$/.exec(value);
-  if (!match) return value;
-  const [, num, suffix] = match;
+function StatValue({ count, suffix = "" }: Pick<Stat, "count" | "suffix">) {
   return (
     <>
-      <span className="sr-only">{value}</span>
+      <span className="sr-only">{`${count}${suffix}`}</span>
       <span aria-hidden="true">
-        <span className="count" style={cssVars({ "--to": Number(num) })} />
+        <span className="count" style={cssVars({ "--to": count })} />
         {suffix}
       </span>
     </>
@@ -198,7 +197,7 @@ export function Hero() {
               className="flex flex-col gap-1.5 bg-surface px-[clamp(20px,2.6cqi,32px)] py-[clamp(18px,2.4cqi,28px)]"
             >
               <span className="grad-num font-display text-[clamp(34px,3.6cqi,46px)] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-                <StatValue value={stat.value} />
+                <StatValue count={stat.count} suffix={stat.suffix} />
               </span>
               <span className="text-sm text-muted">{stat.label}</span>
             </li>

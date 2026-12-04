@@ -4,13 +4,15 @@ import femaleGuide from "@/assets/projects/female-guide-kathmandu.jpg";
 import lakheyWears from "@/assets/projects/lakhey-wears.png";
 import leafHolidays from "@/assets/projects/leaf-holidays.png";
 import zengpt from "@/assets/projects/zengpt.png";
-import type { FeaturedProject, MoreProject } from "./types";
+import { joinParts } from "@/lib/separator";
+import type { FeaturedProject, MoreProject, Project } from "./types";
 
 /** Top three. The first one renders as the lead; the rest as index rows. */
 export const featuredProjects: FeaturedProject[] = [
   {
     name: "Female Guide Kathmandu",
-    category: "Trekking company · Nepal",
+    kind: "Trekking company",
+    context: "Nepal",
     description:
       "For a women-led trekking company in Nepal. Trip search by destination, activity and duration, tours across Nepal, Tibet and Bhutan, and a B2B partner section.",
     summary:
@@ -21,7 +23,8 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     name: "Alpine Club of Himalaya",
-    category: "Travel company · Nepal",
+    kind: "Travel company",
+    context: "Nepal",
     description:
       "Booking site for a Nepal travel company. Secure online payments, plus an admin panel where the client edits every package and page.",
     summary:
@@ -32,7 +35,8 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     name: "Bondspotless",
-    category: "Cleaning company · Australia",
+    kind: "Cleaning company",
+    context: "Australia",
     description:
       "Site for an Australian cleaning company. ISR builds a page for every service location, and an admin dashboard collects enquiries and job applications.",
     summary:
@@ -46,21 +50,24 @@ export const featuredProjects: FeaturedProject[] = [
 export const moreProjects: MoreProject[] = [
   {
     name: "ZenGPT",
-    kind: "AI chat app · Personal",
+    kind: "AI chat app",
+    context: "Personal",
     description: "Real-time streaming chatbot built on the Vercel AI SDK and Gemini Flash.",
     url: "https://zengpt-ashy.vercel.app/",
     image: zengpt,
   },
   {
     name: "Lakhey Wears",
-    kind: "E-commerce · Personal",
+    kind: "E-commerce",
+    context: "Personal",
     description: "Clothing storefront with product browsing, cart and secure checkout.",
     url: "https://lakhey-wears.vercel.app",
     image: lakheyWears,
   },
   {
     name: "Leaf Holidays",
-    kind: "Travel website · Personal",
+    kind: "Travel website",
+    context: "Personal",
     description: "Package browsing, trip booking and online payments for a travel agency.",
     url: "https://leafholidays.vercel.app",
     image: leafHolidays,
@@ -69,3 +76,6 @@ export const moreProjects: MoreProject[] = [
 
 /** Every project on the page, featured and more. */
 export const projectCount = featuredProjects.length + moreProjects.length;
+
+/** "Trekking company · Nepal": a project's one-line label. */
+export const projectLabel = (project: Project) => joinParts([project.kind, project.context]);

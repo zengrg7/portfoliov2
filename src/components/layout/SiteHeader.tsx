@@ -1,5 +1,5 @@
 import { Download } from "@/components/ui/icons";
-import { LogoMark } from "@/components/ui/LogoMark";
+import { HomeLink } from "@/components/ui/HomeLink";
 import { copy } from "@/content/copy";
 import { site } from "@/content/site";
 import { AutoHideHeader } from "./AutoHideHeader";
@@ -9,10 +9,7 @@ export function SiteHeader() {
   return (
     <AutoHideHeader>
       <div className="page-gutter flex flex-wrap items-center gap-x-6 gap-y-2 @max-[480px]:gap-x-3 py-3">
-        <a href="#top" aria-label={`${site.name}, ${copy.header.home}`} className="flex min-h-11 flex-none items-center gap-3">
-          <LogoMark size={36} className="block flex-none rounded-sm shadow-sm" />
-          <span className="font-display text-[17px] font-semibold tracking-[-0.01em]">{site.name}</span>
-        </a>
+        <HomeLink label={copy.header.home} logoSize={36} className="flex flex-none" logoClassName="shadow-sm" />
 
         <nav
           aria-label={copy.header.navLabel}

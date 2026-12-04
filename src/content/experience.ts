@@ -20,7 +20,7 @@ export const experience: Job[] = [
             label: "E-commerce platform",
             backendService: true,
             items: [
-              "Secure checkout on a multi-tenant NestJS, PostgreSQL and Prisma e-commerce platform so prices and stock levels stay correct, even when many customers order at once.",
+              "Build secure checkout for a multi-tenant e-commerce platform on NestJS and PostgreSQL, keeping prices and stock levels correct when many customers order at once.",
               "Integrate eSewa wallet payments and refunds, so a customer is never charged twice for one order.",
             ],
           },
@@ -28,7 +28,7 @@ export const experience: Job[] = [
             label: "Notification service",
             backendService: true,
             items: [
-              "Build a NestJS service that turns platform events into email, push and real-time in-app notifications with SendGrid, Firebase Cloud Messaging and Socket.IO.",
+              "Build a NestJS service that turns platform events into email, push and real-time in-app notifications.",
               "Set up staging and production deployment pipelines for the service.",
             ],
           },

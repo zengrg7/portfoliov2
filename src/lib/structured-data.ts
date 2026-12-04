@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 import { sameAs, site } from "@/content/site";
 import { education } from "@/content/education";
 import { skills } from "@/content/skills";
-import { builtAt, currentJob } from "./dates";
+import { builtAtIso, currentJob } from "./dates";
 import { absoluteUrl } from "./url";
 
 /** schema.org ProfilePage with the Person as its main entity. */
@@ -13,7 +13,6 @@ export function profilePageJsonLd() {
   const personId = absoluteUrl("/#person");
   const portraitId = absoluteUrl("/#portrait");
   const { src: portrait } = profile.portrait;
-  const dateModified = builtAt.toISOString();
 
   return {
     "@context": "https://schema.org",
@@ -34,7 +33,7 @@ export function profilePageJsonLd() {
         name: site.title,
         description: site.description,
         inLanguage: "en",
-        dateModified,
+        dateModified: builtAtIso,
         isPartOf: { "@id": absoluteUrl("/#website") },
         primaryImageOfPage: { "@id": portraitId },
         mainEntity: { "@id": personId },

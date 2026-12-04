@@ -1104,7 +1104,9 @@
   .reveal-wipe img,
   .reveal-row .thumb img,
   .cert-badge,
-  .contact-row {
+  .contact-row,
+  a:focus-visible,
+  button:focus-visible {
     animation: none !important;
   }
   .story-rail::after,
@@ -1126,12 +1128,6 @@
   *::after {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
-  }
-  a:focus-visible,
-  button:focus-visible,
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
   }
   /* nothing moves, so no pause control */
   .rotator {
@@ -1155,14 +1151,10 @@
   }
 }
 
-/* Printing: also force full opacity, whatever has or hasn't scrolled into view. */
+/* Printing: blocks that never scrolled into view still print. The animated classes above
+   already sit at full opacity once their animation is off. */
 @media print {
-  .reveal[data-reveal],
-  .rise,
-  .portrait-in,
-  .typed-char,
-  .scrub-word,
-  .rotator-char {
+  .reveal[data-reveal="pending"] {
     opacity: 1 !important;
   }
   /* a header hidden by scrolling still prints */

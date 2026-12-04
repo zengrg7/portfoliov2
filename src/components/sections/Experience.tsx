@@ -5,7 +5,7 @@ import { copy } from "@/content/copy";
 import { experience } from "@/content/experience";
 import { cn } from "@/lib/cn";
 import { careerYears, formatRange, isCurrent, jobMeta } from "@/lib/dates";
-import { displayHost } from "@/lib/url";
+import { visitLabel } from "@/lib/url";
 
 function Highlights({ items }: { items: string[] }) {
   return (
@@ -67,7 +67,7 @@ export function Experience() {
                           {group.url ? (
                             <NewTabLink
                               href={group.url}
-                              label={`${group.label}, ${copy.projects.visit} ${displayHost(group.url)}`}
+                              label={visitLabel(group.label, group.url)}
                               className="inline-flex items-center gap-1 underline-offset-4 hover:underline pointer-coarse:min-h-11"
                             >
                               {group.label}

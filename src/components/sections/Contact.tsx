@@ -64,7 +64,7 @@ function rows(): { key: string; term: string; content: ReactNode }[] {
     })),
     {
       key: "credly",
-      term: site.credly.label,
+      term: copy.contact.credly,
       content: (
         // The badges live on two Credly accounts, so each gets its own link.
         <span className="flex flex-wrap justify-end gap-x-4">

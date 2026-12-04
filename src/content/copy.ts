@@ -61,5 +61,6 @@ export const copy = {
     location: "Based in",
     profile: "profile",
     badge: "badge on Credly",
+    credly: "Credly",
   },
 } as const satisfies Copy;

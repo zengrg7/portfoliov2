@@ -14,6 +14,12 @@ const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short", year: "nu
  */
 export const builtAt = new Date();
 
+/** The build year: the footer's fallback before its script swaps in the visitor's year. */
+export const buildYear = builtAt.getUTCFullYear();
+
+/** The build time as an ISO 8601 string, for schema.org `dateModified`. */
+export const builtAtIso = builtAt.toISOString();
+
 /** "2022-04" → { year: 2022, month: 4 }. */
 function parseYearMonth(value: YearMonth): { year: number; month: number } {
   const [year, month] = value.split("-").map(Number);

@@ -20,7 +20,7 @@ export interface Site {
   keywords: string[];
   locale: string;
   email: string;
-  /** `label` is shown on the page; `city`, `countryName` and `country` (ISO 3166 code) feed structured data. */
+  /** `label` ("City, Country") is shown on the page; `city`, `countryName` and `country` (ISO 3166 code) feed structured data. */
   location: { label: string; city: string; countryName: string; country: string; timezone: string };
   /** X (Twitter) profile. `text` is the handle with the @, also used for twitter:site and twitter:creator. */
   x: SocialLink & { text: `@${string}` };
@@ -29,7 +29,6 @@ export interface Site {
   profiles: SocialLink[];
   /** Profiles not shown on the page, listed only in schema.org sameAs so search engines can match the person. */
   otherProfiles: string[];
-  credly: { label: string };
 }
 
 export interface NavItem {
@@ -37,8 +36,10 @@ export interface NavItem {
   href: `#${string}`;
 }
 
+/** A hero stat: the number counts up from 0, any suffix ("+") stays put. */
 export interface Stat {
-  value: string;
+  count: number;
+  suffix?: string;
   label: string;
 }
 
@@ -108,24 +109,25 @@ export interface Certification {
   skills: string[];
 }
 
-export interface FeaturedProject {
+/** A live site. Its one-line label joins `kind` and `context` (see `projectLabel`). */
+export interface Project {
   name: string;
-  category: string;
+  /** What it is, for example "Trekking company". */
+  kind: string;
+  /** Where or whose: the client's country, or "Personal". */
+  context: string;
   description: string;
-  summary: string;
-  /** Exactly four: the technologies a hiring manager scans for. */
-  stack: [string, string, string, string];
   url: string;
   image: StaticImageData;
 }
 
-export interface MoreProject {
-  name: string;
-  kind: string;
-  description: string;
-  url: string;
-  image: StaticImageData;
+export interface FeaturedProject extends Project {
+  summary: string;
+  /** Exactly four: the technologies a hiring manager scans for. */
+  stack: [string, string, string, string];
 }
+
+export type MoreProject = Project;
 
 export interface SkillGroup {
   group: string;
@@ -188,5 +190,7 @@ export interface Copy {
     location: string;
     profile: string;
     badge: string;
+    /** Term for the row of Credly badge links. */
+    credly: string;
   };
 }

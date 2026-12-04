@@ -10,10 +10,12 @@ import type { Profile } from "./types";
 const employer = currentJob(experience);
 const employerName = employer?.shortName ?? employer?.company;
 const since = careerStartYear(experience);
+/** "Full-Stack Developer at DIGU", or the text alone when there is no current employer. */
+const atEmployer = (text: string) => (employerName ? `${text} at ${employerName}` : text);
 const backendServices = (employer?.roles ?? []).flatMap((role) => role.groups ?? []).filter((group) => group.backendService);
 
 export const profile: Profile = {
-  eyebrow: joinParts([employerName ? `${site.jobTitle} at ${employerName}` : site.jobTitle, site.location.countryName]),
+  eyebrow: joinParts([atEmployer(site.jobTitle), site.location.countryName]),
   shareLine: "Fast web products and AI-powered tools with React, Next.js, NestJS and TypeScript.",
   tagline: {
     before: "Building fast web products and ",
@@ -22,10 +24,10 @@ export const profile: Profile = {
   },
   portrait: { src: portrait, alt: "Portrait of Bijen Gurung" },
   stats: [
-    { value: `${yearsWorked(experience)}+`, label: "Years in production web development" },
-    { value: String(backendServices.length), label: employerName ? `Backend services built at ${employerName}` : "Backend services built" },
-    { value: String(projectCount), label: "Live client and personal sites" },
-    { value: String(certifications.length), label: "Anthropic Claude certifications" },
+    { count: yearsWorked(experience), suffix: "+", label: "Years in production web development" },
+    { count: backendServices.length, label: atEmployer("Backend services built") },
+    { count: projectCount, label: "Live client and personal sites" },
+    { count: certifications.length, label: "Anthropic Claude certifications" },
   ],
   about: {
     lead: `I'm a full-stack developer who turns business requirements into reliable, well-structured software. Today that means NestJS and PostgreSQL backends for a multi-tenant commerce platform and a real-time notification service, alongside the Next.js and React front ends I've shipped since ${since}.`,

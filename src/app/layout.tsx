@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
+import { joinParts } from "@/lib/separator";
 import { THEME_COLOR, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -22,7 +23,7 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s · ${site.name}` },
+  title: { default: site.title, template: joinParts(["%s", site.name]) },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],

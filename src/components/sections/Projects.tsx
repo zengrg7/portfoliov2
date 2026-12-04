@@ -3,11 +3,11 @@ import { ArrowUpRight, ExternalLink, VisitArrow } from "@/components/ui/icons";
 import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { copy } from "@/content/copy";
-import { featuredProjects, moreProjects, projectCount } from "@/content/projects";
+import { featuredProjects, moreProjects, projectCount, projectLabel } from "@/content/projects";
 import type { FeaturedProject } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { countLabel } from "@/lib/count";
-import { displayHost } from "@/lib/url";
+import { displayHost, visitLabel } from "@/lib/url";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -28,7 +28,7 @@ function Visit({ project }: { project: FeaturedProject }) {
   return (
     <NewTabLink
       href={project.url}
-      label={`${project.name}, ${copy.projects.visit} ${host}`}
+      label={visitLabel(project.name, project.url)}
       className="proj-visit inline-flex min-h-7 w-fit items-center gap-1.5 border-b border-accent pb-0.5 font-mono text-[13px] font-medium text-fg pointer-coarse:min-h-11"
     >
       {host} <VisitArrow />
@@ -71,7 +71,7 @@ function ProjectText({ project, index, short }: { project: FeaturedProject; inde
       {/* Shown above the name; kept after it in the DOM so the name is read first. */}
       <p className="order-first m-0 flex flex-nowrap items-baseline gap-2.5 text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">
         <span className="font-mono font-medium tracking-normal text-accent">{pad(index + 1)}</span>
-        <span className="min-w-0">{project.category}</span>
+        <span className="min-w-0">{projectLabel(project)}</span>
       </p>
       <p className="m-0 max-w-[58ch] text-[15px] text-muted">{short ? project.summary : project.description}</p>
     </>
@@ -125,7 +125,7 @@ export function Projects() {
             <li key={project.url} className="reveal reveal-row">
               <NewTabLink
                 href={project.url}
-                label={`${project.name}, ${project.kind}`}
+                label={`${project.name}, ${projectLabel(project)}`}
                 className="row flex items-center gap-x-[clamp(16px,2.4cqi,28px)] gap-y-4 border-b border-line px-[clamp(8px,1.2cqi,16px)] py-4 @max-[560px]:items-start @max-[560px]:gap-x-3.5 @max-[560px]:px-0"
               >
                 <span className="w-6 flex-none font-mono text-xs font-medium text-accent @max-[560px]:hidden">
@@ -148,7 +148,7 @@ export function Projects() {
                       {/* On narrow screens a small arrow replaces the boxed link button to free up width. */}
                       <ArrowUpRight size={16} aria-hidden="true" className="arw-inline hidden flex-none text-accent @max-[560px]:block" />
                     </span>
-                    <span className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">{project.kind}</span>
+                    <span className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">{projectLabel(project)}</span>
                   </span>
                   <span className="text-[15px] text-muted">{project.description}</span>
                 </span>
