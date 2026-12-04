@@ -10,6 +10,10 @@ const absolute = (path: string) => new URL(path, site.url).toString();
 export function profilePageJsonLd() {
   const currentEmployer = experience[0]?.company;
   const personId = `${site.url}/#person`;
+  const portraitId = `${site.url}/#portrait`;
+  const { src: portrait } = profile.portrait;
+  // Build time: the page is static, so it changes only when it is rebuilt.
+  const dateModified = new Date().toISOString();
 
   return {
     "@context": "https://schema.org",
@@ -19,6 +23,7 @@ export function profilePageJsonLd() {
         "@id": `${site.url}/#website`,
         url: site.url,
         name: site.name,
+        description: site.description,
         inLanguage: "en",
         publisher: { "@id": personId },
       },
@@ -28,8 +33,20 @@ export function profilePageJsonLd() {
         url: site.url,
         name: site.title,
         description: site.description,
+        inLanguage: "en",
+        dateModified,
         isPartOf: { "@id": `${site.url}/#website` },
+        primaryImageOfPage: { "@id": portraitId },
         mainEntity: { "@id": personId },
+      },
+      {
+        "@type": "ImageObject",
+        "@id": portraitId,
+        url: absolute(portrait.src),
+        contentUrl: absolute(portrait.src),
+        width: portrait.width,
+        height: portrait.height,
+        caption: profile.portrait.alt,
       },
       {
         "@type": "Person",
@@ -40,11 +57,18 @@ export function profilePageJsonLd() {
         jobTitle: site.jobTitle,
         description: site.description,
         url: site.url,
-        image: absolute(profile.portrait.src.src),
+        image: { "@id": portraitId },
+        mainEntityOfPage: { "@id": `${site.url}/#profile` },
         email: `mailto:${site.email}`,
         address: { "@type": "PostalAddress", addressCountry: site.location.country },
         sameAs: site.sameAs,
         ...(currentEmployer ? { worksFor: { "@type": "Organization", name: currentEmployer } } : {}),
+        hasOccupation: {
+          "@type": "Occupation",
+          name: site.jobTitle,
+          occupationLocation: { "@type": "Country", name: site.location.label },
+          skills: skills.flatMap((group) => group.items).join(", "),
+        },
         alumniOf: education.map((entry) => ({ "@type": "EducationalOrganization", name: entry.school })),
         knowsAbout: skills.flatMap((group) => group.items),
         hasCredential: certifications.map((cert) => ({

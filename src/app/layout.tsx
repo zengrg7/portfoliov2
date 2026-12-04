@@ -50,6 +50,12 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { telephone: false },
+  category: "technology",
+  // Search console ownership tokens, set per deployment (see README). Absent: no tag.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = {
@@ -74,7 +80,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       {/* Browser extensions (e.g. ColorZilla) add attributes to <body> before React hydrates. */}
       <body className="pat-grid" suppressHydrationWarning>
         {children}
-        <Analytics />
+        {/* The analytics script is served only on Vercel; elsewhere (next start) it would 404. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

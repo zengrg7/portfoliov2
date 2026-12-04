@@ -8,7 +8,7 @@ export const site = {
   url: "https://www.bijengurung.com.np",
   title: "Bijen Gurung · Full-Stack Developer (Next.js, AI) · Nepal",
   description:
-    "Bijen Gurung is a full-stack developer in Nepal building web products, NestJS and PostgreSQL backends and AI-powered tools with Next.js and TypeScript. Claude certified.",
+    "Bijen Gurung is a Claude-certified full-stack developer in Nepal building Next.js web apps, NestJS and PostgreSQL backends, and AI-powered tools.",
   keywords: [
     "Bijen Gurung",
     "Full-Stack Developer",

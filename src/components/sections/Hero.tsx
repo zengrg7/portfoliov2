@@ -166,7 +166,7 @@ export function Hero() {
                 src={profile.portrait.src}
                 alt={profile.portrait.alt}
                 fill
-                priority
+                preload
                 quality={95}
                 sizes="(max-width: 760px) 90vw, 360px"
                 className="object-cover"

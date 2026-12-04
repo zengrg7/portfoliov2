@@ -27,6 +27,9 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 ## SEO
 
 - Metadata and viewport: `src/app/layout.tsx`. Structured data (WebSite, ProfilePage, Person with credentials): `src/lib/structured-data.ts`. Sitemap, robots, manifest and the Open Graph image are file conventions in `src/app/`.
+- `src/app/llms.txt/route.ts` builds `/llms.txt` from the content files at build time, so AI assistants get the same facts as the page.
+- Security and cache headers live in `next.config.ts`. CSS is inlined (`experimental.inlineCss`), so the page has no render-blocking stylesheet request.
+- Search console verification tags come from the `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` env vars (see README).
 - `site.url` in `src/content/site.ts` is the canonical origin used by all of them.
 
 ## Done means

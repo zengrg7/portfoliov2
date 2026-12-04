@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
+      images: [new URL(profile.portrait.src.src, site.url).toString()],
     },
   ];
 }
