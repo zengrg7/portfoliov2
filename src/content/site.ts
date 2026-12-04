@@ -8,13 +8,14 @@ export const site = {
   url: "https://www.bijengurung.com.np",
   title: "Bijen Gurung · Full-Stack Developer (Next.js, AI) · Nepal",
   description:
-    "Bijen Gurung is a full-stack developer in Nepal building fast web products and AI-powered tools with React, Next.js, NestJS and TypeScript. Claude certified.",
+    "Bijen Gurung is a full-stack developer in Nepal building web products, NestJS and PostgreSQL backends and AI-powered tools with Next.js and TypeScript. Claude certified.",
   keywords: [
     "Bijen Gurung",
     "Full-Stack Developer",
     "Next.js developer",
     "React developer",
     "NestJS developer",
+    "PostgreSQL",
     "TypeScript",
     "AI engineer",
     "Claude Certified",
@@ -46,6 +47,5 @@ export const nav = [
   { label: "Certifications", href: "#certifications" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ] as const satisfies readonly NavItem[];

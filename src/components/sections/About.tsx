@@ -1,19 +1,32 @@
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/content/profile";
+import { cssVars } from "@/lib/css-vars";
+
+/**
+ * The lead fills in word by word as it scrolls through the viewport (scroll-driven, see .scrub in
+ * globals.css). Words stay real text, so it reads normally; browsers without scroll timelines show it as is.
+ */
+function ScrubText({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <p className="scrub m-0 max-w-[64ch]" style={cssVars({ "--n": words.length })}>
+      {words.map((word, i) => (
+        <span key={i} className="scrub-word" style={cssVars({ "--i": i })}>
+          {word}
+          {i < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 export function About() {
   return (
     <section id="about" aria-labelledby="about-h" className="flex flex-wrap gap-x-16 gap-y-6 pt-[clamp(72px,9cqi,128px)]">
-      <div className="flex flex-[0_1_380px] flex-col gap-3">
-        <span className="section-num text-xs font-semibold tracking-[0.12em] text-accent uppercase">
-          {profile.about.since}
-        </span>
-        <h2 id="about-h" className="m-0 font-display text-[clamp(36px,4.5cqi,56px)] leading-none font-semibold tracking-[-0.02em]">
-          About
-        </h2>
-      </div>
+      <SectionHeading id="about-h" label={profile.about.since} title="About" className="flex-[0_1_380px]" />
       <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-5 text-lg leading-[1.65]">
-        <p className="m-0 max-w-[64ch]">{profile.about.lead}</p>
-        <p className="m-0 max-w-[64ch] text-muted">{profile.about.body}</p>
+        <ScrubText text={profile.about.lead} />
+        <p className="reveal reveal-blur m-0 max-w-[64ch] text-muted">{profile.about.body}</p>
       </div>
     </section>
   );

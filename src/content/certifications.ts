@@ -14,14 +14,7 @@ export const certifications: Certification[] = [
     badge: architectBadge,
     description:
       "Designing and building production-grade applications with Claude using Claude Code, the Claude Agent SDK, the Claude API and MCP.",
-    skills: [
-      "AI system design",
-      "Claude Agent SDK",
-      "Multi-agent orchestration",
-      "Tool and MCP design",
-      "Context management",
-      "Prompt engineering",
-    ],
+    skills: ["AI system design", "Multi-agent orchestration", "Tool and MCP design", "Context management"],
   },
   {
     name: "Claude Certified Developer – Foundations",
@@ -34,13 +27,6 @@ export const certifications: Certification[] = [
     badge: developerBadge,
     description:
       "Building, integrating and shipping production applications and agents on Claude with the Claude API, Claude Code, custom tools and MCP servers.",
-    skills: [
-      "Agent development",
-      "Claude API integration",
-      "MCP server development",
-      "Context engineering",
-      "Eval and debugging",
-      "Application security",
-    ],
+    skills: ["Agent development", "MCP server development", "Eval and debugging", "Application security"],
   },
 ];

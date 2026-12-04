@@ -15,14 +15,14 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary"
-          className="flex flex-[1_1_520px] justify-center whitespace-nowrap @max-[1100px]:order-3 @max-[1100px]:-mx-3 @max-[1100px]:basis-full @max-[1100px]:justify-start @max-[1100px]:overflow-x-auto @max-[1100px]:[mask-image:linear-gradient(90deg,#000_85%,transparent)] @max-[1100px]:[scrollbar-width:none]"
+          className="flex flex-[1_1_520px] justify-center whitespace-nowrap @max-[1100px]:order-3 @max-[1100px]:-mx-3 @max-[1100px]:basis-full @max-[1100px]:justify-start @max-[1100px]:overflow-x-auto @max-[1100px]:[mask-image:linear-gradient(90deg,#000_calc(100%-28px),transparent)] @max-[1100px]:[scrollbar-width:none]"
         >
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
               data-label={item.label}
-              className="nav-a rounded-sm px-3 py-[11px] text-sm font-medium text-muted hover:font-bold hover:text-fg"
+              className="nav-a rounded-sm px-3 py-[11px] text-sm font-medium text-muted hover:font-bold hover:text-fg @max-[480px]:px-2 @max-[480px]:text-[13px]"
             >
               {item.label}
             </a>
@@ -36,9 +36,7 @@ export function SiteHeader() {
             download={site.resume.fileName}
             className="btn inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm @max-[480px]:px-3 font-semibold text-fg shadow-sm hover:border-accent hover:bg-accent-soft hover:text-accent"
           >
-            <span>
-              Résumé<span className="@max-[480px]:hidden"> (PDF)</span>
-            </span>
+            <span>Résumé</span>
             <Download size={16} />
           </a>
         </div>

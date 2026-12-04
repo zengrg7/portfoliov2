@@ -13,13 +13,39 @@ export const experience: Job[] = [
         title: "Full-Stack Developer",
         dates: "May 2025 – Present",
         current: true,
-        highlights: [
-          "Build CRM integrations that publish marketing content to the website and capture inbound leads.",
-          "Automate contact sync between the project-management tool and the CRM using event-driven webhooks, replacing manual re-entry.",
-          "Implement server-side caching for frequently requested data, reducing server load and speeding up page responses.",
-          "Refactor legacy modules and remove redundant code, making the codebase faster to change and easier to maintain.",
-          "Use AI-assisted development to speed up delivery, with every change still going through code review and testing.",
-          "Work with cross-functional teammates in agile sprints to plan, build and ship features to production.",
+        groups: [
+          {
+            label: "E-commerce platform",
+            items: [
+              "Build core backend features for a multi-tenant e-commerce platform with NestJS, PostgreSQL and Prisma: catalog, inventory, orders and checkout.",
+              "Integrate eSewa wallet payments with per-merchant credentials, single-use payment attempts and full refund accounting.",
+              "Harden checkout against client-side price tampering and race conditions with server-side pricing and ordered stock locks.",
+              "Design role-based access control for store owners and staff from a single permission catalogue.",
+              "Add CI checks that run the build, unit tests and database tests on every pull request.",
+            ],
+          },
+          {
+            label: "Notification service",
+            items: [
+              "Build a NestJS service that turns platform events into email, push and real-time in-app notifications with SendGrid, Firebase Cloud Messaging and Socket.IO.",
+              "Set up staging and production deployment pipelines for the service.",
+            ],
+          },
+          {
+            label: "Company website and CRM",
+            items: [
+              "Build CRM integrations that publish marketing content to the website and capture inbound leads.",
+              "Automate contact sync between the project-management tool and the CRM with event-driven webhooks, replacing manual re-entry.",
+              "Add server-side caching for frequently requested data, reducing server load and speeding up responses.",
+            ],
+          },
+          {
+            label: "Across projects",
+            items: [
+              "Use AI-assisted development with Claude Code, with every change still going through code review and automated tests.",
+              "Plan, build and ship features in agile sprints with cross-functional teammates.",
+            ],
+          },
         ],
       },
     ],
@@ -31,10 +57,52 @@ export const experience: Job[] = [
       {
         title: "Full-Stack Developer",
         dates: "Jan 2024 – Apr 2025",
-        highlights: [
-          "Delivered full-stack Next.js applications for clients in travel, e-commerce and services, owning features from data model to UI.",
-          "Improved performance and SEO with server-side rendering, incremental static regeneration and dynamic routing.",
-          "Designed MongoDB schemas and APIs, reviewed teammates’ code and added automated tests to raise release quality.",
+        groups: [
+          {
+            label: "Alpine Club of Himalaya",
+            items: [
+              "Built a Next.js booking site with an admin CMS where the client edits every package, page, blog post and team profile.",
+              "Integrated HBL bank card payments, signing and encrypting every gateway message with JOSE.",
+              "Migrated content from the client’s old WordPress site and shipped the app in Docker.",
+            ],
+          },
+          {
+            label: "Female Guide Kathmandu",
+            items: [
+              "Built trip search by destination, activity and duration for tours across Nepal, Tibet and Bhutan, plus a B2B partner section.",
+              "Integrated Cybersource card checkout with a webhook reconciler that confirms payments the browser missed.",
+              "Added ISR with cache invalidation on every content save, per-page metadata and structured data for SEO.",
+            ],
+          },
+          {
+            label: "Trekking services company",
+            items: [
+              "Built an admin dashboard and public website on Next.js, PostgreSQL, Prisma and Better Auth.",
+              "Built a visual page editor with device-frame previews, undo history and a save queue.",
+              "Added online payments, staff payment checks and redirects that keep old URLs working.",
+            ],
+          },
+          {
+            label: "Explore Himalaya Nepal",
+            items: [
+              "Developed a travel website on Next.js and MongoDB, still in development ahead of launch.",
+            ],
+          },
+          {
+            label: "Everest Vista",
+            items: [
+              "Built a trekking booking site and admin panel on Next.js, MongoDB, Prisma and Auth.js, where staff manage packages, departure dates, bookings and reviews.",
+              "Integrated Stripe Checkout with webhook-confirmed payments, plus customer refund requests tracked from the booking history.",
+              "Sent booking, inquiry and password-reset emails to customers and staff with React Email and Resend.",
+            ],
+          },
+          {
+            label: "Across projects",
+            items: [
+              "Owned features from data model to UI, designing MongoDB and PostgreSQL schemas and the APIs on top.",
+              "Reviewed teammates’ code and added automated tests to raise release quality.",
+            ],
+          },
         ],
       },
       {

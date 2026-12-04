@@ -5,8 +5,8 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 ## Content and presentation
 
 - Every word, link, date and image shown on the page lives in `src/content/*.ts`, typed by `src/content/types.ts`. Edit copy there; components only render it.
-- Section components in `src/components/sections/` are server components. Client code is limited to `src/components/layout/ThemeToggle.tsx` and `AutoHideHeader.tsx`; keep it that way so the page ships almost no JavaScript.
-- Counts in section labels ("7 builds", "2 credentials", "6 areas") are derived from the content arrays. Adding an item updates them.
+- Section components in `src/components/sections/` are server components. Client code is limited to `src/components/layout/ThemeToggle.tsx`, `AutoHideHeader.tsx`, `ScrollReveal.tsx` and `CursorGlow.tsx`; keep it that way so the page ships almost no JavaScript.
+- Counts in section labels ("6 builds", "2 credentials", "8 areas") and the hero's project and certification stats are derived from the content arrays. Adding an item updates them.
 - Images are static imports from `src/assets/` so `next/image` gets real dimensions and blur placeholders. `public/` holds only files served at a fixed URL: `resume.pdf` and `brand/` icons for the manifest.
 
 ## Writing copy
@@ -21,7 +21,7 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 - Theme comes from `data-theme` on `<html>`, set before paint by `themeInitScript` in `src/lib/theme.ts` (saved choice, then OS preference). Theme-dependent markup swaps in CSS, not React state, so server and client HTML match.
 - The page wrapper in `src/app/page.tsx` is a size container: fluid sizes use `cqi` and breakpoints use `@max-[…px]:` container variants.
 - Effects Tailwind can't express (grid pattern, glows, numbered section labels, project click targets, motion) are named classes in `globals.css` under `@layer components`.
-- Motion is CSS only and every animation has a `prefers-reduced-motion` fallback in `globals.css`.
+- Motion uses the timing tokens in `globals.css` (`--ease-*`, `--dur-*`, `--stagger*`; a few effect-local steps such as the typewriter and rotator timings are documented beside them) and every animation has a `prefers-reduced-motion` fallback and a print fallback there. `--ease-spring*` are CSS `linear()` springs with cubic-bezier fallbacks. Add `reveal` to a block to have it rise into view (a `reveal-*` class picks the move); `ScrollReveal.tsx` triggers it and also draws the Experience `.story-rail` lines, which only ever draw forward. Titles go through `MaskedWords` so they rise word by word. The theme switch is a View Transitions circle reveal from the toggle.
 - The design source is the "Portfolio Redesign" canvas artifact. Match it when changing layout.
 
 ## SEO

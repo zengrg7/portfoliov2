@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, Download, Mail } from "@/components/ui/icons";
+import { MaskedWords } from "@/components/ui/MaskedWords";
 import { certifications } from "@/content/certifications";
 import { site } from "@/content/site";
+import { cssVars } from "@/lib/css-vars";
 
-function Row({ term, children }: { term: string; children: ReactNode }) {
+function Row({ term, index, children }: { term: string; index: number; children: ReactNode }) {
   return (
-    <div className="flex min-h-[52px] items-center justify-between gap-4 border-b border-panel-line py-3">
+    <div
+      style={cssVars({ "--ri": index })}
+      className="contact-row flex min-h-[52px] items-center justify-between gap-4 border-b border-panel-line py-3"
+    >
       <dt className="opacity-75">{term}</dt>
       <dd className="m-0 font-semibold">{children}</dd>
     </div>
@@ -32,15 +37,16 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-h"
-      className="panel reveal mt-[clamp(72px,9cqi,128px)] flex flex-wrap items-start gap-x-[clamp(40px,6cqi,96px)] gap-y-10 rounded-lg border border-[var(--panel-border)] px-[clamp(24px,6cqi,72px)] py-[clamp(32px,6cqi,72px)] text-panel-fg shadow-lg [background:var(--panel-bg)]"
+      className="panel reveal reveal-scale mt-[clamp(72px,9cqi,128px)] flex flex-wrap items-start gap-x-[clamp(40px,6cqi,96px)] gap-y-10 rounded-lg border border-[var(--panel-border)] px-[clamp(24px,6cqi,72px)] py-[clamp(32px,6cqi,72px)] text-panel-fg shadow-lg [background:var(--panel-bg)]"
     >
       <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-6">
         <span className="text-xs font-semibold tracking-[0.12em] uppercase opacity-85">Contact</span>
         <h2
           id="contact-h"
-          className="m-0 max-w-[16em] font-display text-[clamp(36px,5.5cqi,72px)] leading-none font-semibold tracking-[-0.02em]"
+          // its own trigger: the title sits well below the panel's top edge
+          className="reveal reveal-words m-0 max-w-[16em] font-display text-[clamp(36px,5.5cqi,72px)] leading-none font-semibold tracking-[-0.02em]"
         >
-          Have a role or a project in mind? Let&apos;s talk.
+          <MaskedWords text="Have a role or a project in mind? Let’s talk." />
         </h2>
         <p className="m-0 max-w-[34em] text-lg opacity-90">
           Open to full-stack and AI engineering roles. Email is the fastest way to reach me.
@@ -59,27 +65,27 @@ export function Contact() {
             className="btn inline-flex h-14 flex-[1_1_240px] items-center justify-center gap-3 rounded-md border-[1.5px] border-panel-line px-6 font-semibold hover:border-panel-fg hover:bg-panel-ghost-hover"
           >
             <Download />
-            <span>Download résumé (PDF)</span>
+            <span>Download résumé</span>
           </a>
         </div>
       </div>
 
       <dl className="m-0 flex min-w-0 flex-[1_1_300px] flex-col text-base">
-        <Row term="Email">
+        <Row term="Email" index={0}>
           <a href={`mailto:${site.email}`} className="u-link">
             <span>{site.email}</span>
           </a>
         </Row>
-        <Row term="Based in">
+        <Row term="Based in" index={1}>
           {site.location.label} · {site.location.timezone}
         </Row>
-        <Row term={site.github.label}>
+        <Row term={site.github.label} index={2}>
           <ProfileLink href={site.github.href} text={site.github.text} label={`GitHub profile, ${site.github.text}`} />
         </Row>
-        <Row term={site.linkedin.label}>
+        <Row term={site.linkedin.label} index={3}>
           <ProfileLink href={site.linkedin.href} text={site.linkedin.text} label={`LinkedIn profile, ${site.name}`} />
         </Row>
-        <Row term={site.credly.label}>
+        <Row term={site.credly.label} index={4}>
           {/* The badges live on two Credly accounts, so each gets its own link. */}
           <span className="flex flex-wrap justify-end gap-x-4">
             {certifications.map((cert) => (

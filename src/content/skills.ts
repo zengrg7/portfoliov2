@@ -1,23 +1,31 @@
 import type { EducationEntry, SkillGroup } from "./types";
 
 export const skills: SkillGroup[] = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "HTML", "CSS"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Python", "HTML", "CSS"] },
   {
     group: "Frontend",
-    items: ["React", "Next.js", "Responsive design", "Tailwind CSS", "shadcn/ui", "Material UI", "Bootstrap"],
+    items: ["React", "Next.js", "Tailwind CSS", "shadcn/ui", "Responsive design"],
   },
   {
-    group: "Backend and data",
-    items: ["NestJS", "REST APIs", "API routes", "Server Actions", "MongoDB", "Webhooks", "CRM integrations"],
+    group: "Backend",
+    items: ["NestJS", "Node.js", "REST APIs", "WebSockets", "Background jobs", "Webhooks"],
   },
+  { group: "Data", items: ["PostgreSQL", "Prisma", "MongoDB"] },
   {
     group: "AI engineering",
-    items: ["Claude API", "Claude Code", "Claude Agent SDK", "MCP", "Vercel AI SDK", "Gemini", "Prompt engineering"],
+    items: ["Claude API", "Claude Agent SDK", "Claude Code", "MCP", "Vercel AI SDK", "Prompt engineering"],
   },
-  { group: "Performance and SEO", items: ["SSR", "ISR", "Caching", "Core Web Vitals", "Technical SEO"] },
   {
-    group: "Tooling and practices",
-    items: ["Git", "Docker", "Vercel", "VPS deployment", "Automated testing", "Code review", "Agile"],
+    group: "Auth and integrations",
+    items: ["Auth0", "Better Auth", "Stripe", "eSewa", "Cybersource", "SendGrid", "Firebase Cloud Messaging", "CRM integrations"],
+  },
+  {
+    group: "Cloud and delivery",
+    items: ["Azure", "Docker", "Vercel", "CI/CD", "OpenTelemetry", "Git"],
+  },
+  {
+    group: "Quality and performance",
+    items: ["Automated testing", "Playwright", "Code review", "SSR and ISR", "Caching", "Core Web Vitals", "Technical SEO"],
   },
 ];
 

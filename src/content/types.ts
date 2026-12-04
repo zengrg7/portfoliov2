@@ -42,17 +42,38 @@ export interface Stat {
 export interface Profile {
   eyebrow: string;
   availability: string | null;
-  tagline: { before: string; highlight: string; after: string };
+  /**
+   * Hero line. The underlined phrase cycles through `highlights`; the first one is what
+   * screen readers, search engines and reduced-motion visitors get. Exactly three, because the
+   * rotation keyframes in globals.css are timed for three. `pauseHint` is the tooltip on the
+   * phrase; `pauseLabel` names its pause switch for assistive tech (the phrases are appended);
+   * the switch also stops the availability dot's pulse.
+   */
+  tagline: {
+    before: string;
+    highlights: [string, string, string];
+    after: string;
+    pauseHint: string;
+    pauseLabel: string;
+  };
   portrait: { src: StaticImageData; alt: string };
   stats: Stat[];
   about: { since: string; lead: string; body: string };
 }
 
+/** Bullets about one system or body of work inside a role, under a short label. */
+export interface HighlightGroup {
+  label: string;
+  items: string[];
+}
+
+/** A role lists plain `highlights`, or `groups` when the work spans several systems. */
 export interface Role {
   title: string;
   dates: string;
   current?: boolean;
-  highlights: string[];
+  highlights?: string[];
+  groups?: HighlightGroup[];
 }
 
 export interface Job {

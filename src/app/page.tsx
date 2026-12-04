@@ -1,4 +1,6 @@
+import { CursorGlow } from "@/components/layout/CursorGlow";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { About } from "@/components/sections/About";
 import { Certifications } from "@/components/sections/Certifications";
@@ -19,6 +21,7 @@ export default function HomePage() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <CursorGlow />
       <SiteHeader />
       <main id="main" className="[counter-reset:section]">
         <Hero />
@@ -33,6 +36,7 @@ export default function HomePage() {
         </div>
       </main>
       <SiteFooter />
+      <ScrollReveal />
     </div>
   );
 }

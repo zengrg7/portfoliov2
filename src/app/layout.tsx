@@ -71,7 +71,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="pat-grid">
+      {/* Browser extensions (e.g. ColorZilla) add attributes to <body> before React hydrates. */}
+      <body className="pat-grid" suppressHydrationWarning>
         {children}
         <Analytics />
       </body>

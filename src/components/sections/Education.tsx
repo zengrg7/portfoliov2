@@ -11,7 +11,7 @@ export function Education() {
         {education.map((entry) => (
           <li
             key={entry.degree}
-            className="reveal flex flex-col gap-1 rounded-md border border-line bg-surface px-6 py-5 shadow-sm"
+            className="reveal reveal-left flex flex-col gap-1 rounded-md border border-line bg-surface px-6 py-5 shadow-sm"
           >
             <span className="text-[13px] text-muted">{entry.years}</span>
             <h3 className="m-0 font-display text-xl leading-[1.3] font-semibold tracking-[-0.02em]">{entry.degree}</h3>

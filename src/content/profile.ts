@@ -1,24 +1,28 @@
 import portrait from "@/assets/bijen-gurung.webp";
+import { certifications } from "./certifications";
+import { featuredProjects, moreProjects } from "./projects";
 import type { Profile } from "./types";
 
 export const profile: Profile = {
   eyebrow: "Full-Stack Developer at DIGU · Nepal",
-  availability: "Open to new opportunities",
+  availability: null,
   tagline: {
     before: "Building fast web products and ",
-    highlight: "AI-powered tools",
-    after: " with React, Next.js, NestJS and TypeScript.",
+    highlights: ["AI-powered tools", "agentic workflows", "MCP integrations"],
+    after: " with Next.js, NestJS, PostgreSQL and TypeScript.",
+    pauseHint: "Tap to pause or resume",
+    pauseLabel: "Pause the hero animations",
   },
   portrait: { src: portrait, alt: "Portrait of Bijen Gurung" },
   stats: [
     { value: "4+", label: "Years in production web development" },
-    { value: "3", label: "Roles, intern to full-stack" },
-    { value: "7", label: "Live client and personal projects" },
-    { value: "2", label: "Anthropic Claude certifications" },
+    { value: "2", label: "Backend services built at DIGU" },
+    { value: String(featuredProjects.length + moreProjects.length), label: "Live client and personal sites" },
+    { value: String(certifications.length), label: "Anthropic Claude certifications" },
   ],
   about: {
-    since: "Since 2014",
-    lead: "I'm a full-stack developer who turns business requirements into reliable, well-structured web applications. My work spans the whole stack: responsive React interfaces, server-rendered Next.js apps, NestJS APIs and data models, third-party integrations and performance tuning.",
-    body: "I started writing HTML and CSS in 2014 and have shipped production software professionally since 2022. Today I focus on building scalable products and applying AI engineering, from the Claude API and Agent SDK to MCP tooling, to help teams ship faster without cutting corners on quality.",
+    since: "Since 2022",
+    lead: "I'm a full-stack developer who turns business requirements into reliable, well-structured software. Today that means NestJS and PostgreSQL backends for a multi-tenant commerce platform and a real-time notification service, alongside the Next.js and React front ends I've shipped since 2022.",
+    body: "I care about the parts users never see: payments that can't charge twice, data one tenant can never read from another, and tests that run against a real database. I build with Claude Code and the Agent SDK every day, and I hold Anthropic's Claude Developer and Architect certifications.",
   },
 };

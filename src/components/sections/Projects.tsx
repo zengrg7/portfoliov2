@@ -35,9 +35,16 @@ function Visit({ project }: { project: FeaturedProject }) {
   );
 }
 
-function Frame({ project, lead }: { project: FeaturedProject; lead?: boolean }) {
+/**
+ * Every featured project has the screenshot on the left: it wipes open from the left edge
+ * while the text slides in from the right, so the two meet in the middle.
+ */
+const FRAME_REVEAL = "reveal reveal-wipe";
+const TEXT_REVEAL = "reveal reveal-right";
+
+function Frame({ project, lead, className }: { project: FeaturedProject; lead?: boolean; className?: string }) {
   return (
-    <div className="aspect-video overflow-hidden rounded-md border border-line bg-surface-2">
+    <div className={cn("proj-frame aspect-video overflow-hidden rounded-md border border-line bg-surface-2", className)}>
       <Image
         src={project.image}
         alt=""
@@ -81,8 +88,8 @@ export function Projects() {
       <div>
         {lead ? (
           <article className="proj grid grid-cols-[7fr_5fr] items-start gap-10 pb-10 @max-[1000px]:grid-cols-2 @max-[1000px]:gap-8 @max-[760px]:grid-cols-1 @max-[760px]:gap-5">
-            <Frame project={lead} lead />
-            <div className="flex min-w-0 flex-col gap-3 pt-1.5">
+            <Frame project={lead} lead className={FRAME_REVEAL} />
+            <div className={cn("flex min-w-0 flex-col gap-3 pt-1.5", TEXT_REVEAL)}>
               <ProjectText project={lead} index={0} />
               <Stack items={lead.stack} />
               <Visit project={lead} />
@@ -96,8 +103,8 @@ export function Projects() {
               key={project.url}
               className="proj grid grid-cols-[4fr_8fr] items-center gap-10 border-b border-line py-7 last:border-b-0 last:pb-0 @max-[760px]:grid-cols-1 @max-[760px]:gap-5"
             >
-              <Frame project={project} />
-              <div className="flex min-w-0 flex-col gap-2.5">
+              <Frame project={project} className={FRAME_REVEAL} />
+              <div className={cn("flex min-w-0 flex-col gap-2.5", TEXT_REVEAL)}>
                 <ProjectText project={project} index={i + 1} short />
                 <div className="flex flex-col items-start gap-3">
                   <Stack items={project.stack} />
@@ -110,10 +117,10 @@ export function Projects() {
       </div>
 
       <div className="mt-4 flex flex-col gap-3">
-        <h3 className="m-0 text-xs font-semibold tracking-[0.12em] text-muted uppercase">More builds</h3>
+        <h3 className="reveal reveal-left m-0 text-xs font-semibold tracking-[0.12em] text-muted uppercase">More builds</h3>
         <ul className="m-0 list-none border-t border-line-strong p-0">
           {moreProjects.map((project, i) => (
-            <li key={project.url} className="reveal">
+            <li key={project.url} className="reveal reveal-row">
               <a
                 href={project.url}
                 target="_blank"

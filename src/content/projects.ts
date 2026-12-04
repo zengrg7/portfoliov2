@@ -1,6 +1,5 @@
 import alpineClub from "@/assets/projects/alpine-club-of-himalaya.jpg";
 import bondspotless from "@/assets/projects/bondspotless.jpg";
-import ecommercery from "@/assets/projects/ecommercery.png";
 import femaleGuide from "@/assets/projects/female-guide-kathmandu.jpg";
 import lakheyWears from "@/assets/projects/lakhey-wears.png";
 import leafHolidays from "@/assets/projects/leaf-holidays.png";
@@ -65,12 +64,5 @@ export const moreProjects: MoreProject[] = [
     description: "Package browsing, trip booking and online payments for a travel agency.",
     url: "https://leafholidays.vercel.app",
     image: leafHolidays,
-  },
-  {
-    name: "Ecommercery",
-    kind: "Full-stack · Personal",
-    description: "My first full-stack build: API routes and a working storefront on Next.js.",
-    url: "https://ecommerce-peach-iota.vercel.app/",
-    image: ecommercery,
   },
 ];
