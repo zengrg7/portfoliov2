@@ -10,10 +10,10 @@ export const brand = {
   night: "#272421", // --bg (dark)
   /**
    * The Open Graph image's glow and grid: the --glow and --grid colours, made stronger
-   * (0.18 vs 0.13, 0.04 vs 0.025) so they still show in a small link-preview thumbnail.
+   * (0.18 vs 0.13, 0.06 vs 0.038) so they still show in a small link-preview thumbnail.
    */
   ogGlow: "rgba(222,113,101,0.18)",
-  ogGrid: "rgba(31,28,26,0.04)",
+  ogGrid: "rgba(31,28,26,0.06)",
 } as const;
 
 /**

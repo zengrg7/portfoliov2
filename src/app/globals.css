@@ -27,7 +27,7 @@
   --glow-2: rgb(222 113 101 / 0.08);
   --glow-soft: rgb(222 113 101 / 0.07);
   --cursor-glow: rgb(222 113 101 / 0.1);
-  --grid: rgb(31 28 26 / 0.025);
+  --grid: rgb(31 28 26 / 0.038);
   --elev-sm: 0 1px 2px rgb(31 28 26 / 0.06), 0 2px 6px rgb(31 28 26 / 0.05);
   --elev-md: 0 2px 4px rgb(31 28 26 / 0.05), 0 10px 28px rgb(31 28 26 / 0.09);
   --elev-lg: 0 4px 8px rgb(31 28 26 / 0.06), 0 22px 52px rgb(31 28 26 / 0.14);
@@ -102,7 +102,7 @@
   --glow-2: rgb(217 133 117 / 0.05);
   --glow-soft: rgb(217 133 117 / 0.045);
   --cursor-glow: rgb(217 133 117 / 0.065);
-  --grid: rgb(247 243 239 / 0.018);
+  --grid: rgb(247 243 239 / 0.025);
   --elev-sm: 0 1px 2px rgb(0 0 0 / 0.35);
   --elev-md: 0 2px 4px rgb(0 0 0 / 0.25), 0 10px 28px rgb(0 0 0 / 0.3);
   --elev-lg: 0 4px 8px rgb(0 0 0 / 0.3), 0 24px 56px rgb(0 0 0 / 0.4);
