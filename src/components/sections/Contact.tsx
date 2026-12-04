@@ -28,6 +28,51 @@ function ProfileLink({ href, text, label }: { href: string; text: string; label:
   );
 }
 
+/** The contact list, in display order. */
+function rows(): { key: string; term: string; content: ReactNode }[] {
+  return [
+    {
+      key: "email",
+      term: copy.contact.email,
+      content: (
+        <a href={`mailto:${site.email}`} className="u-link">
+          <span>{site.email}</span>
+        </a>
+      ),
+    },
+    {
+      key: "location",
+      term: copy.contact.location,
+      content: (
+        <>
+          {/* On narrow screens the time zone drops to its own line, still right-aligned. */}
+          <span className="whitespace-nowrap">{site.location.label}</span>{" "}
+          <span className="whitespace-nowrap">· {site.location.timezone}</span>
+        </>
+      ),
+    },
+    ...site.profiles.map((profile) => ({
+      key: profile.href,
+      term: profile.label,
+      content: (
+        <ProfileLink href={profile.href} text={profile.text} label={`${profile.label} ${copy.contact.profile}, ${profile.text}`} />
+      ),
+    })),
+    {
+      key: "credly",
+      term: site.credly.label,
+      content: (
+        // The badges live on two Credly accounts, so each gets its own link.
+        <span className="flex flex-wrap justify-end gap-x-4">
+          {certifications.map((cert) => (
+            <ProfileLink key={cert.url} href={cert.url} text={cert.shortName} label={`${cert.name} ${copy.contact.badge}`} />
+          ))}
+        </span>
+      ),
+    },
+  ];
+}
+
 export function Contact() {
   return (
     <section
@@ -65,34 +110,12 @@ export function Contact() {
       </div>
 
       <dl className="m-0 flex min-w-0 flex-[1_1_300px] flex-col text-base">
-        <Row term={copy.contact.email} index={0}>
-          <a href={`mailto:${site.email}`} className="u-link">
-            <span>{site.email}</span>
-          </a>
-        </Row>
-        <Row term={copy.contact.location} index={1}>
-          {/* On narrow screens the time zone drops to its own line, still right-aligned. */}
-          <span className="whitespace-nowrap">{site.location.label}</span>{" "}
-          <span className="whitespace-nowrap">· {site.location.timezone}</span>
-        </Row>
-        {site.profiles.map((profile, i) => (
-          <Row key={profile.href} term={profile.label} index={2 + i}>
-            <ProfileLink href={profile.href} text={profile.text} label={`${profile.label} ${copy.contact.profile}, ${profile.text}`} />
+        {/* rows stagger in by their position in this list */}
+        {rows().map((row, i) => (
+          <Row key={row.key} term={row.term} index={i}>
+            {row.content}
           </Row>
         ))}
-        <Row term={site.credly.label} index={2 + site.profiles.length}>
-          {/* The badges live on two Credly accounts, so each gets its own link. */}
-          <span className="flex flex-wrap justify-end gap-x-4">
-            {certifications.map((cert) => (
-              <ProfileLink
-                key={cert.url}
-                href={cert.url}
-                text={cert.shortName}
-                label={`${cert.name} ${copy.contact.badge}`}
-              />
-            ))}
-          </span>
-        </Row>
       </dl>
     </section>
   );

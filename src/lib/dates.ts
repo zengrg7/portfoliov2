@@ -7,35 +7,50 @@ const RANGE = " – ";
 
 const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
-const yearOf = (month: YearMonth) => Number(month.slice(0, 4));
+/**
+ * When the page was built. The page is static, so anything counted from "now" (years worked,
+ * `dateModified`, the sitemap date, the footer's fallback year) refreshes on every deploy.
+ */
+export const builtAt = new Date();
+
+/** "2022-04" → { year: 2022, month: 4 }. */
+function parseYearMonth(value: YearMonth): { year: number; month: number } {
+  const [year, month] = value.split("-").map(Number);
+  return { year: year!, month: month! };
+}
 
 /** "2022-04" → "Apr 2022". */
-export function formatMonth(month: YearMonth): string {
-  const [year, m] = month.split("-").map(Number);
-  return monthFormat.format(new Date(Date.UTC(year!, m! - 1)));
+export function formatMonth(value: YearMonth): string {
+  const { year, month } = parseYearMonth(value);
+  return monthFormat.format(new Date(Date.UTC(year, month - 1)));
 }
 
 /** "Apr 2022 – Apr 2025", or "May 2025 – Present" when there is no end. */
 export function formatRange(start: YearMonth, end?: YearMonth): string {
-  return `${formatMonth(start)}${RANGE}${end ? formatMonth(end) : copy.experience.present}`;
+  return `${formatMonth(start)}${RANGE}${end ? formatMonth(end) : copy.present}`;
 }
 
 /** "2015 – 2022", or "2022 – Present" when there is no end. */
 export function formatYearRange(start: number, end?: number): string {
-  return `${start}${RANGE}${end ?? copy.experience.present}`;
+  return `${start}${RANGE}${end ?? copy.present}`;
 }
+
+/** A role is current while it has no `end`. */
+export const isCurrent = (role: Role) => role.end === undefined;
 
 /** Earliest start and latest end over a set of roles; no end while any role is current. */
 export function spanOf(roles: readonly Role[]): { start: YearMonth; end?: YearMonth } {
   const starts = roles.map((role) => role.start).sort();
-  const ends = roles.map((role) => role.end);
-  const current = ends.some((end) => end === undefined);
-  return { start: starts[0]!, end: current ? undefined : (ends as YearMonth[]).sort().at(-1) };
+  const ends = roles.flatMap((role) => (role.end ? [role.end] : [])).sort();
+  return { start: starts[0]!, end: roles.some(isCurrent) ? undefined : ends.at(-1) };
 }
 
-/** The job holding the current role (the one with no `end`), if any. */
+/** Earliest start and latest end over every role in a list of jobs. */
+const careerSpan = (jobs: readonly Job[]) => spanOf(jobs.flatMap((job) => job.roles));
+
+/** The job holding the current role, if any. */
 export function currentJob(jobs: readonly Job[]): Job | undefined {
-  return jobs.find((job) => job.roles.some((role) => role.end === undefined));
+  return jobs.find((job) => job.roles.some(isCurrent));
 }
 
 /** Line under a company name: dates, the role count when there are several, and the location. */
@@ -47,22 +62,19 @@ export function jobMeta(job: Job): string {
 
 /** The year the first job started. */
 export function careerStartYear(jobs: readonly Job[]): number {
-  return yearOf(spanOf(jobs.flatMap((job) => job.roles)).start);
+  return parseYearMonth(careerSpan(jobs).start).year;
 }
 
 /** "2022 – Present": the years a list of jobs covers. */
 export function careerYears(jobs: readonly Job[]): string {
-  const { start, end } = spanOf(jobs.flatMap((job) => job.roles));
-  return formatYearRange(yearOf(start), end ? yearOf(end) : undefined);
+  const { start, end } = careerSpan(jobs);
+  return formatYearRange(parseYearMonth(start).year, end ? parseYearMonth(end).year : undefined);
 }
 
-/**
- * Whole years from the first job's start to `now`. Counted at build time: the static page
- * refreshes it on every deploy.
- */
-export function yearsWorked(jobs: readonly Job[], now = new Date()): number {
-  const [year, month] = spanOf(jobs.flatMap((job) => job.roles)).start.split("-").map(Number);
-  const months = (now.getUTCFullYear() - year!) * 12 + (now.getUTCMonth() + 1 - month!);
+/** Whole years from the first job's start to `now` (the build, by default). */
+export function yearsWorked(jobs: readonly Job[], now = builtAt): number {
+  const { year, month } = parseYearMonth(careerSpan(jobs).start);
+  const months = (now.getUTCFullYear() - year) * 12 + (now.getUTCMonth() + 1 - month);
   return Math.floor(months / 12);
 }
 

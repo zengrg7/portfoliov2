@@ -66,3 +66,6 @@ export const moreProjects: MoreProject[] = [
     image: leafHolidays,
   },
 ];
+
+/** Every project on the page, featured and more. */
+export const projectCount = featuredProjects.length + moreProjects.length;

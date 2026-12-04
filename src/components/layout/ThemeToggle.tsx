@@ -99,7 +99,7 @@ export function ThemeToggle() {
       })
       // A skipped transition (hidden tab, rapid clicks) rejects `ready`; the theme still applies.
       .catch(() => {});
-    transition.finished.finally(settle);
+    transition.finished.finally(settle).catch(() => {});
   };
 
   const label =

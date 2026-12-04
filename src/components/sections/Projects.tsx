@@ -3,7 +3,7 @@ import { ArrowUpRight, ExternalLink, VisitArrow } from "@/components/ui/icons";
 import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { copy } from "@/content/copy";
-import { featuredProjects, moreProjects } from "@/content/projects";
+import { featuredProjects, moreProjects, projectCount } from "@/content/projects";
 import type { FeaturedProject } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { countLabel } from "@/lib/count";
@@ -80,11 +80,10 @@ function ProjectText({ project, index, short }: { project: FeaturedProject; inde
 
 export function Projects() {
   const [lead, ...rest] = featuredProjects;
-  const total = featuredProjects.length + moreProjects.length;
 
   return (
     <section id="projects" aria-labelledby="proj-h" className="flex flex-col gap-8 pt-section">
-      <SectionHeading id="proj-h" label={countLabel(total, copy.projects.builds)} title={copy.projects.title} />
+      <SectionHeading id="proj-h" label={countLabel(projectCount, copy.projects.builds)} title={copy.projects.title} />
 
       <div>
         {lead ? (

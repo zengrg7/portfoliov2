@@ -4,9 +4,8 @@ import { profile } from "@/content/profile";
 import { sameAs, site } from "@/content/site";
 import { education } from "@/content/education";
 import { skills } from "@/content/skills";
-import { currentJob } from "./dates";
-
-const absolute = (path: string) => new URL(path, site.url).toString();
+import { builtAt, currentJob } from "./dates";
+import { absoluteUrl } from "./url";
 
 /** schema.org ProfilePage with the Person as its main entity. */
 export function profilePageJsonLd() {
@@ -14,8 +13,7 @@ export function profilePageJsonLd() {
   const personId = `${site.url}/#person`;
   const portraitId = `${site.url}/#portrait`;
   const { src: portrait } = profile.portrait;
-  // Build time: the page is static, so it changes only when it is rebuilt.
-  const dateModified = new Date().toISOString();
+  const dateModified = builtAt.toISOString();
 
   return {
     "@context": "https://schema.org",
@@ -44,8 +42,8 @@ export function profilePageJsonLd() {
       {
         "@type": "ImageObject",
         "@id": portraitId,
-        url: absolute(portrait.src),
-        contentUrl: absolute(portrait.src),
+        url: absoluteUrl(portrait.src),
+        contentUrl: absoluteUrl(portrait.src),
         width: portrait.width,
         height: portrait.height,
         caption: profile.portrait.alt,

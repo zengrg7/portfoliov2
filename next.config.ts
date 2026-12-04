@@ -15,7 +15,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Dev only: lets a phone on the same Wi-Fi load the dev server's scripts via the LAN IP.
-  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
+  allowedDevOrigins: [
+    "192.168.*.*",
+    "10.*.*.*",
+    // 172.16.0.0/12: 172.16 to 172.31
+    ...Array.from({ length: 16 }, (_, i) => `172.${16 + i}.*.*`),
+  ],
   experimental: {
     // One page and a small Tailwind stylesheet: inlining it removes the only render-blocking request.
     inlineCss: true,

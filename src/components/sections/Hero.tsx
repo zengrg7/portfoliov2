@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight } from "@/components/ui/icons";
-import { certifications } from "@/content/certifications";
+import { badgeAlt, certifications } from "@/content/certifications";
 import { copy } from "@/content/copy";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
@@ -174,7 +174,7 @@ export function Hero() {
                   <Image
                     key={cert.name}
                     src={cert.badge}
-                    alt={`${cert.name} ${copy.certifications.badge}`}
+                    alt={badgeAlt(cert)}
                     width={48}
                     height={48}
                     quality={95}

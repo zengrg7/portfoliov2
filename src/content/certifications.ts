@@ -1,5 +1,6 @@
 import architectBadge from "@/assets/certifications/claude-certified-architect.png";
 import developerBadge from "@/assets/certifications/claude-certified-developer.png";
+import { copy } from "./copy";
 import type { Certification } from "./types";
 
 export const certifications: Certification[] = [
@@ -31,3 +32,6 @@ export const certifications: Certification[] = [
 
 /** "Claude Certified Architect & Developer", for the Open Graph image. */
 export const certificationLine = `Claude Certified ${certifications.map((cert) => cert.shortName).join(" & ")}`;
+
+/** Alt text for a certification's badge image. */
+export const badgeAlt = (cert: Certification) => `${cert.name} ${copy.certifications.badge}`;

@@ -243,7 +243,8 @@
     backdrop-filter: blur(4px);
     transition: transform var(--dur-3) var(--ease-out);
   }
-  .site-header[data-hidden="true"]:not(:focus-within) {
+  /* stays put while keyboard focus is inside; a mouse click on a link or the toggle does not pin it */
+  .site-header[data-hidden="true"]:not(:has(:focus-visible)) {
     transform: translateY(-100%);
   }
 
@@ -660,9 +661,11 @@
      then fold away from their top edge while the next phrase's letters flip in 0.25s behind.
      The keyframe percentages below assume exactly three phrases (see Profile.tagline).
      The first phrase rolls in while its line is still transparent, so it is in place as the
-     line rises; the first swap comes 2.25s after load, about 0.85s after the hero settles. */
+     line rises. It starts --rot-lead before the tagline line (.rise-3), so a longer or shorter
+     name shifts the phrases with the rest of the hero; never before load. */
   .rotator {
-    --rot-start: 0s;
+    --rot-lead: 0.59s;
+    --rot-start: max(0s, calc(var(--tagline-at) - var(--rot-lead)));
     --rot-letter-step: 28ms;
     --rot-slot: 2.5s;
     --rot-cycle: 7.5s;
@@ -1078,20 +1081,12 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-  }
+/* Reduced motion and printing both show every effect in its final state. Every animated class
+   is listed once, here; add a new effect to this list. */
+@media (prefers-reduced-motion: reduce), print {
   .rise,
   .portrait-in,
   .reveal[data-reveal],
-  a:focus-visible,
-  button:focus-visible,
-  ::view-transition-old(root),
-  ::view-transition-new(root),
   .typed-char,
   .typed-char::after,
   .rotator-word,
@@ -1105,24 +1100,40 @@
   .reveal-row .thumb img,
   .cert-badge,
   .contact-row {
-    animation: none;
+    animation: none !important;
   }
   .story-rail::after,
   .cursor-glow {
     display: none;
   }
-  /* show the first phrase, underlined, and nothing else; nothing moves, so no pause control */
+  /* show the first phrase, underlined, and nothing else */
   .rotator-word {
     background-size: 100% 2px;
   }
+  .rotator-word:not(:first-child) {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  /* nothing moves, so no pause control */
   .rotator {
     cursor: auto;
   }
   .phrase-pause {
     display: none;
-  }
-  .rotator-word:not(:first-child) {
-    visibility: hidden;
   }
   .lift:hover,
   .btn:hover,
@@ -1139,14 +1150,14 @@
   }
 }
 
-/* Printing: show everything in its final state, whatever has or hasn't scrolled into view. */
+/* Printing: also force full opacity, whatever has or hasn't scrolled into view. */
 @media print {
   .reveal[data-reveal],
   .rise,
   .portrait-in,
   .typed-char,
-  .scrub-word {
-    animation: none !important;
+  .scrub-word,
+  .rotator-char {
     opacity: 1 !important;
   }
   /* a header hidden by scrolling still prints */
@@ -1159,34 +1170,6 @@
   }
   .story-dot {
     scale: 1 !important;
-  }
-  .typed-char::after {
-    animation: none !important;
-  }
-  .rotator-char {
-    animation: none !important;
-    opacity: 1 !important;
-  }
-  .rotator-word {
-    animation: none !important;
-    background-size: 100% 2px;
-  }
-  .rotator-word:not(:first-child) {
-    visibility: hidden;
-  }
-  .story-rail::after,
-  .cursor-glow {
-    display: none;
-  }
-  .reveal-heading > *,
-  .mask-word > span,
-  .reveal-row .thumb img,
-  .reveal-wipe img,
-  .cert-badge,
-  .contact-row,
-  .hero-badge,
-  .count {
-    animation: none !important;
   }
   /* stats that never scrolled into view would otherwise print as 0 */
   .reveal[data-reveal="pending"] .count {

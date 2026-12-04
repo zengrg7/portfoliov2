@@ -2,13 +2,14 @@ import portrait from "@/assets/bijen-gurung.webp";
 import { careerStartYear, currentJob, yearsWorked } from "@/lib/dates";
 import { certifications } from "./certifications";
 import { experience } from "./experience";
-import { featuredProjects, moreProjects } from "./projects";
+import { projectCount } from "./projects";
 import { site } from "./site";
 import type { Profile } from "./types";
 
 const employer = currentJob(experience);
 const employerName = employer?.shortName ?? employer?.company;
 const since = careerStartYear(experience);
+const backendServices = (employer?.roles ?? []).flatMap((role) => role.groups ?? []).filter((group) => group.backendService);
 
 export const profile: Profile = {
   eyebrow: [employerName ? `${site.jobTitle} at ${employerName}` : site.jobTitle, site.location.countryName].join(" · "),
@@ -21,13 +22,13 @@ export const profile: Profile = {
   portrait: { src: portrait, alt: "Portrait of Bijen Gurung" },
   stats: [
     { value: `${yearsWorked(experience)}+`, label: "Years in production web development" },
-    { value: "2", label: `Backend services built at ${employerName}` },
-    { value: String(featuredProjects.length + moreProjects.length), label: "Live client and personal sites" },
+    { value: String(backendServices.length), label: employerName ? `Backend services built at ${employerName}` : "Backend services built" },
+    { value: String(projectCount), label: "Live client and personal sites" },
     { value: String(certifications.length), label: "Anthropic Claude certifications" },
   ],
   about: {
     lead: `I'm a full-stack developer who turns business requirements into reliable, well-structured software. Today that means NestJS and PostgreSQL backends for a multi-tenant commerce platform and a real-time notification service, alongside the Next.js and React front ends I've shipped since ${since}.`,
-    body: "I care about the parts users never see: payments that can't charge twice, data one tenant can never read from another, and tests that run against a real database. I build with Claude Code and the Agent SDK every day, and I hold Anthropic's Claude Developer and Architect certifications.",
+    body: "I care about the parts users never see: payments people can trust, customer data that stays private, and tests that run against a real database. I build with Claude Code and the Agent SDK every day, and I hold Anthropic's Claude Developer and Architect certifications.",
   },
 };
 

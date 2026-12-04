@@ -65,6 +65,8 @@ export interface Profile {
 export interface HighlightGroup {
   label: string;
   items: string[];
+  /** Set on groups that describe a backend service built in the role; the hero counts them. */
+  backendService?: true;
 }
 
 /** A calendar month as "YYYY-MM", for example "2022-04". */
@@ -141,6 +143,8 @@ export type CountNoun = readonly [singular: string, plural: string];
 /** Fixed interface copy: section titles, button text, link labels and assistive-tech names. */
 export interface Copy {
   skipLink: string;
+  /** Open end of a date range, for roles and schools. */
+  present: string;
   /** Appended to the accessible name of every link that opens in a new tab. */
   newTab: string;
   header: { navLabel: string; home: string; resume: string };
@@ -158,7 +162,7 @@ export interface Copy {
     pauseLabel: string;
   };
   about: { title: string; since: string };
-  experience: { title: string; current: string; present: string; roles: CountNoun };
+  experience: { title: string; current: string; roles: CountNoun };
   certifications: {
     title: string;
     credentials: CountNoun;

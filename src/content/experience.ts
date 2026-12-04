@@ -5,6 +5,7 @@ import type { Job } from "./types";
  * name the outcome, and keep company-internal names, systems and processes out.
  * Client projects that are live on the public web may be named.
  * Date labels, role counts and the current badge are derived from `start` and `end`.
+ * Mark each group that is a backend service with `backendService`: the hero counts them.
  */
 export const experience: Job[] = [
   {
@@ -17,16 +18,18 @@ export const experience: Job[] = [
         groups: [
           {
             label: "E-commerce platform",
+            backendService: true,
             items: [
               "Build core backend features for a multi-tenant e-commerce platform with NestJS, PostgreSQL and Prisma: catalog, inventory, orders and checkout.",
-              "Integrate eSewa wallet payments with per-merchant credentials, idempotent payment handling and full refund accounting.",
-              "Harden checkout against client-side price tampering and race conditions with server-side pricing and inventory locking.",
+              "Integrate eSewa wallet payments and refunds, so a customer is never charged twice for one order.",
+              "Secure checkout so prices and stock levels stay correct, even when many customers order at once.",
               "Design role-based access control for store owners and staff.",
               "Add CI checks that run the build, unit tests and database tests on every pull request.",
             ],
           },
           {
             label: "Notification service",
+            backendService: true,
             items: [
               "Build a NestJS service that turns platform events into email, push and real-time in-app notifications with SendGrid, Firebase Cloud Messaging and Socket.IO.",
               "Set up staging and production deployment pipelines for the service.",
@@ -36,7 +39,7 @@ export const experience: Job[] = [
             label: "Company website and CRM",
             items: [
               "Build CRM integrations that publish marketing content to the website and capture inbound leads.",
-              "Automate contact sync between the project-management tool and the CRM with event-driven webhooks, replacing manual re-entry.",
+              "Automate data sync between business tools, replacing manual re-entry.",
               "Add server-side caching for frequently requested data, reducing server load and speeding up responses.",
             ],
           },

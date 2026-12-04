@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { certifications } from "@/content/certifications";
+import { badgeAlt, certifications } from "@/content/certifications";
 import { copy } from "@/content/copy";
 import { countLabel } from "@/lib/count";
 import { formatMonth } from "@/lib/dates";
@@ -21,7 +21,7 @@ export function Certifications() {
               <span className="cert-badge flex-none rounded-md border border-line p-2 [background:radial-gradient(closest-side,var(--glow),transparent),var(--surface-2)]">
                 <Image
                   src={cert.badge}
-                  alt={`${cert.name} ${copy.certifications.badge}`}
+                  alt={badgeAlt(cert)}
                   width={72}
                   height={72}
                   sizes="72px"

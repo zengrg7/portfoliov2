@@ -2,7 +2,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { copy } from "@/content/copy";
 import { experience } from "@/content/experience";
 import { cn } from "@/lib/cn";
-import { careerYears, formatRange, jobMeta } from "@/lib/dates";
+import { careerYears, formatRange, isCurrent, jobMeta } from "@/lib/dates";
 
 function Highlights({ items }: { items: string[] }) {
   return (
@@ -41,7 +41,7 @@ export function Experience() {
                     aria-hidden="true"
                     className={cn(
                       "story-dot absolute top-2 -left-[31px] z-10 box-border size-3 rounded-full border-2 border-accent-fill",
-                      role.end ? "bg-surface" : "bg-accent-fill",
+                      isCurrent(role) ? "bg-accent-fill" : "bg-surface",
                     )}
                   />
                   {/* the role moves in; the dot stays pinned to the line */}
@@ -49,11 +49,11 @@ export function Experience() {
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <h4 className="m-0 text-lg font-semibold">{role.title}</h4>
-                        {role.end ? null : (
+                        {isCurrent(role) ? (
                           <span className="rounded-sm bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">
                             {copy.experience.current}
                           </span>
-                        )}
+                        ) : null}
                       </div>
                       <span className="text-[13px] text-muted">{formatRange(role.start, role.end)}</span>
                     </div>

@@ -11,6 +11,8 @@ const titles = {
 /** Interface copy that isn't about Bijen: titles, buttons and labels. Counts and dates are added by the components. */
 export const copy = {
   skipLink: "Skip to content",
+  /** Open end of a date range, for roles and schools. */
+  present: "Present",
   newTab: "(opens in new tab)",
   header: { navLabel: "Primary", home: "home", resume: "Résumé" },
   nav: [
@@ -30,7 +32,7 @@ export const copy = {
     pauseLabel: "Pause the hero animations",
   },
   about: { title: "About", since: "Since" },
-  experience: { title: titles.experience, current: "Current", present: "Present", roles: ["role", "roles"] },
+  experience: { title: titles.experience, current: "Current", roles: ["role", "roles"] },
   certifications: {
     title: titles.certifications,
     credentials: ["credential", "credentials"],
