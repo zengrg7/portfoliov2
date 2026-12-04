@@ -4,7 +4,7 @@ import { certifications } from "@/content/certifications";
 import { copy } from "@/content/copy";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
-import { cssVars as vars } from "@/lib/css-vars";
+import { cssVars } from "@/lib/css-vars";
 
 /**
  * The name types out one character at a time with a caret (timing in globals.css).
@@ -21,7 +21,7 @@ function TypedName({ name }: { name: string }) {
           return (
             <span key={`${word}-${w}`}>
               {w > 0 ? (
-                <span className="typed-char" style={vars({ "--c": start - 1 })}>
+                <span className="typed-char" style={cssVars({ "--c": start - 1 })}>
                   {" "}
                 </span>
               ) : null}
@@ -32,7 +32,7 @@ function TypedName({ name }: { name: string }) {
                     <span
                       key={index}
                       className={index === chars.length - 1 ? "typed-char typed-last" : "typed-char"}
-                      style={vars({ "--c": index })}
+                      style={cssVars({ "--c": index })}
                     >
                       {ch}
                     </span>
@@ -61,9 +61,9 @@ function RotatingPhrase({ phrases, hint }: { phrases: readonly string[]; hint: s
       <span className="sr-only">{phrases[0]}</span>
       <label htmlFor={PHRASE_PAUSE_ID} aria-hidden="true" title={hint} className="rotator text-accent">
         {phrases.map((phrase, w) => (
-          <span key={phrase} className="rotator-word" style={vars({ "--w": w })}>
+          <span key={phrase} className="rotator-word" style={cssVars({ "--w": w })}>
             {[...phrase].map((ch, c) => (
-              <span key={c} className="rotator-char" style={vars({ "--c": c })}>
+              <span key={c} className="rotator-char" style={cssVars({ "--c": c })}>
                 {/* each letter is inline-block so it can move; a plain space would collapse */}
                 {ch === " " ? "\u00a0" : ch}
               </span>
@@ -99,7 +99,7 @@ function StatValue({ value }: { value: string }) {
     <>
       <span className="sr-only">{value}</span>
       <span aria-hidden="true">
-        <span className="count" style={vars({ "--to": Number(num) })} />
+        <span className="count" style={cssVars({ "--to": Number(num) })} />
         {suffix}
       </span>
     </>
@@ -109,11 +109,17 @@ function StatValue({ value }: { value: string }) {
 export function Hero() {
   const { tagline } = profile;
   return (
-    <section id="top" className="hero" aria-labelledby="hero-name">
+    <section
+      id="top"
+      className="hero"
+      aria-labelledby="hero-name"
+      // the hero's entrance is timed off the name's length (see .hero in globals.css)
+      style={cssVars({ "--name-len": [...site.name].length })}
+    >
       <div className="relative mx-auto flex max-w-[1280px] flex-col gap-[clamp(40px,5cqi,72px)] px-[clamp(16px,4cqi,48px)] pt-[clamp(48px,7cqi,112px)] pb-[clamp(32px,4cqi,56px)]">
         <div className="flex flex-wrap items-center gap-x-[clamp(40px,6cqi,96px)] gap-y-12">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[clamp(20px,3cqi,32px)]">
-            <p className="rise rise-1 eyebrow-rule m-0 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
+            <p className="rise rise-1 eyebrow eyebrow-rule m-0 text-accent">
               {profile.eyebrow}
             </p>
 
@@ -126,10 +132,10 @@ export function Hero() {
 
             <p className="rise rise-3 m-0 max-w-[22em] font-display text-[clamp(24px,3.2cqi,42px)] leading-[1.2] font-medium tracking-[-0.015em] text-muted italic">
               {tagline.before}
-              <RotatingPhrase phrases={tagline.highlights} hint={tagline.pauseHint} />
+              <RotatingPhrase phrases={tagline.highlights} hint={copy.hero.pauseHint} />
               {tagline.after}
             </p>
-            <PhrasePause phrases={tagline.highlights} label={tagline.pauseLabel} />
+            <PhrasePause phrases={tagline.highlights} label={copy.hero.pauseLabel} />
 
             <div className="rise rise-4 flex flex-wrap gap-3">
               <a
@@ -168,12 +174,12 @@ export function Hero() {
                   <Image
                     key={cert.name}
                     src={cert.badge}
-                    alt={`${cert.name} badge`}
+                    alt={`${cert.name} ${copy.certifications.badge}`}
                     width={48}
                     height={48}
                     quality={95}
                     className="hero-badge block size-12 object-contain"
-                    style={vars({ "--b": i })}
+                    style={cssVars({ "--b": i })}
                   />
                 ))}
               </div>

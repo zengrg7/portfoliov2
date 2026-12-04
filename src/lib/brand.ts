@@ -1,6 +1,6 @@
 /**
  * Brand values for places CSS variables can't reach: the Open Graph image, the web manifest and
- * the browser theme colour. They mirror the light and dark tokens in globals.css; change both together.
+ * the browser theme colour. The colours mirror the light and dark tokens in globals.css; change both together.
  */
 export const brand = {
   paper: "#FAF9F5", // --bg (light), also the logo ink
@@ -8,8 +8,12 @@ export const brand = {
   muted: "#5E5D59", // --muted (light)
   accent: "#B4552F", // --accent-fill (light)
   night: "#262624", // --bg (dark)
-  glow: "rgba(217,119,87,0.18)",
-  grid: "rgba(31,30,29,0.04)",
+  /**
+   * The Open Graph image's glow and grid: the --glow and --grid colours, made stronger
+   * (0.18 vs 0.13, 0.04 vs 0.025) so they still show in a small link-preview thumbnail.
+   */
+  ogGlow: "rgba(217,119,87,0.18)",
+  ogGrid: "rgba(31,30,29,0.04)",
 } as const;
 
 /**

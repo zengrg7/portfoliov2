@@ -1,15 +1,16 @@
 import { certifications } from "@/content/certifications";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
-import { site } from "@/content/site";
+import { sameAs, site } from "@/content/site";
 import { education } from "@/content/education";
 import { skills } from "@/content/skills";
+import { currentJob } from "./dates";
 
 const absolute = (path: string) => new URL(path, site.url).toString();
 
 /** schema.org ProfilePage with the Person as its main entity. */
 export function profilePageJsonLd() {
-  const currentEmployer = experience[0]?.company;
+  const currentEmployer = currentJob(experience)?.company;
   const personId = `${site.url}/#person`;
   const portraitId = `${site.url}/#portrait`;
   const { src: portrait } = profile.portrait;
@@ -66,7 +67,7 @@ export function profilePageJsonLd() {
           addressLocality: site.location.city,
           addressCountry: site.location.country,
         },
-        sameAs: site.sameAs,
+        sameAs,
         ...(currentEmployer ? { worksFor: { "@type": "Organization", name: currentEmployer } } : {}),
         hasOccupation: {
           "@type": "Occupation",
@@ -84,7 +85,7 @@ export function profilePageJsonLd() {
           "@type": "EducationalOccupationalCredential",
           name: cert.name,
           credentialCategory: "certification",
-          dateCreated: cert.issuedISO,
+          dateCreated: cert.issued,
           url: cert.url,
           recognizedBy: { "@type": "Organization", name: cert.issuer },
         })),

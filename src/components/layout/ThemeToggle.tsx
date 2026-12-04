@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { copy } from "@/content/copy";
-import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
+import { prefersReducedMotion } from "@/lib/motion";
+import { THEME_COLOR, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 
 // The new theme grows out of the button as a circle, timed by --dur-4 and --ease-out in globals.css:
 // a strong ease-out, so the circle answers the click at once and slows as it fills the screen.
@@ -44,6 +45,15 @@ export function ThemeToggle() {
   const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, getServerTheme);
   const button = useRef<HTMLButtonElement>(null);
 
+  // The theme-color tags follow the OS preference; point them at the page's theme instead,
+  // so the browser chrome matches a saved or toggled choice.
+  useEffect(() => {
+    if (!theme) return;
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.content = THEME_COLOR[theme];
+    }
+  }, [theme]);
+
   const toggle = () => {
     const root = document.documentElement;
     // Flip whatever theme is current when the switch actually happens: the view transition calls
@@ -60,7 +70,7 @@ export function ThemeToggle() {
     };
     const settle = () => root.classList.remove(SWITCHING_CLASS);
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = prefersReducedMotion();
     if (!("startViewTransition" in document) || reduce || !button.current) {
       apply();
       // read a style so the new colours apply with transitions off, then turn them back on

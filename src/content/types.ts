@@ -25,11 +25,11 @@ export interface Site {
   /** X (Twitter) profile. `text` is the handle with the @, also used for twitter:site and twitter:creator. */
   x: SocialLink & { text: `@${string}` };
   resume: { href: string; fileName: string };
-  github: SocialLink;
-  linkedin: SocialLink;
+  /** Profiles listed in Contact and /llms.txt, in order. Adding one here adds it everywhere. */
+  profiles: SocialLink[];
+  /** Profiles not shown on the page, listed only in schema.org sameAs so search engines can match the person. */
+  otherProfiles: string[];
   credly: { label: string };
-  /** Every public profile, used for schema.org sameAs. */
-  sameAs: string[];
 }
 
 export interface NavItem {
@@ -44,24 +44,21 @@ export interface Stat {
 
 export interface Profile {
   eyebrow: string;
+  /** One line for link previews (the Open Graph image). */
+  shareLine: string;
   /**
    * Hero line. The underlined phrase cycles through `highlights`; the first one is what
    * screen readers, search engines and reduced-motion visitors get. Exactly three, because the
-   * rotation keyframes in globals.css are timed for three. `pauseHint` is the tooltip on the
-   * phrase; `pauseLabel` names its pause switch for assistive tech (the phrases are appended).
+   * rotation keyframes in globals.css are timed for three.
    */
-  /** One line for link previews (the Open Graph image). */
-  shareLine: string;
   tagline: {
     before: string;
     highlights: [string, string, string];
     after: string;
-    pauseHint: string;
-    pauseLabel: string;
   };
   portrait: { src: StaticImageData; alt: string };
   stats: Stat[];
-  about: { since: string; lead: string; body: string };
+  about: { lead: string; body: string };
 }
 
 /** Bullets about one system or body of work inside a role, under a short label. */
@@ -87,6 +84,8 @@ export interface Role {
 
 export interface Job {
   company: string;
+  /** How the company is named in running text, for example "DIGU". Defaults to `company`. */
+  shortName?: string;
   /** Shown after the dates and role count, for example "Nepal". */
   location?: string;
   roles: Role[];
@@ -97,10 +96,8 @@ export interface Certification {
   /** Short link text, for example "Architect". */
   shortName: string;
   issuer: string;
-  issued: string;
-  expires: string;
-  /** ISO date, used for structured data. */
-  issuedISO: string;
+  issued: YearMonth;
+  expires: YearMonth;
   url: string;
   badge: StaticImageData;
   description: string;
@@ -138,30 +135,41 @@ export interface EducationEntry {
   school: string;
 }
 
+/** A noun in its two forms, for counts: ["role", "roles"]. */
+export type CountNoun = readonly [singular: string, plural: string];
+
 /** Fixed interface copy: section titles, button text, link labels and assistive-tech names. */
 export interface Copy {
   skipLink: string;
   /** Appended to the accessible name of every link that opens in a new tab. */
   newTab: string;
   header: { navLabel: string; home: string; resume: string };
+  /** Header links to the sections, in page order. */
+  nav: readonly NavItem[];
   theme: { toggle: string; toLight: string; toDark: string };
-  footer: { backToTop: string };
+  footer: { backToTop: string; copyright: string };
   hero: {
     primary: { label: string; href: `#${string}` };
     secondary: { label: string; href: `#${string}` };
     statsLabel: string;
+    /** Tooltip on the rotating phrase. */
+    pauseHint: string;
+    /** Accessible name of the phrase's pause switch; the phrases are appended. */
+    pauseLabel: string;
   };
-  about: { title: string };
-  experience: { title: string; current: string; present: string; roles: string };
+  about: { title: string; since: string };
+  experience: { title: string; current: string; present: string; roles: CountNoun };
   certifications: {
     title: string;
-    credentials: [singular: string, plural: string];
+    credentials: CountNoun;
     skillsLabel: string;
     verify: string;
     validUntil: string;
+    /** Appended to a certification's name for its badge image's alt text. */
+    badge: string;
   };
-  projects: { title: string; builds: string; stackLabel: string; visit: string; moreTitle: string };
-  skills: { title: string; areas: string };
+  projects: { title: string; builds: CountNoun; stackLabel: string; visit: string; moreTitle: string };
+  skills: { title: string; areas: CountNoun };
   education: { title: string };
   contact: {
     eyebrow: string;

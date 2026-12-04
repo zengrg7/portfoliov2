@@ -2,8 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
-import { brand } from "@/lib/brand";
-import { themeInitScript } from "@/lib/theme";
+import { THEME_COLOR, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -62,9 +61,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Before hydration these follow the OS; ThemeToggle then sets both to the page's theme.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: brand.paper },
-    { media: "(prefers-color-scheme: dark)", color: brand.night },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
   ],
   colorScheme: "light dark",
 };

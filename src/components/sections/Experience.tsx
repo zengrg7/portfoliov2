@@ -60,7 +60,7 @@ export function Experience() {
                     {role.highlights ? <Highlights items={role.highlights} /> : null}
                     {role.groups?.map((group) => (
                       <div key={group.label} className="flex flex-col gap-2 pt-1">
-                        <h5 className="reveal reveal-blur m-0 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
+                        <h5 className="reveal reveal-blur eyebrow m-0 text-accent">
                           {group.label}
                         </h5>
                         <Highlights items={group.items} />

@@ -15,5 +15,3 @@ export const education: EducationEntry[] = [
     school: "Prasadi Academy",
   },
 ];
-
-export const yearsOf = (entry: EducationEntry) => `${entry.startYear} – ${entry.endYear}`;

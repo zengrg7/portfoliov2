@@ -4,13 +4,13 @@ import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { certifications } from "@/content/certifications";
 import { copy } from "@/content/copy";
+import { countLabel } from "@/lib/count";
+import { formatMonth } from "@/lib/dates";
 
 export function Certifications() {
-  const count = certifications.length;
-  const [one, many] = copy.certifications.credentials;
   return (
     <section id="certifications" aria-labelledby="cert-h" className="flex flex-col gap-8 pt-section">
-      <SectionHeading id="cert-h" label={`${count} ${count === 1 ? one : many}`} title={copy.certifications.title} />
+      <SectionHeading id="cert-h" label={countLabel(certifications.length, copy.certifications.credentials)} title={copy.certifications.title} />
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,440px),1fr))] gap-5 p-0">
         {certifications.map((cert) => (
           <li
@@ -21,7 +21,7 @@ export function Certifications() {
               <span className="cert-badge flex-none rounded-md border border-line p-2 [background:radial-gradient(closest-side,var(--glow),transparent),var(--surface-2)]">
                 <Image
                   src={cert.badge}
-                  alt={`${cert.name} badge`}
+                  alt={`${cert.name} ${copy.certifications.badge}`}
                   width={72}
                   height={72}
                   sizes="72px"
@@ -30,8 +30,8 @@ export function Certifications() {
                 />
               </span>
               <div className="flex min-w-0 flex-col gap-1">
-                <span className="text-xs font-semibold tracking-[0.12em] text-muted uppercase">
-                  {cert.issuer} · {cert.issued}
+                <span className="eyebrow text-muted">
+                  {cert.issuer} · {formatMonth(cert.issued)}
                 </span>
                 <h3 className="m-0 font-display text-[clamp(20px,2cqi,24px)] leading-[1.2] font-semibold tracking-[-0.02em]">
                   {cert.name}
@@ -56,7 +56,7 @@ export function Certifications() {
                 <ArrowUpRight size={16} />
               </NewTabLink>
               <span className="text-[13px] text-muted">
-                {copy.certifications.validUntil} {cert.expires}
+                {copy.certifications.validUntil} {formatMonth(cert.expires)}
               </span>
             </div>
           </li>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 // Reveal a block once its top is this far up from the viewport's bottom edge, so the entrance
 // plays where it can be seen, not just under the fold. Short blocks at the very end of the page
@@ -19,7 +20,7 @@ const RAIL_TIP_AT = 0.6;
  */
 function useStoryRails() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     const rails = Array.from(document.querySelectorAll<HTMLElement>(".story-rail")).map((el) => ({
       el,
@@ -86,7 +87,7 @@ export function ScrollReveal() {
   useStoryRails();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     if (!("IntersectionObserver" in window)) return;
 
     // Only blocks wholly below the fold are hidden: anything already painted stays put.

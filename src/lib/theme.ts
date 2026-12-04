@@ -1,4 +1,9 @@
+import { brand } from "./brand";
+
 export type Theme = "light" | "dark";
+
+/** Browser theme colour for each theme: the page background. */
+export const THEME_COLOR: Record<Theme, string> = { light: brand.paper, dark: brand.night };
 
 export const THEME_STORAGE_KEY = "theme";
 

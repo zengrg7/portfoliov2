@@ -7,9 +7,8 @@ export const certifications: Certification[] = [
     name: "Claude Certified Architect – Foundations",
     shortName: "Architect",
     issuer: "Anthropic",
-    issued: "Nov 2026",
-    expires: "Nov 2027",
-    issuedISO: "2026-11",
+    issued: "2026-11",
+    expires: "2027-11",
     url: "https://www.credly.com/badges/adaeba29-9f33-4976-ac45-bc262064963c",
     badge: architectBadge,
     description:
@@ -20,9 +19,8 @@ export const certifications: Certification[] = [
     name: "Claude Certified Developer – Foundations",
     shortName: "Developer",
     issuer: "Anthropic",
-    issued: "Sep 2026",
-    expires: "Sep 2027",
-    issuedISO: "2026-09",
+    issued: "2026-09",
+    expires: "2027-09",
     url: "https://www.credly.com/badges/bf4a1552-1e4b-4b56-a731-00e1861d65f3",
     badge: developerBadge,
     description:

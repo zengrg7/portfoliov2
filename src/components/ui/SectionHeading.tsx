@@ -12,7 +12,7 @@ interface SectionHeadingProps {
 export function SectionHeading({ id, label, title, className }: SectionHeadingProps) {
   return (
     <div className={cn("reveal reveal-heading flex flex-col gap-3", className)}>
-      <span className="section-num text-xs font-semibold tracking-[0.12em] text-accent uppercase">
+      <span className="section-num eyebrow text-accent">
         {label}
       </span>
       <h2

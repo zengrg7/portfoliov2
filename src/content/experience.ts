@@ -3,11 +3,13 @@ import type { Job } from "./types";
 /**
  * Work history, newest first. Keep bullets ATS-friendly: start with a strong verb,
  * name the outcome, and keep company-internal names, systems and processes out.
+ * Client projects that are live on the public web may be named.
  * Date labels, role counts and the current badge are derived from `start` and `end`.
  */
 export const experience: Job[] = [
   {
     company: "DIGU, LLC",
+    shortName: "DIGU",
     roles: [
       {
         title: "Full-Stack Developer",
@@ -17,9 +19,9 @@ export const experience: Job[] = [
             label: "E-commerce platform",
             items: [
               "Build core backend features for a multi-tenant e-commerce platform with NestJS, PostgreSQL and Prisma: catalog, inventory, orders and checkout.",
-              "Integrate eSewa wallet payments with per-merchant credentials, single-use payment attempts and full refund accounting.",
-              "Harden checkout against client-side price tampering and race conditions with server-side pricing and ordered stock locks.",
-              "Design role-based access control for store owners and staff from a single permission catalogue.",
+              "Integrate eSewa wallet payments with per-merchant credentials, idempotent payment handling and full refund accounting.",
+              "Harden checkout against client-side price tampering and race conditions with server-side pricing and inventory locking.",
+              "Design role-based access control for store owners and staff.",
               "Add CI checks that run the build, unit tests and database tests on every pull request.",
             ],
           },
@@ -62,7 +64,7 @@ export const experience: Job[] = [
             label: "Alpine Club of Himalaya",
             items: [
               "Built a Next.js booking site with an admin CMS where the client edits every package, page, blog post and team profile.",
-              "Integrated HBL bank card payments, signing and encrypting every gateway message with JOSE.",
+              "Integrated HBL bank card payments with signed and encrypted gateway messages.",
               "Migrated content from the client’s old WordPress site and shipped the app in Docker.",
             ],
           },
@@ -70,7 +72,7 @@ export const experience: Job[] = [
             label: "Female Guide Kathmandu",
             items: [
               "Built trip search by destination, activity and duration for tours across Nepal, Tibet and Bhutan, plus a B2B partner section.",
-              "Integrated Cybersource card checkout with a webhook reconciler that confirms payments the browser missed.",
+              "Integrated Cybersource card checkout with webhook-based payment confirmation.",
               "Added ISR with cache invalidation on every content save, per-page metadata and structured data for SEO.",
             ],
           },

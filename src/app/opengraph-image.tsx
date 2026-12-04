@@ -22,7 +22,7 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           padding: "72px 80px",
           backgroundColor: brand.paper,
-          backgroundImage: `radial-gradient(60% 80% at 95% 0%, ${brand.glow}, transparent 70%), linear-gradient(${brand.grid} 1px, transparent 1px), linear-gradient(90deg, ${brand.grid} 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(60% 80% at 95% 0%, ${brand.ogGlow}, transparent 70%), linear-gradient(${brand.ogGrid} 1px, transparent 1px), linear-gradient(90deg, ${brand.ogGrid} 1px, transparent 1px)`,
           backgroundSize: "100% 100%, 32px 32px, 32px 32px",
           color: brand.ink,
         }}

@@ -36,7 +36,7 @@ export function Contact() {
       className="panel reveal reveal-scale mt-section flex flex-wrap items-start gap-x-[clamp(40px,6cqi,96px)] gap-y-10 rounded-lg border border-panel-border px-[clamp(24px,6cqi,72px)] py-[clamp(32px,6cqi,72px)] text-panel-fg shadow-lg [background:var(--panel-bg)]"
     >
       <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-6">
-        <span className="text-xs font-semibold tracking-[0.12em] uppercase opacity-85">{copy.contact.eyebrow}</span>
+        <span className="eyebrow opacity-85">{copy.contact.eyebrow}</span>
         <h2
           id="contact-h"
           // its own trigger: the title sits well below the panel's top edge
@@ -75,16 +75,12 @@ export function Contact() {
           <span className="whitespace-nowrap">{site.location.label}</span>{" "}
           <span className="whitespace-nowrap">· {site.location.timezone}</span>
         </Row>
-        <Row term={site.github.label} index={2}>
-          <ProfileLink href={site.github.href} text={site.github.text} label={`${site.github.label} ${copy.contact.profile}, ${site.github.text}`} />
-        </Row>
-        <Row term={site.linkedin.label} index={3}>
-          <ProfileLink href={site.linkedin.href} text={site.linkedin.text} label={`${site.linkedin.label} ${copy.contact.profile}, ${site.name}`} />
-        </Row>
-        <Row term={site.x.label} index={4}>
-          <ProfileLink href={site.x.href} text={site.x.text} label={`${site.x.label} ${copy.contact.profile}, ${site.x.text}`} />
-        </Row>
-        <Row term={site.credly.label} index={5}>
+        {site.profiles.map((profile, i) => (
+          <Row key={profile.href} term={profile.label} index={2 + i}>
+            <ProfileLink href={profile.href} text={profile.text} label={`${profile.label} ${copy.contact.profile}, ${profile.text}`} />
+          </Row>
+        ))}
+        <Row term={site.credly.label} index={2 + site.profiles.length}>
           {/* The badges live on two Credly accounts, so each gets its own link. */}
           <span className="flex flex-wrap justify-end gap-x-4">
             {certifications.map((cert) => (

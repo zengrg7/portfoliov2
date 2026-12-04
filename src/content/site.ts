@@ -1,4 +1,4 @@
-import type { NavItem, Site } from "./types";
+import type { Site } from "./types";
 
 const github = { label: "GitHub", text: "zengrg7", href: "https://github.com/zengrg7" } as const;
 const linkedin = {
@@ -40,24 +40,12 @@ export const site = {
     timezone: "UTC+5:45",
   },
   resume: { href: "/resume.pdf", fileName: "Bijen-Gurung-Resume.pdf" },
-  github,
-  linkedin,
   x,
+  profiles: [github, linkedin, x],
+  otherProfiles: ["https://www.facebook.com/zengrg777", "https://www.instagram.com/zengrg77"],
   // Links come from each certification's own Credly URL; the badges sit on two accounts.
   credly: { label: "Credly" },
-  sameAs: [
-    github.href,
-    linkedin.href,
-    "https://www.facebook.com/zengrg777",
-    "https://www.instagram.com/zengrg77",
-    x.href,
-  ],
 } as const satisfies Site;
 
-export const nav = [
-  { label: "Experience", href: "#experience" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-] as const satisfies readonly NavItem[];
+/** Every public profile, for schema.org sameAs. */
+export const sameAs = [...site.profiles.map((profile) => profile.href), ...site.otherProfiles];

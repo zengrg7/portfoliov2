@@ -6,6 +6,7 @@ import { copy } from "@/content/copy";
 import { featuredProjects, moreProjects } from "@/content/projects";
 import type { FeaturedProject } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { countLabel } from "@/lib/count";
 
 const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -83,7 +84,7 @@ export function Projects() {
 
   return (
     <section id="projects" aria-labelledby="proj-h" className="flex flex-col gap-8 pt-section">
-      <SectionHeading id="proj-h" label={`${total} ${copy.projects.builds}`} title={copy.projects.title} />
+      <SectionHeading id="proj-h" label={countLabel(total, copy.projects.builds)} title={copy.projects.title} />
 
       <div>
         {lead ? (
@@ -117,7 +118,7 @@ export function Projects() {
       </div>
 
       <div className="mt-4 flex flex-col gap-3">
-        <h3 className="reveal reveal-left m-0 text-xs font-semibold tracking-[0.12em] text-muted uppercase">
+        <h3 className="reveal reveal-left eyebrow m-0 text-muted">
           {copy.projects.moreTitle}
         </h3>
         <ul className="m-0 list-none border-t border-line-strong p-0">

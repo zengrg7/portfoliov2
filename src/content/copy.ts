@@ -1,37 +1,55 @@
 import type { Copy } from "./types";
 
+const titles = {
+  experience: "Experience",
+  certifications: "Certifications",
+  projects: "Selected projects",
+  skills: "Skills",
+  contact: "Contact",
+} as const;
+
 /** Interface copy that isn't about Bijen: titles, buttons and labels. Counts and dates are added by the components. */
 export const copy = {
   skipLink: "Skip to content",
   newTab: "(opens in new tab)",
   header: { navLabel: "Primary", home: "home", resume: "Résumé" },
+  nav: [
+    { label: titles.experience, href: "#experience" },
+    { label: titles.certifications, href: "#certifications" },
+    { label: "Projects", href: "#projects" },
+    { label: titles.skills, href: "#skills" },
+    { label: titles.contact, href: "#contact" },
+  ],
   theme: { toggle: "Toggle colour theme", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
-  footer: { backToTop: "Back to top" },
+  footer: { backToTop: "Back to top", copyright: "©" },
   hero: {
     primary: { label: "Get in touch", href: "#contact" },
     secondary: { label: "View projects", href: "#projects" },
     statsLabel: "Highlights",
+    pauseHint: "Tap to pause or resume",
+    pauseLabel: "Pause the hero animations",
   },
-  about: { title: "About" },
-  experience: { title: "Experience", current: "Current", present: "Present", roles: "roles" },
+  about: { title: "About", since: "Since" },
+  experience: { title: titles.experience, current: "Current", present: "Present", roles: ["role", "roles"] },
   certifications: {
-    title: "Certifications",
+    title: titles.certifications,
     credentials: ["credential", "credentials"],
     skillsLabel: "Skills validated",
     verify: "Verify on Credly",
     validUntil: "Valid until",
+    badge: "badge",
   },
   projects: {
-    title: "Selected projects",
-    builds: "builds",
+    title: titles.projects,
+    builds: ["build", "builds"],
     stackLabel: "Built with",
     visit: "visit",
     moreTitle: "More builds",
   },
-  skills: { title: "Skills", areas: "areas" },
+  skills: { title: titles.skills, areas: ["area", "areas"] },
   education: { title: "Education" },
   contact: {
-    eyebrow: "Contact",
+    eyebrow: titles.contact,
     title: "Have a role or a project in mind? Let’s talk.",
     body: "Open to full-stack and AI engineering roles. Email is the fastest way to reach me.",
     resume: "Download résumé",

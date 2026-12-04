@@ -1,11 +1,11 @@
 import { certifications } from "@/content/certifications";
 import { experience } from "@/content/experience";
-import { education, yearsOf } from "@/content/education";
+import { education } from "@/content/education";
 import { profile, taglineText } from "@/content/profile";
 import { featuredProjects, moreProjects } from "@/content/projects";
 import { site } from "@/content/site";
 import { skills } from "@/content/skills";
-import { formatRange } from "@/lib/dates";
+import { formatMonth, formatRange, yearsOf } from "@/lib/dates";
 
 // Built once at build time from the same content as the page, so it never drifts from it.
 export const dynamic = "force-static";
@@ -29,7 +29,7 @@ export function GET() {
     "",
     "## Certifications",
     "",
-    ...certifications.map((cert) => `- [${cert.name}](${cert.url}): ${cert.issuer}, issued ${cert.issued}`),
+    ...certifications.map((cert) => `- [${cert.name}](${cert.url}): ${cert.issuer}, issued ${formatMonth(cert.issued)}`),
     "",
     "## Projects",
     "",
@@ -48,9 +48,7 @@ export function GET() {
     "",
     `- [Portfolio](${site.url})`,
     `- [Résumé (PDF)](${new URL(site.resume.href, site.url)})`,
-    `- [GitHub](${site.github.href})`,
-    `- [LinkedIn](${site.linkedin.href})`,
-    `- [X](${site.x.href})`,
+    ...site.profiles.map((profile) => `- [${profile.label}](${profile.href})`),
     `- Location: ${site.location.label}`,
     `- Email: ${site.email}`,
     "",

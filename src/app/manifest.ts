@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "browser",
     background_color: brand.paper,
-    theme_color: brand.accent,
+    theme_color: brand.paper, // matches the light theme-color tag in layout.tsx
     icons: [
       ...brandIcons.map(({ file, size, maskable }) => ({
         src: `/brand/${file}`,

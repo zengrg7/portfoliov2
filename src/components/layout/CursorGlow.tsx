@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 // Share of the remaining distance the glow closes per 60 Hz frame: a soft trail, never a lag.
 const FOLLOW = 0.2;
@@ -18,7 +19,7 @@ export function CursorGlow() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     const target = { x: 0, y: 0 };
     const pos = { x: 0, y: 0 };

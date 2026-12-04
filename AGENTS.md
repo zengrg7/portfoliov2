@@ -4,27 +4,28 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 
 ## Content and presentation
 
-- Every word, link, date and image shown on the page lives in `src/content/*.ts`, typed by `src/content/types.ts`. Edit copy there; components only render it. Interface copy (section titles, buttons, link and assistive-tech labels) is in `src/content/copy.ts`.
-- Dates are data, not labels: roles have `start`/`end` months and education has start and end years. `src/lib/dates.ts` formats them and derives the section ranges, role counts and the current badge (a role with no `end`).
+- Every word, link, date and image shown on the page lives in `src/content/*.ts`, typed by `src/content/types.ts`. Edit copy there; components only render it. Interface copy (section titles, header nav, buttons, link, alt-text and assistive-tech labels) is in `src/content/copy.ts`.
+- Dates are data, not labels: roles and certifications have `YearMonth` months and education has start and end years. `src/lib/dates.ts` is the only place that formats them or works them out: section ranges, "Since" year, years worked, role counts and the current role (the one with no `end`, via `currentJob`). Counts with a noun go through `countLabel` in `src/lib/count.ts`.
+- Public profiles live once in `site.profiles`; Contact, `/llms.txt` and schema.org `sameAs` read that list. `site.otherProfiles` is for `sameAs` only.
 - Links that open in a new tab use `NewTabLink`, which adds the new-tab note to the accessible name.
-- Section components in `src/components/sections/` are server components. Client code is limited to `src/components/layout/ThemeToggle.tsx`, `AutoHideHeader.tsx`, `ScrollReveal.tsx` and `CursorGlow.tsx`; keep it that way so the page ships almost no JavaScript.
+- Section components in `src/components/sections/` are server components. Client code is limited to `src/components/layout/ThemeToggle.tsx`, `AutoHideHeader.tsx`, `ScrollReveal.tsx` and `CursorGlow.tsx`; keep it that way so the page ships almost no JavaScript. They check reduced motion with `prefersReducedMotion` from `src/lib/motion.ts`.
 - Counts in section labels ("6 builds", "2 credentials", "8 areas") and the hero's project and certification stats are derived from the content arrays. Adding an item updates them.
 - Images are static imports from `src/assets/` so `next/image` gets real dimensions and blur placeholders. `public/` holds only `resume.pdf`, served at a fixed URL.
 
 ## Writing copy
 
 - Experience bullets are ATS-friendly: open with a verb, name the outcome, plain keywords.
-- Keep employer work generic. Name the kind of system and the result, never internal project names, proprietary architecture, private workflows or business logic.
+- Keep employer work generic. Name the kind of system and the result, never internal project names, proprietary architecture, private workflows or business logic. Client projects that are live on the public web may be named, with the work described in standard terms.
 - Project stacks list 4 technologies each, the ones a hiring manager scans for.
 
 ## Design system
 
-- Where CSS variables can't reach (Open Graph image, manifest, browser theme colour), brand colours and the logo paths come from `src/lib/brand.ts`, which mirrors the tokens. Every app icon is generated from it at build time (`icon.tsx`, `apple-icon.tsx`, `/brand/[file]` for the manifest); only `favicon.ico` is a static export.
+- Where CSS variables can't reach (Open Graph image, manifest, browser theme colour), brand colours and the logo paths come from `src/lib/brand.ts`, which mirrors the tokens. Its `og*` values are stronger versions of `--glow` and `--grid` for preview thumbnails. `ThemeToggle` points the `theme-color` tags at the page's theme, not just the OS preference. Every app icon is generated from it at build time (`icon.tsx`, `apple-icon.tsx`, `/brand/[file]` for the manifest); only `favicon.ico` is a static export.
 - Tokens are CSS custom properties in `src/app/globals.css` (`:root` for light, `[data-theme="dark"]` for dark), exposed to Tailwind through `@theme inline` as `bg`, `surface`, `surface-2`, `fg`, `muted`, `line`, `line-strong`, `accent*`, `panel-*`. Use those names; a raw hex in a component is a token that belongs in `globals.css`.
 - Theme comes from `data-theme` on `<html>`, set before paint by `themeInitScript` in `src/lib/theme.ts` (saved choice, then OS preference). Theme-dependent markup swaps in CSS, not React state, so server and client HTML match.
 - The page wrapper in `src/app/page.tsx` is a size container: fluid sizes use `cqi` and breakpoints use `@max-[…px]:` container variants.
-- Effects Tailwind can't express (grid pattern, glows, numbered section labels, project click targets, motion) are named classes in `globals.css` under `@layer components`.
-- Motion uses the timing tokens in `globals.css` (`--ease-*`, `--dur-*`, `--stagger*`; a few effect-local steps such as the typewriter and rotator timings are documented beside them) and every animation has a `prefers-reduced-motion` fallback and a print fallback there. `--ease-spring*` are CSS `linear()` springs with cubic-bezier fallbacks. Add `reveal` to a block to have it rise into view (a `reveal-*` class picks the move); `ScrollReveal.tsx` triggers it and also draws the Experience `.story-rail` lines, which only ever draw forward. Titles go through `MaskedWords` so they rise word by word. The theme switch is a View Transitions circle reveal from the toggle.
+- Effects Tailwind can't express (grid pattern, glows, numbered section labels, project click targets, motion) and repeated utility sets (`.eyebrow` for small uppercase labels) are named classes in `globals.css` under `@layer components`.
+- Motion uses the timing tokens in `globals.css` (`--ease-*`, `--dur-*`, `--stagger*`; a few effect-local steps such as the hero sequence, typewriter and rotator timings are documented beside them, and the hero sequence is timed off the name's length) and every animation has a `prefers-reduced-motion` fallback and a print fallback there. `--ease-spring*` are CSS `linear()` springs with cubic-bezier fallbacks. Add `reveal` to a block to have it rise into view (a `reveal-*` class picks the move); `ScrollReveal.tsx` triggers it and also draws the Experience `.story-rail` lines, which only ever draw forward. Titles go through `MaskedWords` so they rise word by word. The theme switch is a View Transitions circle reveal from the toggle.
 - The design source is the "Portfolio Redesign" canvas artifact. Match it when changing layout.
 
 ## SEO

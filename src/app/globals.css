@@ -272,6 +272,11 @@
     font-weight: 400;
   }
 
+  /* small uppercase label above or beside content; colour comes from a utility next to it */
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.12em] uppercase;
+  }
+
   /* eyebrow with a short gradient rule */
   .eyebrow-rule {
     display: inline-flex;
@@ -588,33 +593,46 @@
      ========================================================================= */
 
   /* --- Hero: rises in sequence on load ------------------------------------ */
+  /* Order: eyebrow, portrait, then the name types, then tagline, buttons and stats one step
+     apart. The tagline is timed off the end of typing, so a longer or shorter name (--name-len,
+     set by Hero.tsx) shifts everything after it. Effect-local steps, documented here. */
+  .hero {
+    --hero-start: 0.1s; /* eyebrow */
+    --portrait-at: 0.15s; /* a beat after the eyebrow */
+    --type-start: 0.2s; /* first letter of the name */
+    --type-step: 45ms; /* per letter */
+    --type-end: calc(var(--type-start) + var(--name-len, 12) * var(--type-step));
+    --hero-step: 150ms; /* between tagline, buttons and stats */
+    --tagline-at: calc(var(--type-end) - var(--hero-step)); /* overlaps the last letters */
+    --stats-at: calc(var(--tagline-at) + 2 * var(--hero-step));
+    --count-lag: 0.3s; /* stats start counting once their row has begun to rise */
+    --badge-at: 0.4s; /* the portrait has nearly settled */
+    --badge-lag: 0.35s; /* lets it finish before the badges pop */
+  }
   .rise {
     animation: rise var(--dur-enter) var(--ease-out) backwards;
   }
-  /* order: eyebrow, then the name types (0.2s to 0.7s), then tagline, buttons, stats */
   .rise-1 {
-    animation-delay: 0.1s;
+    animation-delay: var(--hero-start);
   }
   .rise-3 {
-    animation-delay: 0.6s;
+    animation-delay: var(--tagline-at);
   }
   .rise-4 {
-    animation-delay: 0.75s;
+    animation-delay: calc(var(--tagline-at) + var(--hero-step));
   }
   .rise-5 {
-    animation-delay: 0.9s;
+    animation-delay: var(--stats-at);
   }
   /* The portrait is the page's largest image (LCP), so it never starts transparent:
      it only glides up into place, a beat after the name starts typing. */
   .portrait-in {
-    animation: portrait-in var(--dur-enter) var(--ease-out) 0.15s backwards;
+    animation: portrait-in var(--dur-enter) var(--ease-out) var(--portrait-at) backwards;
   }
 
   /* Name types out one character per step; a caret sits after the newest character,
      then blinks three times after the last one and goes. */
   .typed-char {
-    --type-start: 0.2s;
-    --type-step: 45ms;
     --type-at: calc(var(--type-start) + var(--c) * var(--type-step));
     position: relative;
     animation: type-in 1ms var(--type-at) backwards;
@@ -699,18 +717,17 @@
   }
   .reveal:not([data-reveal="pending"]) .count {
     /* fallback delay: just after the stats row (.rise-5) has started rising */
-    animation: count var(--dur-count) var(--ease-count) calc(var(--reveal-delay, 0.9s) + 0.3s) backwards;
+    animation: count var(--dur-count) var(--ease-count) calc(var(--reveal-delay, var(--stats-at)) + var(--count-lag)) backwards;
   }
   .reveal[data-reveal="pending"] .count {
     --count: 0;
   }
 
-  /* Certification badges on the portrait pop in one after the other once it lands.
-     Fallback 0.4s (no reveal, desktop) is when the portrait has nearly settled; +0.35s lets
-     it finish first; then 1.5 stagger steps between the two badges. */
+  /* Certification badges on the portrait pop in one after the other once it lands
+     (--badge-at and --badge-lag on .hero), 1.5 stagger steps apart. */
   .reveal:not([data-reveal="pending"]) .hero-badge {
     animation: badge-pop var(--dur-4) var(--ease-spring)
-      calc(var(--reveal-delay, 0.4s) + 0.35s + var(--b) * var(--stagger) * 1.5) backwards;
+      calc(var(--reveal-delay, var(--badge-at)) + var(--badge-lag) + var(--b) * var(--stagger) * 1.5) backwards;
   }
 
   /* --- Scroll reveals ----------------------------------------------------- */
@@ -1131,6 +1148,10 @@
   .scrub-word {
     animation: none !important;
     opacity: 1 !important;
+  }
+  /* a header hidden by scrolling still prints */
+  .site-header[data-hidden="true"] {
+    transform: none !important;
   }
   /* a timeline that was only part-drawn prints fully drawn */
   .story-rail {

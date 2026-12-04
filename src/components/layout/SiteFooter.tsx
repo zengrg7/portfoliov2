@@ -4,6 +4,7 @@ import { copy } from "@/content/copy";
 import { site } from "@/content/site";
 
 export function SiteFooter() {
+  // The page is static, so this is the year of the last deploy.
   const year = new Date().getFullYear();
   return (
     <footer className="mx-auto mt-[clamp(56px,7cqi,96px)] max-w-[1280px] px-[clamp(16px,4cqi,48px)] pb-10 text-sm @max-[560px]:pb-4 text-muted">
@@ -13,7 +14,7 @@ export function SiteFooter() {
           <span className="font-display text-[17px] font-semibold">{site.name}</span>
         </a>
         <span>
-          © {year} {site.name}
+          {copy.footer.copyright} {year} {site.name}
         </span>
         <a href="#top" className="u-link inline-flex min-h-11 items-center gap-2 @max-[560px]:hidden">
           <span>{copy.footer.backToTop}</span>

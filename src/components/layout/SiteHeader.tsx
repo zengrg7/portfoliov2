@@ -1,7 +1,7 @@
 import { Download } from "@/components/ui/icons";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { copy } from "@/content/copy";
-import { nav, site } from "@/content/site";
+import { site } from "@/content/site";
 import { AutoHideHeader } from "./AutoHideHeader";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -18,7 +18,7 @@ export function SiteHeader() {
           aria-label={copy.header.navLabel}
           className="nav-scroll flex flex-[1_1_520px] justify-center whitespace-nowrap @max-[1100px]:order-3 @max-[1100px]:-mx-3 @max-[1100px]:basis-full @max-[1100px]:justify-start @max-[1100px]:overflow-x-auto @max-[1100px]:[scrollbar-width:none]"
         >
-          {nav.map((item) => (
+          {copy.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
