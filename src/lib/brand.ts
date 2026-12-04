@@ -3,17 +3,17 @@
  * the browser theme colour. The colours mirror the light and dark tokens in globals.css; change both together.
  */
 export const brand = {
-  paper: "#FAF9F5", // --bg (light), also the logo ink
-  ink: "#1F1E1D", // --fg (light)
-  muted: "#5E5D59", // --muted (light)
-  accent: "#B4552F", // --accent-fill (light)
-  night: "#262624", // --bg (dark)
+  paper: "#FAF6F2", // --bg (light), also the logo ink
+  ink: "#1F1C1A", // --fg (light)
+  muted: "#5E5B57", // --muted (light)
+  accent: "#B94E3F", // --accent-fill (light)
+  night: "#272421", // --bg (dark)
   /**
    * The Open Graph image's glow and grid: the --glow and --grid colours, made stronger
    * (0.18 vs 0.13, 0.04 vs 0.025) so they still show in a small link-preview thumbnail.
    */
-  ogGlow: "rgba(217,119,87,0.18)",
-  ogGrid: "rgba(31,30,29,0.04)",
+  ogGlow: "rgba(222,113,101,0.18)",
+  ogGrid: "rgba(31,28,26,0.04)",
 } as const;
 
 /**

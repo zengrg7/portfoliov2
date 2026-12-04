@@ -9,38 +9,38 @@
 --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
-  --bg: #faf9f5;
+  --bg: #faf6f2;
   --surface: #ffffff;
-  --surface-2: #f0eee6;
-  --fg: #1f1e1d;
-  --muted: #5e5d59;
-  --line: #e8e6dc;
-  --line-strong: #d1cfc5;
-  --accent: #b4552f;
-  --accent-2: #d97757;
-  --accent-fill: #b4552f;
-  --accent-grad: linear-gradient(180deg, #b85833 0%, #9e4826 100%);
+  --surface-2: #f2ede8;
+  --fg: #1f1c1a;
+  --muted: #5e5b57;
+  --line: #ebe5de;
+  --line-strong: #d4cec7;
+  --accent: #b94e3f;
+  --accent-2: #de7165;
+  --accent-fill: #b94e3f;
+  --accent-grad: linear-gradient(180deg, #bd5143 0%, #a34235 100%);
   --accent-ink: #ffffff;
-  --accent-soft: #f5e6dd;
-  --focus: #b4552f;
-  --glow: rgb(217 119 87 / 0.13);
-  --glow-2: rgb(217 119 87 / 0.08);
-  --glow-soft: rgb(217 119 87 / 0.07);
-  --cursor-glow: rgb(217 119 87 / 0.1);
-  --grid: rgb(31 30 29 / 0.025);
-  --elev-sm: 0 1px 2px rgb(31 30 29 / 0.06), 0 2px 6px rgb(31 30 29 / 0.05);
-  --elev-md: 0 2px 4px rgb(31 30 29 / 0.05), 0 10px 28px rgb(31 30 29 / 0.09);
-  --elev-lg: 0 4px 8px rgb(31 30 29 / 0.06), 0 22px 52px rgb(31 30 29 / 0.14);
-  --panel-bg: radial-gradient(120% 100% at 100% 0%, rgb(217 119 87 / 0.26) 0%, transparent 55%), #262624;
+  --accent-soft: #f4e5e4;
+  --focus: #b94e3f;
+  --glow: rgb(222 113 101 / 0.13);
+  --glow-2: rgb(222 113 101 / 0.08);
+  --glow-soft: rgb(222 113 101 / 0.07);
+  --cursor-glow: rgb(222 113 101 / 0.1);
+  --grid: rgb(31 28 26 / 0.025);
+  --elev-sm: 0 1px 2px rgb(31 28 26 / 0.06), 0 2px 6px rgb(31 28 26 / 0.05);
+  --elev-md: 0 2px 4px rgb(31 28 26 / 0.05), 0 10px 28px rgb(31 28 26 / 0.09);
+  --elev-lg: 0 4px 8px rgb(31 28 26 / 0.06), 0 22px 52px rgb(31 28 26 / 0.14);
+  --panel-bg: radial-gradient(120% 100% at 100% 0%, rgb(222 113 101 / 0.26) 0%, transparent 55%), #272421;
   --panel-border: transparent;
-  --panel-fg: #faf9f5;
-  --panel-btn-bg: linear-gradient(180deg, #e08a6b 0%, #d97757 100%);
-  --panel-btn-fg: #1f1e1d;
-  --panel-line: rgb(250 249 245 / 0.3);
-  --accent-grad-hover: linear-gradient(180deg, #c96841 0%, #b0532f 100%);
-  --panel-btn-bg-hover: linear-gradient(180deg, #eb9d80 0%, #e3896a 100%);
-  --panel-ghost-hover: rgb(250 249 245 / 0.1);
-  --logo-ink: #faf9f5; /* the monogram's strokes; the same in both themes */
+  --panel-fg: #faf6f2;
+  --panel-btn-bg: linear-gradient(180deg, #e58576 0%, #de7165 100%);
+  --panel-btn-fg: #1f1c1a;
+  --panel-line: rgb(250 246 242 / 0.3);
+  --accent-grad-hover: linear-gradient(180deg, #cf6150 0%, #b54c3e 100%);
+  --panel-btn-bg-hover: linear-gradient(180deg, #f0988a 0%, #e88476 100%);
+  --panel-ghost-hover: rgb(250 246 242 / 0.1);
+  --logo-ink: #faf6f2; /* the monogram's strokes; the same in both themes */
   --badge-drop: 0 2px 6px rgb(0 0 0 / 0.28); /* lifts the certification badges off the portrait */
 
   /* motion: one rhythm for the whole page. Theme-independent. */
@@ -84,37 +84,37 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #262624;
-  --surface: #2e2e2c;
-  --surface-2: #383835;
-  --fg: #f5f4ee;
-  --muted: #b2b0a5;
-  --line: #383835;
-  --line-strong: #4a4945;
-  --accent: #d48a6c;
-  --accent-2: #b98a74;
-  --accent-fill: #a95a3b;
-  --accent-grad: linear-gradient(180deg, #ad5a3a 0%, #8c4529 100%);
-  --accent-ink: #faf9f5;
-  --accent-soft: #382d27;
-  --focus: #d48a6c;
-  --glow: rgb(212 138 108 / 0.09);
-  --glow-2: rgb(212 138 108 / 0.05);
-  --glow-soft: rgb(212 138 108 / 0.045);
-  --cursor-glow: rgb(212 138 108 / 0.065);
-  --grid: rgb(245 244 238 / 0.018);
+  --bg: #272421;
+  --surface: #2f2c29;
+  --surface-2: #393633;
+  --fg: #f7f3ef;
+  --muted: #b5aea7;
+  --line: #393633;
+  --line-strong: #4a4744;
+  --accent: #d98575;
+  --accent-2: #bd8779;
+  --accent-fill: #ae5546;
+  --accent-grad: linear-gradient(180deg, #b25446 0%, #904034 100%);
+  --accent-ink: #faf6f2;
+  --accent-soft: #372d2c;
+  --focus: #d98575;
+  --glow: rgb(217 133 117 / 0.09);
+  --glow-2: rgb(217 133 117 / 0.05);
+  --glow-soft: rgb(217 133 117 / 0.045);
+  --cursor-glow: rgb(217 133 117 / 0.065);
+  --grid: rgb(247 243 239 / 0.018);
   --elev-sm: 0 1px 2px rgb(0 0 0 / 0.35);
   --elev-md: 0 2px 4px rgb(0 0 0 / 0.25), 0 10px 28px rgb(0 0 0 / 0.3);
   --elev-lg: 0 4px 8px rgb(0 0 0 / 0.3), 0 24px 56px rgb(0 0 0 / 0.4);
-  --panel-bg: radial-gradient(120% 100% at 100% 0%, rgb(212 138 108 / 0.14) 0%, transparent 55%), #2e2e2c;
-  --panel-border: #383835;
-  --panel-fg: #f5f4ee;
-  --panel-btn-bg: linear-gradient(180deg, #ad5a3a 0%, #8c4529 100%);
-  --panel-btn-fg: #faf9f5;
-  --panel-line: rgb(245 244 238 / 0.18);
-  --accent-grad-hover: linear-gradient(180deg, #c16a48 0%, #a05233 100%);
-  --panel-btn-bg-hover: linear-gradient(180deg, #c16a48 0%, #a05233 100%);
-  --panel-ghost-hover: rgb(245 244 238 / 0.08);
+  --panel-bg: radial-gradient(120% 100% at 100% 0%, rgb(217 133 117 / 0.14) 0%, transparent 55%), #2f2c29;
+  --panel-border: #393633;
+  --panel-fg: #f7f3ef;
+  --panel-btn-bg: linear-gradient(180deg, #b25446 0%, #904034 100%);
+  --panel-btn-fg: #faf6f2;
+  --panel-line: rgb(247 243 239 / 0.18);
+  --accent-grad-hover: linear-gradient(180deg, #c66454 0%, #a54d3f 100%);
+  --panel-btn-bg-hover: linear-gradient(180deg, #c66454 0%, #a54d3f 100%);
+  --panel-ghost-hover: rgb(247 243 239 / 0.08);
 }
 
 @theme inline {
