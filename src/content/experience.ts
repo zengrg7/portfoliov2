@@ -20,11 +20,8 @@ export const experience: Job[] = [
             label: "E-commerce platform",
             backendService: true,
             items: [
-              "Build core backend features for a multi-tenant e-commerce platform with NestJS, PostgreSQL and Prisma: catalog, inventory, orders and checkout.",
+              "Secure checkout on a multi-tenant NestJS, PostgreSQL and Prisma e-commerce platform so prices and stock levels stay correct, even when many customers order at once.",
               "Integrate eSewa wallet payments and refunds, so a customer is never charged twice for one order.",
-              "Secure checkout so prices and stock levels stay correct, even when many customers order at once.",
-              "Design role-based access control for store owners and staff.",
-              "Add CI checks that run the build, unit tests and database tests on every pull request.",
             ],
           },
           {
@@ -39,7 +36,6 @@ export const experience: Job[] = [
             label: "Company website and CRM",
             items: [
               "Build CRM integrations that publish marketing content to the website and capture inbound leads.",
-              "Automate data sync between business tools, replacing manual re-entry.",
               "Add server-side caching for frequently requested data, reducing server load and speeding up responses.",
             ],
           },
@@ -75,15 +71,15 @@ export const experience: Job[] = [
             label: "Female Guide Kathmandu",
             url: "https://femaleguidekathmandu.com",
             items: [
-              "Built trip search by destination, activity and duration for tours across Nepal, Tibet and Bhutan, plus a B2B partner section.",
               "Integrated Cybersource card checkout with webhook-based payment confirmation.",
+              "Added ISR with cache invalidation on every content save, per-page metadata and structured data for SEO.",
             ],
           },
           {
             label: "Trekking services company",
             items: [
-              "Built an admin dashboard and public website on Next.js, PostgreSQL, Prisma and Better Auth.",
               "Built a visual page editor with device-frame previews, undo history and a save queue.",
+              "Added online payments, staff payment checks and redirects that keep old URLs working.",
             ],
           },
           {
