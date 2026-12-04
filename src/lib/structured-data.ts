@@ -10,8 +10,8 @@ import { absoluteUrl } from "./url";
 /** schema.org ProfilePage with the Person as its main entity. */
 export function profilePageJsonLd() {
   const currentEmployer = currentJob(experience)?.company;
-  const personId = `${site.url}/#person`;
-  const portraitId = `${site.url}/#portrait`;
+  const personId = absoluteUrl("/#person");
+  const portraitId = absoluteUrl("/#portrait");
   const { src: portrait } = profile.portrait;
   const dateModified = builtAt.toISOString();
 
@@ -20,7 +20,7 @@ export function profilePageJsonLd() {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": `${site.url}/#website`,
+        "@id": absoluteUrl("/#website"),
         url: site.url,
         name: site.name,
         description: site.description,
@@ -29,13 +29,13 @@ export function profilePageJsonLd() {
       },
       {
         "@type": "ProfilePage",
-        "@id": `${site.url}/#profile`,
+        "@id": absoluteUrl("/#profile"),
         url: site.url,
         name: site.title,
         description: site.description,
         inLanguage: "en",
         dateModified,
-        isPartOf: { "@id": `${site.url}/#website` },
+        isPartOf: { "@id": absoluteUrl("/#website") },
         primaryImageOfPage: { "@id": portraitId },
         mainEntity: { "@id": personId },
       },
@@ -58,7 +58,7 @@ export function profilePageJsonLd() {
         description: site.description,
         url: site.url,
         image: { "@id": portraitId },
-        mainEntityOfPage: { "@id": `${site.url}/#profile` },
+        mainEntityOfPage: { "@id": absoluteUrl("/#profile") },
         email: `mailto:${site.email}`,
         address: {
           "@type": "PostalAddress",

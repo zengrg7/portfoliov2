@@ -116,7 +116,7 @@ export function Hero() {
       // the hero's entrance is timed off the name's length (see .hero in globals.css)
       style={cssVars({ "--name-len": [...site.name].length })}
     >
-      <div className="relative mx-auto flex max-w-[1280px] flex-col gap-[clamp(40px,5cqi,72px)] px-[clamp(16px,4cqi,48px)] pt-[clamp(48px,7cqi,112px)] pb-[clamp(32px,4cqi,56px)]">
+      <div className="page-gutter relative flex flex-col gap-[clamp(40px,5cqi,72px)] pt-[clamp(48px,7cqi,112px)] pb-[clamp(32px,4cqi,56px)]">
         <div className="flex flex-wrap items-center gap-x-[clamp(40px,6cqi,96px)] gap-y-12">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[clamp(20px,3cqi,32px)]">
             <p className="rise rise-1 eyebrow eyebrow-rule m-0 text-accent">
@@ -167,6 +167,7 @@ export function Hero() {
                 preload
                 quality={95}
                 sizes="(max-width: 760px) 90vw, 360px"
+                placeholder="blur"
                 className="object-cover"
               />
               <div className="absolute right-3.5 bottom-3.5 flex gap-1.5 drop-shadow-badge">

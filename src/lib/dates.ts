@@ -1,6 +1,7 @@
 import { copy } from "@/content/copy";
 import type { EducationEntry, Job, Role, YearMonth } from "@/content/types";
 import { countLabel } from "./count";
+import { joinParts } from "./separator";
 
 /** Separator between the two ends of every date range on the page. */
 const RANGE = " – ";
@@ -57,7 +58,7 @@ export function currentJob(jobs: readonly Job[]): Job | undefined {
 export function jobMeta(job: Job): string {
   const { start, end } = spanOf(job.roles);
   const count = job.roles.length > 1 ? countLabel(job.roles.length, copy.experience.roles) : null;
-  return [formatRange(start, end), count, job.location].filter(Boolean).join(" · ");
+  return joinParts([formatRange(start, end), count, job.location]);
 }
 
 /** The year the first job started. */

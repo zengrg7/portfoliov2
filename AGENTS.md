@@ -5,7 +5,7 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 ## Content and presentation
 
 - Every word, link, date and image shown on the page lives in `src/content/*.ts`, typed by `src/content/types.ts`. Edit copy there; components only render it. Interface copy (section titles, header nav, buttons, link, alt-text and assistive-tech labels) is in `src/content/copy.ts`.
-- Dates are data, not labels: roles and certifications have `YearMonth` months and education has start and end years. `src/lib/dates.ts` is the only place that formats them or works them out: section ranges, "Since" year, years worked, role counts and the current role (the one with no `end`, via `isCurrent` and `currentJob`). Anything counted from "now" uses its `builtAt`. Counts with a noun go through `countLabel` in `src/lib/count.ts`.
+- Dates are data, not labels: roles and certifications have `YearMonth` months and education has start and end years. `src/lib/dates.ts` is the only place that formats them or works them out: section ranges, "Since" year, years worked, role counts and the current role (the one with no `end`, via `isCurrent` and `currentJob`). Anything counted from "now" uses its `builtAt`. Counts with a noun go through `countLabel` in `src/lib/count.ts`, and one-line labels joined with " · " go through `joinParts` (or `SEP`) in `src/lib/separator.ts`.
 - Public profiles live once in `site.profiles`; Contact, `/llms.txt` and schema.org `sameAs` read that list. `site.otherProfiles` is for `sameAs` only.
 - Links that open in a new tab use `NewTabLink`, which adds the new-tab note to the accessible name.
 - Section components in `src/components/sections/` are server components. Client code is limited to `src/components/layout/ThemeToggle.tsx`, `AutoHideHeader.tsx`, `ScrollReveal.tsx` and `CursorGlow.tsx`; keep it that way so the page ships almost no JavaScript. They check reduced motion with `prefersReducedMotion` from `src/lib/motion.ts`.
@@ -24,7 +24,7 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 - Tokens are CSS custom properties in `src/app/globals.css` (`:root` for light, `[data-theme="dark"]` for dark), exposed to Tailwind through `@theme inline` as `bg`, `surface`, `surface-2`, `fg`, `muted`, `line`, `line-strong`, `accent*`, `panel-*`. Use those names; a raw hex in a component is a token that belongs in `globals.css`.
 - Theme comes from `data-theme` on `<html>`, set before paint by `themeInitScript` in `src/lib/theme.ts` (saved choice, then OS preference). Theme-dependent markup swaps in CSS, not React state, so server and client HTML match. The footer year works the same way: an inline script in `SiteFooter.tsx` replaces the build year with the visitor's current year, so no client component is needed.
 - The page wrapper in `src/app/page.tsx` is a size container: fluid sizes use `cqi` and breakpoints use `@max-[…px]:` container variants.
-- Effects Tailwind can't express (grid pattern, glows, numbered section labels, project click targets, motion) and repeated utility sets (`.eyebrow` for small uppercase labels) are named classes in `globals.css` under `@layer components`.
+- Effects Tailwind can't express (grid pattern, glows, numbered section labels, project click targets, motion) and repeated utility sets (`.eyebrow` for small uppercase labels, `.page-gutter` for the centred page column) are named classes in `globals.css` under `@layer components`.
 - Motion uses the timing tokens in `globals.css` (`--ease-*`, `--dur-*`, `--stagger*`; a few effect-local steps such as the hero sequence, typewriter and rotator timings are documented beside them, and the hero sequence is timed off the name's length) and every animated class is listed once in the shared `prefers-reduced-motion`/print block there, which shows each effect in its final state. `--ease-spring*` are CSS `linear()` springs with cubic-bezier fallbacks. Add `reveal` to a block to have it rise into view (a `reveal-*` class picks the move); `ScrollReveal.tsx` triggers it and also draws the Experience `.story-rail` lines, which only ever draw forward. Titles go through `MaskedWords` so they rise word by word. The theme switch is a View Transitions circle reveal from the toggle.
 - The design source is the "Portfolio Redesign" canvas artifact. Match it when changing layout.
 
@@ -34,7 +34,7 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 - `src/app/llms.txt/route.ts` builds `/llms.txt` from the content files at build time, so AI assistants get the same facts as the page.
 - Security and cache headers live in `next.config.ts`. CSS is inlined (`experimental.inlineCss`), so the page has no render-blocking stylesheet request.
 - Search console verification tags come from the `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` env vars (see README).
-- `site.url` in `src/content/site.ts` is the canonical origin used by all of them; `absoluteUrl` in `src/lib/url.ts` turns a path into a URL on it.
+- `site.url` in `src/content/site.ts` is the canonical origin used by all of them; `absoluteUrl` in `src/lib/url.ts` turns a path into a URL on it, and `displayHost` turns a URL into a short label.
 
 ## Done means
 

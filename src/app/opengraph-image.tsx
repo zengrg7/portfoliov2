@@ -3,12 +3,14 @@ import { certificationLine } from "@/content/certifications";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 import { brand, logoMarkDataUrl } from "@/lib/brand";
+import { joinParts } from "@/lib/separator";
+import { displayHost } from "@/lib/url";
 
 export const alt = `${site.name}, ${site.jobTitle}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const host = new URL(site.url).host.replace(/^www\./, "");
+const host = displayHost(site.url);
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -30,7 +32,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <img src={logoMarkDataUrl()} width={72} height={72} alt="" />
           <span style={{ fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: brand.accent, fontWeight: 600 }}>
-            {site.jobTitle} · {site.location.label}
+            {joinParts([site.jobTitle, site.location.label])}
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

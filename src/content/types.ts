@@ -153,8 +153,8 @@ export interface Copy {
   theme: { toggle: string; toLight: string; toDark: string };
   footer: { backToTop: string; copyright: string };
   hero: {
-    primary: { label: string; href: `#${string}` };
-    secondary: { label: string; href: `#${string}` };
+    primary: NavItem;
+    secondary: NavItem;
     statsLabel: string;
     /** Tooltip on the rotating phrase. */
     pauseHint: string;
@@ -175,6 +175,8 @@ export interface Copy {
   projects: { title: string; builds: CountNoun; stackLabel: string; visit: string; moreTitle: string };
   skills: { title: string; areas: CountNoun };
   education: { title: string };
+  /** Labels used only in /llms.txt. */
+  llms: { links: string; portfolio: string; pdf: string; location: string; issued: string };
   contact: {
     eyebrow: string;
     title: string;

@@ -45,7 +45,7 @@ export function ThemeToggle() {
   const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, getServerTheme);
   const button = useRef<HTMLButtonElement>(null);
 
-  // The theme-color tags follow the OS preference; point them at the page's theme instead,
+  // Keep the theme-color tags on the page's theme when it is toggled (themeInitScript sets them on load),
   // so the browser chrome matches a saved or toggled choice.
   useEffect(() => {
     if (!theme) return;
@@ -102,6 +102,8 @@ export function ThemeToggle() {
     transition.finished.finally(settle).catch(() => {});
   };
 
+  // The one theme-dependent thing read from state, not CSS: an aria-label can't be swapped in CSS.
+  // It stays hydration-safe because the server value is null, which renders the neutral label.
   const label =
     theme === null ? copy.theme.toggle : theme === "dark" ? copy.theme.toLight : copy.theme.toDark;
 

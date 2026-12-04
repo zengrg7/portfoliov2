@@ -61,7 +61,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Before hydration these follow the OS; ThemeToggle then sets both to the page's theme.
+  // Rendered to follow the OS; themeInitScript points both at the page's theme before paint,
+  // and ThemeToggle keeps them in step when the theme changes.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
     { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },

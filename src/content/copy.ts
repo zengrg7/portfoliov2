@@ -28,8 +28,8 @@ export const copy = {
     primary: { label: "Get in touch", href: "#contact" },
     secondary: { label: "View projects", href: "#projects" },
     statsLabel: "Highlights",
-    pauseHint: "Tap to pause or resume",
-    pauseLabel: "Pause the hero animations",
+    pauseHint: "Click or tap to pause or resume",
+    pauseLabel: "Pause the rotating phrase",
   },
   about: { title: "About", since: "Since" },
   experience: { title: titles.experience, current: "Current", roles: ["role", "roles"] },
@@ -50,6 +50,8 @@ export const copy = {
   },
   skills: { title: titles.skills, areas: ["area", "areas"] },
   education: { title: "Education" },
+  /** Labels used only in /llms.txt. */
+  llms: { links: "Links", portfolio: "Portfolio", pdf: "PDF", location: "Location", issued: "issued" },
   contact: {
     eyebrow: titles.contact,
     title: "Have a role or a project in mind? Let’s talk.",

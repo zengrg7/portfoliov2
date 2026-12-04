@@ -8,7 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 export function SiteHeader() {
   return (
     <AutoHideHeader>
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-2 @max-[480px]:gap-x-3 px-[clamp(16px,4cqi,48px)] py-3">
+      <div className="page-gutter flex flex-wrap items-center gap-x-6 gap-y-2 @max-[480px]:gap-x-3 py-3">
         <a href="#top" aria-label={`${site.name}, ${copy.header.home}`} className="flex min-h-11 flex-none items-center gap-3">
           <LogoMark size={36} className="block flex-none rounded-sm shadow-sm" />
           <span className="font-display text-[17px] font-semibold tracking-[-0.01em]">{site.name}</span>

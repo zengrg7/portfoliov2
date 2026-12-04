@@ -26,7 +26,7 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main" className="[counter-reset:section]">
         <Hero />
-        <div className="glows mx-auto max-w-[1280px] px-[clamp(16px,4cqi,48px)]">
+        <div className="glows page-gutter">
           <About />
           <Experience />
           <Certifications />

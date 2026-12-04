@@ -2,10 +2,11 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { brand } from "@/lib/brand";
 import { brandIcons } from "@/lib/logo-image";
+import { joinParts } from "@/lib/separator";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} · ${site.jobTitle}`,
+    name: joinParts([site.name, site.jobTitle]),
     short_name: site.name,
     description: site.description,
     start_url: "/",

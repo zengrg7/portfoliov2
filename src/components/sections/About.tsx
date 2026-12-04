@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { splitWords, WordSpans } from "@/components/ui/WordSpans";
 import { copy } from "@/content/copy";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
@@ -10,15 +11,9 @@ import { careerStartYear } from "@/lib/dates";
  * globals.css). Words stay real text, so it reads normally; browsers without scroll timelines show it as is.
  */
 function ScrubText({ text }: { text: string }) {
-  const words = text.split(" ");
   return (
-    <p className="scrub m-0 max-w-[64ch]" style={cssVars({ "--n": words.length })}>
-      {words.map((word, i) => (
-        <span key={i} className="scrub-word" style={cssVars({ "--i": i })}>
-          {word}
-          {i < words.length - 1 ? " " : null}
-        </span>
-      ))}
+    <p className="scrub m-0 max-w-[64ch]" style={cssVars({ "--n": splitWords(text).length })}>
+      <WordSpans text={text} className="scrub-word" indexVar="--i" />
     </p>
   );
 }

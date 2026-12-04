@@ -6,6 +6,7 @@ import { certifications } from "@/content/certifications";
 import { copy } from "@/content/copy";
 import { site } from "@/content/site";
 import { cssVars } from "@/lib/css-vars";
+import { SEP } from "@/lib/separator";
 
 function Row({ term, index, children }: { term: string; index: number; children: ReactNode }) {
   return (
@@ -47,7 +48,10 @@ function rows(): { key: string; term: string; content: ReactNode }[] {
         <>
           {/* On narrow screens the time zone drops to its own line, still right-aligned. */}
           <span className="whitespace-nowrap">{site.location.label}</span>{" "}
-          <span className="whitespace-nowrap">· {site.location.timezone}</span>
+          <span className="whitespace-nowrap">
+            {SEP.trimStart()}
+            {site.location.timezone}
+          </span>
         </>
       ),
     },

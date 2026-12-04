@@ -6,6 +6,7 @@ import { badgeAlt, certifications } from "@/content/certifications";
 import { copy } from "@/content/copy";
 import { countLabel } from "@/lib/count";
 import { formatMonth } from "@/lib/dates";
+import { joinParts } from "@/lib/separator";
 
 export function Certifications() {
   return (
@@ -31,7 +32,7 @@ export function Certifications() {
               </span>
               <div className="flex min-w-0 flex-col gap-1">
                 <span className="eyebrow text-muted">
-                  {cert.issuer} · {formatMonth(cert.issued)}
+                  {joinParts([cert.issuer, formatMonth(cert.issued)])}
                 </span>
                 <h3 className="m-0 font-display text-[clamp(20px,2cqi,24px)] leading-[1.2] font-semibold tracking-[-0.02em]">
                   {cert.name}

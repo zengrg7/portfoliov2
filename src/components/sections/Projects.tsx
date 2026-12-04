@@ -7,8 +7,8 @@ import { featuredProjects, moreProjects, projectCount } from "@/content/projects
 import type { FeaturedProject } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { countLabel } from "@/lib/count";
+import { displayHost } from "@/lib/url";
 
-const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function Stack({ items }: { items: readonly string[] }) {
@@ -24,7 +24,7 @@ function Stack({ items }: { items: readonly string[] }) {
 }
 
 function Visit({ project }: { project: FeaturedProject }) {
-  const host = hostOf(project.url);
+  const host = displayHost(project.url);
   return (
     <NewTabLink
       href={project.url}
@@ -137,6 +137,7 @@ export function Projects() {
                     alt=""
                     // Square crop on mobile shows the 16:10 shot about 141px wide.
                     sizes="(max-width: 560px) 144px, 128px"
+                    placeholder="blur"
                     className="block size-full object-cover object-top"
                   />
                 </span>

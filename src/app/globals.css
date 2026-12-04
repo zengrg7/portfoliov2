@@ -278,6 +278,11 @@
     @apply text-xs font-semibold tracking-[0.12em] uppercase;
   }
 
+  /* centred page column with fluid side padding: header, hero, sections and footer share it */
+  .page-gutter {
+    @apply mx-auto max-w-[1280px] px-[clamp(16px,4cqi,48px)];
+  }
+
   /* eyebrow with a short gradient rule */
   .eyebrow-rule {
     display: inline-flex;

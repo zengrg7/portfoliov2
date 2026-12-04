@@ -30,8 +30,11 @@ export const certifications: Certification[] = [
   },
 ];
 
+/** "Architect and Developer": the certifications' short names, joined. */
+export const certificationNames = (joiner: string) => certifications.map((cert) => cert.shortName).join(joiner);
+
 /** "Claude Certified Architect & Developer", for the Open Graph image. */
-export const certificationLine = `Claude Certified ${certifications.map((cert) => cert.shortName).join(" & ")}`;
+export const certificationLine = `Claude Certified ${certificationNames(" & ")}`;
 
 /** Alt text for a certification's badge image. */
 export const badgeAlt = (cert: Certification) => `${cert.name} ${copy.certifications.badge}`;
