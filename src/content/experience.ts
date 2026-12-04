@@ -85,7 +85,10 @@ export const experience: Job[] = [
           {
             label: "Explore Himalaya Nepal",
             url: "https://dev.explorehimalayanepal.com",
-            items: ["Built a travel website on Next.js and MongoDB."],
+            items: [
+              "Built a trekking and tour website on Next.js and MongoDB, with package pages carrying day-by-day itineraries, maps and FAQs.",
+              "Added booking and inquiry flows with departure-date selection and group-size pricing.",
+            ],
           },
           {
             label: "Everest Vista",
