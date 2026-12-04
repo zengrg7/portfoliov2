@@ -24,7 +24,14 @@ export const site = {
   ],
   locale: "en_US",
   email: "bijeng695@gmail.com",
-  location: { label: "Nepal", timezone: "UTC+5:45", country: "NP" },
+  location: {
+    label: "Kathmandu, Nepal",
+    city: "Kathmandu",
+    countryName: "Nepal",
+    country: "NP",
+    timezone: "UTC+5:45",
+  },
+  xHandle: "@zengrg77",
   resume: { href: "/resume.pdf", fileName: "Bijen-Gurung-Resume.pdf" },
   github: { label: "GitHub", text: "zengrg7", href: "https://github.com/zengrg7" },
   linkedin: {
@@ -39,6 +46,7 @@ export const site = {
     "https://www.linkedin.com/in/bijen-gurung-b1067618b/",
     "https://www.facebook.com/zengrg777",
     "https://www.instagram.com/zengrg77",
+    "https://x.com/zengrg77",
   ],
 } as const satisfies Site;
 

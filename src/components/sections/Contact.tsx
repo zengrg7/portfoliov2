@@ -11,8 +11,8 @@ function Row({ term, index, children }: { term: string; index: number; children:
       style={cssVars({ "--ri": index })}
       className="contact-row flex min-h-[52px] items-center justify-between gap-4 border-b border-panel-line py-3"
     >
-      <dt className="opacity-75">{term}</dt>
-      <dd className="m-0 font-semibold">{children}</dd>
+      <dt className="flex-none whitespace-nowrap opacity-75">{term}</dt>
+      <dd className="m-0 text-right font-semibold">{children}</dd>
     </div>
   );
 }
@@ -77,7 +77,9 @@ export function Contact() {
           </a>
         </Row>
         <Row term="Based in" index={1}>
-          {site.location.label} · {site.location.timezone}
+          {/* On narrow screens the time zone drops to its own line, still right-aligned. */}
+          <span className="whitespace-nowrap">{site.location.label}</span>{" "}
+          <span className="whitespace-nowrap">· {site.location.timezone}</span>
         </Row>
         <Row term={site.github.label} index={2}>
           <ProfileLink href={site.github.href} text={site.github.text} label={`GitHub profile, ${site.github.text}`} />

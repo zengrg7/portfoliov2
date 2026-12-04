@@ -60,13 +60,21 @@ export function profilePageJsonLd() {
         image: { "@id": portraitId },
         mainEntityOfPage: { "@id": `${site.url}/#profile` },
         email: `mailto:${site.email}`,
-        address: { "@type": "PostalAddress", addressCountry: site.location.country },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: site.location.city,
+          addressCountry: site.location.country,
+        },
         sameAs: site.sameAs,
         ...(currentEmployer ? { worksFor: { "@type": "Organization", name: currentEmployer } } : {}),
         hasOccupation: {
           "@type": "Occupation",
           name: site.jobTitle,
-          occupationLocation: { "@type": "Country", name: site.location.label },
+          occupationLocation: {
+            "@type": "City",
+            name: site.location.city,
+            containedInPlace: { "@type": "Country", name: site.location.countryName },
+          },
           skills: skills.flatMap((group) => group.items).join(", "),
         },
         alumniOf: education.map((entry) => ({ "@type": "EducationalOrganization", name: entry.school })),
