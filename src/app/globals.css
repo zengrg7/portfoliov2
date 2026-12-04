@@ -278,6 +278,11 @@
     @apply text-xs font-semibold tracking-[0.12em] uppercase;
   }
 
+  /* display face for headings and big numbers; size and leading stay per use */
+  .display-heading {
+    @apply font-display font-semibold tracking-[-0.02em];
+  }
+
   /* centred page column with fluid side padding: header, hero, sections and footer share it */
   .page-gutter {
     @apply mx-auto max-w-[1280px] px-[clamp(16px,4cqi,48px)];
@@ -619,6 +624,7 @@
     --portrait-at: 0.15s; /* a beat after the eyebrow */
     --type-start: 0.2s; /* first letter of the name */
     --type-step: 45ms; /* per letter */
+    --caret-blink: 1s; /* one blink of the caret after the last letter; it blinks three times */
     --type-end: calc(var(--type-start) + var(--name-len, 12) * var(--type-step));
     --hero-step: 150ms; /* between tagline, buttons and stats */
     --tagline-at: calc(var(--type-end) - var(--hero-step)); /* overlaps the last letters */
@@ -670,13 +676,14 @@
   .typed-last::after {
     animation:
       caret-on var(--type-step) step-end var(--type-at),
-      caret-blink 1s step-end calc(var(--type-at) + var(--type-step)) 3;
+      caret-blink var(--caret-blink) step-end calc(var(--type-at) + var(--type-step)) 3;
   }
 
   /* Underlined phrase: three phrases share one grid cell (fixed width, no reflow).
      Each takes a 2.5s slot. Letters flip in one by one on the X axis from their baseline, hold,
      then fold away from their top edge while the next phrase's letters flip in 0.25s behind.
-     The keyframe percentages below assume exactly three phrases (see Profile.tagline).
+     The cycle is one slot per phrase (--rot-n, set by Hero.tsx). The keyframe percentages
+     below assume three phrases, which Profile.tagline's type enforces.
      The first phrase rolls in while its line is still transparent, so it is in place as the
      line rises. It starts --rot-lead before the tagline line (.rise-3), so a longer or shorter
      name shifts the phrases with the rest of the hero; never before load. */
@@ -685,7 +692,7 @@
     --rot-start: max(0s, calc(var(--tagline-at) - var(--rot-lead)));
     --rot-letter-step: 28ms;
     --rot-slot: 2.5s;
-    --rot-cycle: 7.5s;
+    --rot-cycle: calc(var(--rot-n, 3) * var(--rot-slot)); /* --rot-n set by Hero.tsx */
     display: inline-grid;
     cursor: pointer;
     border-radius: var(--radius-lg);
@@ -1041,7 +1048,7 @@
     opacity: 0;
   }
 }
-/* 7.5s cycle: flip in by 3.5% (0.26s), hold to 30%, fold away by 33.5%, edge-on (unseen) for the
+/* With three phrases, a 7.5s cycle: flip in by 3.5% (0.26s), hold to 30%, fold away by 33.5%, edge-on (unseen) for the
    other two phrases. The pivot moves from the baseline to the upper quarter during the hold,
    while the letter is flat, so the move never shows. */
 @keyframes rotator-char {

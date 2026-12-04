@@ -1,4 +1,4 @@
-import type { Job } from "./types";
+import type { HighlightGroup, Job } from "./types";
 
 /**
  * Work history, newest first. Keep bullets ATS-friendly: start with a strong verb,
@@ -21,7 +21,7 @@ export const experience: Job[] = [
             backendService: true,
             items: [
               "Build secure checkout for a multi-tenant e-commerce platform on NestJS and PostgreSQL, keeping prices and stock levels correct when many customers order at once.",
-              "Integrate eSewa wallet payments and refunds, so a customer is never charged twice for one order.",
+              "Integrate digital wallet payments and refunds, so a customer is never charged twice for one order.",
             ],
           },
           {
@@ -127,3 +127,7 @@ export const experience: Job[] = [
     ],
   },
 ];
+
+/** The groups in a job that are backend services: the hero counts them. */
+export const backendServices = (job: Job | undefined): HighlightGroup[] =>
+  (job?.roles ?? []).flatMap((role) => role.groups ?? []).filter((group) => group.backendService);

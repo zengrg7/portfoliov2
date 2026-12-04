@@ -3,10 +3,11 @@ import { certificationLine } from "@/content/certifications";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 import { brand, logoMarkDataUrl } from "@/lib/brand";
+import { ogImageAlt } from "@/lib/labels";
 import { joinParts } from "@/lib/separator";
 import { displayHost } from "@/lib/url";
 
-export const alt = `${site.name}, ${site.jobTitle}`;
+export const alt = ogImageAlt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -31,7 +31,7 @@ export function Experience() {
             className="flex flex-wrap gap-x-12 gap-y-4 rounded-lg border border-line bg-surface p-[clamp(20px,3cqi,32px)] shadow-sm"
           >
             <div className="reveal reveal-left flex flex-[0_1_300px] flex-col gap-1">
-              <h3 className="m-0 font-display text-[clamp(22px,2.2cqi,28px)] leading-[1.15] font-semibold tracking-[-0.02em]">
+              <h3 className="m-0 display-heading text-[clamp(22px,2.2cqi,28px)] leading-[1.15]">
                 {job.company}
               </h3>
               <span className="text-sm text-muted">{jobMeta(job)}</span>

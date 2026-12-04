@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
+import { cn } from "@/lib/cn";
 import { joinParts } from "@/lib/separator";
 import { THEME_COLOR, themeInitScript } from "@/lib/theme";
 import "./globals.css";
@@ -77,7 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${fraunces.variable} ${jetbrains.variable}`}
+      className={cn(inter.variable, fraunces.variable, jetbrains.variable)}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -35,7 +35,7 @@ export function Certifications() {
                 <span className="eyebrow text-muted">
                   {joinParts([cert.issuer, formatMonth(cert.issued)])}
                 </span>
-                <h3 className="m-0 font-display text-[clamp(20px,2cqi,24px)] leading-[1.2] font-semibold tracking-[-0.02em]">
+                <h3 className="m-0 display-heading text-[clamp(20px,2cqi,24px)] leading-[1.2]">
                   {cert.name}
                 </h3>
               </div>

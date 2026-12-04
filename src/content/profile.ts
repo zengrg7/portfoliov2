@@ -3,7 +3,7 @@ import { careerStartYear, currentJob, yearsWorked } from "@/lib/dates";
 import { portraitAlt } from "@/lib/labels";
 import { joinParts } from "@/lib/separator";
 import { certificationNames, certifications } from "./certifications";
-import { experience } from "./experience";
+import { backendServices, experience } from "./experience";
 import { projectCount } from "./projects";
 import { site } from "./site";
 import type { Profile } from "./types";
@@ -13,7 +13,6 @@ const employerName = employer?.shortName ?? employer?.company;
 const since = careerStartYear(experience);
 /** "Full-Stack Developer at DIGU", or the text alone when there is no current employer. */
 const atEmployer = (text: string) => (employerName ? `${text} at ${employerName}` : text);
-const backendServices = (employer?.roles ?? []).flatMap((role) => role.groups ?? []).filter((group) => group.backendService);
 
 export const profile: Profile = {
   eyebrow: joinParts([atEmployer(site.jobTitle), site.location.countryName]),
@@ -26,7 +25,7 @@ export const profile: Profile = {
   portrait: { src: portrait, path: "/portrait.webp", alt: portraitAlt },
   stats: [
     { count: yearsWorked(experience), suffix: "+", label: "Years in production web development" },
-    { count: backendServices.length, label: atEmployer("Backend services built") },
+    { count: backendServices(employer).length, label: atEmployer("Backend services built") },
     { count: projectCount, label: "Live client and personal sites" },
     { count: certifications.length, label: "Anthropic Claude certifications" },
   ],

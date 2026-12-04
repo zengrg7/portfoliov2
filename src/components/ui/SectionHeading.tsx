@@ -17,7 +17,7 @@ export function SectionHeading({ id, label, title, className }: SectionHeadingPr
       </span>
       <h2
         id={id}
-        className="m-0 font-display text-[clamp(36px,4.5cqi,56px)] leading-none font-semibold tracking-[-0.02em]"
+        className="m-0 display-heading text-[clamp(36px,4.5cqi,56px)] leading-none"
       >
         <MaskedWords text={title} />
       </h2>

@@ -90,7 +90,7 @@ export function Contact() {
         <h2
           id="contact-h"
           // its own trigger: the title sits well below the panel's top edge
-          className="reveal reveal-words m-0 max-w-[16em] font-display text-[clamp(36px,5.5cqi,72px)] leading-none font-semibold tracking-[-0.02em]"
+          className="reveal reveal-words m-0 max-w-[16em] display-heading text-[clamp(36px,5.5cqi,72px)] leading-none"
         >
           <MaskedWords text={copy.contact.title} />
         </h2>

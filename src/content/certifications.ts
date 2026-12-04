@@ -2,9 +2,12 @@ import architectBadge from "@/assets/certifications/claude-certified-architect.p
 import developerBadge from "@/assets/certifications/claude-certified-developer.png";
 import type { Certification } from "./types";
 
+/** The words every certification's name starts with. */
+const PREFIX = "Claude Certified";
+
 export const certifications: Certification[] = [
   {
-    name: "Claude Certified Architect – Foundations",
+    name: `${PREFIX} Architect – Foundations`,
     shortName: "Architect",
     issuer: "Anthropic",
     issued: "2026-11",
@@ -16,7 +19,7 @@ export const certifications: Certification[] = [
     skills: ["AI system design", "Multi-agent orchestration", "Tool and MCP design", "Context management"],
   },
   {
-    name: "Claude Certified Developer – Foundations",
+    name: `${PREFIX} Developer – Foundations`,
     shortName: "Developer",
     issuer: "Anthropic",
     issued: "2026-09",
@@ -33,4 +36,4 @@ export const certifications: Certification[] = [
 export const certificationNames = (joiner: string) => certifications.map((cert) => cert.shortName).join(joiner);
 
 /** "Claude Certified Architect & Developer", for the Open Graph image. */
-export const certificationLine = `Claude Certified ${certificationNames(" & ")}`;
+export const certificationLine = `${PREFIX} ${certificationNames(" & ")}`;

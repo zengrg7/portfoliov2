@@ -127,7 +127,7 @@ export function Projects() {
                 label={projectLinkLabel(project)}
                 className="row flex items-center gap-x-[clamp(16px,2.4cqi,28px)] gap-y-4 border-b border-line px-[clamp(8px,1.2cqi,16px)] py-4 @max-[560px]:items-start @max-[560px]:gap-x-3.5 @max-[560px]:px-0"
               >
-                <span className="proj-num w-6 flex-none font-mono text-xs font-medium text-accent @max-[560px]:hidden" />
+                <span className="proj-num w-6 flex-none font-mono text-xs font-medium text-accent @max-[560px]:mt-1.5 @max-[560px]:w-5" />
                 <span className="thumb aspect-[16/10] w-[clamp(88px,11cqi,128px)] flex-none overflow-hidden rounded-sm border border-line bg-surface-2 @max-[560px]:mt-1 @max-[560px]:aspect-square">
                   <Image
                     src={project.image}
@@ -140,7 +140,7 @@ export function Projects() {
                 </span>
                 <span className="flex min-w-0 flex-auto flex-col gap-0.5">
                   <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <span className="inline-flex items-center gap-1.5 font-display text-[clamp(18px,1.8cqi,22px)] font-semibold tracking-[-0.02em]">
+                    <span className="inline-flex items-center gap-1.5 display-heading text-[clamp(18px,1.8cqi,22px)]">
                       {project.name}
                       {/* On narrow screens a small arrow replaces the boxed link button to free up width. */}
                       <ArrowUpRight size={16} aria-hidden="true" className="arw-inline hidden flex-none text-accent @max-[560px]:block" />

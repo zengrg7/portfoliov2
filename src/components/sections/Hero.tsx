@@ -7,7 +7,7 @@ import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 import type { Stat } from "@/content/types";
 import { cssVars } from "@/lib/css-vars";
-import { badgeAlt } from "@/lib/labels";
+import { badgeAlt, phrasePauseLabel } from "@/lib/labels";
 
 /** The name's characters: TypedName types them out, and the hero's timing scales with their count. */
 const NAME_CHARS = [...site.name];
@@ -56,8 +56,8 @@ function TypedName() {
 const PHRASE_PAUSE_ID = "phrase-pause";
 
 /**
- * The underlined phrase cycles through three phrases, each rolling in letter by letter.
- * All three share one grid cell, so the line never reflows. Pure CSS.
+ * The underlined phrase cycles through its phrases, each rolling in letter by letter.
+ * They all share one grid cell, so the line never reflows. Pure CSS.
  * It pauses on hover, and the phrase is a label for PhrasePause: tapping it, or toggling
  * the checkbox from the keyboard, pauses and resumes it (WCAG 2.2.2).
  */
@@ -65,7 +65,14 @@ function RotatingPhrase({ phrases, hint }: { phrases: readonly string[]; hint: s
   return (
     <>
       <span className="sr-only">{phrases[0]}</span>
-      <label htmlFor={PHRASE_PAUSE_ID} aria-hidden="true" title={hint} className="rotator text-accent">
+      <label
+        htmlFor={PHRASE_PAUSE_ID}
+        aria-hidden="true"
+        title={hint}
+        className="rotator text-accent"
+        // the cycle is one slot per phrase (see .rotator in globals.css)
+        style={cssVars({ "--rot-n": phrases.length })}
+      >
         {phrases.map((phrase, w) => (
           <span key={phrase} className="rotator-word" style={cssVars({ "--w": w })}>
             {[...phrase].map((ch, c) => (
@@ -85,13 +92,13 @@ function RotatingPhrase({ phrases, hint }: { phrases: readonly string[]; hint: s
  * Visually hidden pause switch for RotatingPhrase; its focus ring shows on the phrase.
  * The name includes every phrase, so voice control can target whichever one is showing.
  */
-function PhrasePause({ phrases, label }: { phrases: readonly string[]; label: string }) {
+function PhrasePause({ phrases }: { phrases: readonly string[] }) {
   return (
     <input
       id={PHRASE_PAUSE_ID}
       type="checkbox"
       role="switch"
-      aria-label={`${label}: ${phrases.join(", ")}`}
+      aria-label={phrasePauseLabel(phrases)}
       className="phrase-pause sr-only"
     />
   );
@@ -129,7 +136,7 @@ export function Hero() {
 
             <h1
               id="hero-name"
-              className="m-0 font-display text-[clamp(56px,8.4cqi,124px)] leading-[0.92] font-semibold tracking-[-0.02em]"
+              className="m-0 display-heading text-[clamp(56px,8.4cqi,124px)] leading-[0.92]"
             >
               <TypedName />
             </h1>
@@ -139,7 +146,7 @@ export function Hero() {
               <RotatingPhrase phrases={tagline.highlights} hint={copy.hero.pauseHint} />
               {tagline.after}
             </p>
-            <PhrasePause phrases={tagline.highlights} label={copy.hero.pauseLabel} />
+            <PhrasePause phrases={tagline.highlights} />
 
             <div className="rise rise-4 flex flex-wrap gap-3">
               <a
@@ -201,7 +208,7 @@ export function Hero() {
               key={stat.label}
               className="flex flex-col gap-1.5 bg-surface px-[clamp(20px,2.6cqi,32px)] py-[clamp(18px,2.4cqi,28px)]"
             >
-              <span className="grad-num font-display text-[clamp(34px,3.6cqi,46px)] leading-none font-semibold tracking-[-0.02em] tabular-nums">
+              <span className="grad-num display-heading text-[clamp(34px,3.6cqi,46px)] leading-none tabular-nums">
                 <StatValue count={stat.count} suffix={stat.suffix} />
               </span>
               <span className="text-sm text-muted">{stat.label}</span>
