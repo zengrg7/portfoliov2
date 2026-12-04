@@ -64,6 +64,8 @@ export interface Profile {
 /** Bullets about one system or body of work inside a role, under a short label. */
 export interface HighlightGroup {
   label: string;
+  /** The client's live site, for client work that is public; the label links to it. */
+  url?: string;
   items: string[];
   /** Set on groups that describe a backend service built in the role; the hero counts them. */
   backendService?: true;

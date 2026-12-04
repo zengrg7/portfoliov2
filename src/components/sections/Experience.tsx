@@ -1,8 +1,11 @@
+import { ArrowUpRight } from "@/components/ui/icons";
+import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { copy } from "@/content/copy";
 import { experience } from "@/content/experience";
 import { cn } from "@/lib/cn";
 import { careerYears, formatRange, isCurrent, jobMeta } from "@/lib/dates";
+import { displayHost } from "@/lib/url";
 
 function Highlights({ items }: { items: string[] }) {
   return (
@@ -61,7 +64,18 @@ export function Experience() {
                     {role.groups?.map((group) => (
                       <div key={group.label} className="flex flex-col gap-2 pt-1">
                         <h5 className="reveal reveal-blur eyebrow m-0 text-accent">
-                          {group.label}
+                          {group.url ? (
+                            <NewTabLink
+                              href={group.url}
+                              label={`${group.label}, ${copy.projects.visit} ${displayHost(group.url)}`}
+                              className="inline-flex items-center gap-1 underline-offset-4 hover:underline pointer-coarse:min-h-11"
+                            >
+                              {group.label}
+                              <ArrowUpRight size={13} aria-hidden="true" className="flex-none" />
+                            </NewTabLink>
+                          ) : (
+                            group.label
+                          )}
                         </h5>
                         <Highlights items={group.items} />
                       </div>

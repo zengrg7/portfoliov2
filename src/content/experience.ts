@@ -65,6 +65,7 @@ export const experience: Job[] = [
         groups: [
           {
             label: "Alpine Club of Himalaya",
+            url: "https://alpineclubofhimalaya.com",
             items: [
               "Built a Next.js booking site with an admin CMS where the client edits every package, page, blog post and team profile.",
               "Integrated HBL bank card payments with signed and encrypted gateway messages.",
@@ -73,6 +74,7 @@ export const experience: Job[] = [
           },
           {
             label: "Female Guide Kathmandu",
+            url: "https://femaleguidekathmandu.com",
             items: [
               "Built trip search by destination, activity and duration for tours across Nepal, Tibet and Bhutan, plus a B2B partner section.",
               "Integrated Cybersource card checkout with webhook-based payment confirmation.",
@@ -89,10 +91,12 @@ export const experience: Job[] = [
           },
           {
             label: "Explore Himalaya Nepal",
+            url: "https://dev.explorehimalayanepal.com",
             items: ["Built a travel website on Next.js and MongoDB."],
           },
           {
             label: "Everest Vista",
+            url: "https://everestvista.vercel.app",
             items: [
               "Built a trekking booking site and admin panel on Next.js, MongoDB, Prisma and Auth.js, where staff manage packages, departure dates, bookings and reviews.",
               "Integrated Stripe Checkout with webhook-confirmed payments, plus customer refund requests tracked from the booking history.",
