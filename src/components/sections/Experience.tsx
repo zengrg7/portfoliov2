@@ -1,118 +1,92 @@
-"use client";
-import React, { useState } from "react";
-import TitleTwo from "../ui/TitleTwo";
-import { motion, useAnimate } from "framer-motion";
+import { ArrowUpRight } from "@/components/ui/icons";
+import { NewTabLink } from "@/components/ui/NewTabLink";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { anchors, copy } from "@/content/copy";
+import { experience } from "@/content/experience";
+import { cn } from "@/lib/cn";
+import { careerYears, formatRange, isCurrent, jobMeta } from "@/lib/dates";
+import { visitLabel } from "@/lib/labels";
 
-export default function Experience() {
-  const [scope, animate] = useAnimate();
-  const [active, setActive] = useState(0);
-
-  const handleExperienceChange = async (index: number) => {
-    await animate("#experienceCard", { opacity: 0, x: 300 }, { duration: 0.5 });
-    setActive(index);
-    await animate("#experienceCard", { opacity: 1, x: 0 }, { duration: 0.5 });
-  };
+function Highlights({ items }: { items: string[] }) {
   return (
-    <div
-      ref={scope}
-      id="experience"
-      className="flex flex-col items-center gap-14 pt-10 lg:pt-20">
-      <TitleTwo name="My Experiences" />
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ margin: "-100px 0px 0px 0px", once: true }}
-        className="flex flex-col lg:flex-row gap-6 lg:gap-10 w-full lg:w-2/3 ">
-        <div className="flex lg:flex-col lg:items-start">
-          {myExperiences.map((item, index) => (
-            <div
-              onClick={() => handleExperienceChange(index)}
-              className={`text-sm md:text-base text-center py-2 px-6 border-b-2 lg:border-b-0 lg:border-l-2 hover:cursor-pointer hover:bg-lightNavy ${
-                active === index
-                  ? "border-green text-green bg-lightNavy"
-                  : "border-lightestNavy text-slate"
-              }`}
-              key={item.year}>
-              {item.company}
-            </div>
-          ))}
-        </div>
-        <div
-          id="experienceCard"
-          className="flex flex-col gap-6 w-full lg:w-1 lg:flex-grow pt-1 text-slate">
-          <div className="flex flex-col gap-2">
-            <h3 className="font-semibold text-lg">
-              <span className="text-offWhite">
-                {myExperiences[active].role}
-              </span>
-              <span className="text-green">
-                &nbsp;@&nbsp;{myExperiences[active].company}
-              </span>
-            </h3>
-            <p className="text-sm">{myExperiences[active].year}</p>
-          </div>
-          <ul className="flex flex-col gap-2">
-            {myExperiences[active].description.map((item, index) => (
-              <li
-                className="relative before:content-['▹'] before:text-green before:absolute before:left-0 pl-8"
-                key={index}>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </motion.div>
-    </div>
+    <ul className="m-0 flex max-w-[70ch] list-none flex-col gap-2 p-0">
+      {items.map((point) => (
+        <li key={point} className="reveal reveal-blur flex gap-3">
+          <span aria-hidden="true" className="mt-2.5 size-[5px] flex-none rounded-[1px] bg-muted" />
+          <span>{point}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
-const myExperiences = [
-  {
-    year: "May 2025 - Present",
-    company: "DIGU, LLC",
-    role: "Full-Stack Developer",
-    description: [
-      "Integrated HubSpot with the backend to display blog content on the website and capture leads from potential customers.",
-      "Integrated the ClickUp webhooks to add contacts(task) added in clickup to hubspot.",
-      "Removed redundant code and optimized the existing codebase, improving overall performance and maintainability.",
-      "Implemented caching strategies to enhance application performance and reduce server load.",
-      "Collaborated with cross-functional teams to deliver high-quality, scalable solutions, adhering to agile methodologies and best practices.",
-    ],
-  },
 
-  {
-    year: "Jan 2024 - Apr 2025",
-    company: "I.T. Sansaar",
-    role: "Full-Stack Developer",
-    description: [
-      "Developed and maintained full stack web applications using the Next.js React framework, ensuring seamless integration of frontend and backend functionalities.",
-      "Implemented server-side rendering, API routes, and dynamic routing in Next.js to optimize application performance and enhance user experience.",
-      "Designed and managed databases using technologies such as MongoDB, facilitating efficient data storage and retrieval.",
-      "Collaborated with cross-functional teams to deliver high-quality, scalable solutions, adhering to agile methodologies and best practices.",
-      "Conducted thorough code reviews and implemented automated testing to maintain code quality and reliability.",
-    ],
-  },
-  {
-    year: "Aug 2022 - Dec 2023",
-    company: "I.T. Sansaar",
-    role: "Front-End Developer",
-    description: [
-      "Developed responsive and interactive web interfaces using React, enhancing user engagement and overall experience.",
-      "Transitioned to Next.js, leveraging its features to improve application performance and SEO capabilities.",
-      "Collaborated with backend developers to integrate APIs, ensuring seamless data flow and functionality across the application.",
-      "Participated in design discussions and contributed to the creation of user-friendly UI/UX designs.",
-      "Optimized frontend code for performance and scalability, adhering to best practices and industry standards.",
-    ],
-  },
-  {
-    year: "Apr 2022 - Jul 2022",
-    company: "I.T. Sansaar",
-    role: "Front-End Intern",
-    description: [
-      "Assisted in developing web applications using JavaScript, gaining hands-on experience in frontend technologies.",
-      "Learned and applied React to build dynamic and interactive user interfaces, contributing to project development.",
-      "Worked closely with senior developers, receiving mentorship and guidance on coding practices and project management.",
-      "Participated in code reviews and testing, ensuring the delivery of high-quality, bug-free software.",
-      "Contributed to documentation and knowledge sharing, helping to maintain a collaborative and informed team environment.",
-    ],
-  },
-];
+export function Experience() {
+  return (
+    <section id={anchors.experience} aria-labelledby="exp-h" className="flex flex-col gap-8 pt-section">
+      <SectionHeading id="exp-h" label={careerYears(experience)} title={copy.experience.title} />
+      <ol className="m-0 flex list-none flex-col gap-4 p-0">
+        {experience.map((job) => (
+          <li
+            key={job.company}
+            className="flex flex-wrap gap-x-12 gap-y-4 rounded-lg border border-line bg-surface p-[clamp(20px,3cqi,32px)] shadow-sm"
+          >
+            <div className="reveal reveal-left flex flex-[0_1_300px] flex-col gap-1">
+              <h3 className="m-0 display-heading text-[clamp(22px,2.2cqi,28px)] leading-[1.15]">
+                {job.company}
+              </h3>
+              <span className="text-sm text-muted">{jobMeta(job)}</span>
+            </div>
+            {/* story-rail: an accent line with a glowing tip draws down this border as you read, once (ScrollReveal) */}
+            <ol className="story-rail relative m-0 flex min-w-0 flex-[1_1_520px] list-none flex-col gap-7 border-l-2 border-line py-0 pr-0 pl-6">
+              {job.roles.map((role) => (
+                <li key={`${role.title}-${role.start}`} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "story-dot absolute top-2 -left-[31px] z-10 box-border size-3 rounded-full border-2 border-accent-fill",
+                      isCurrent(role) ? "bg-accent-fill" : "bg-surface",
+                    )}
+                  />
+                  {/* the role moves in; the dot stays pinned to the line */}
+                  <div className="reveal reveal-right flex flex-col gap-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <h4 className="m-0 text-lg font-semibold">{role.title}</h4>
+                        {isCurrent(role) ? (
+                          <span className="rounded-sm bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">
+                            {copy.experience.current}
+                          </span>
+                        ) : null}
+                      </div>
+                      <span className="text-[13px] text-muted">{formatRange(role.start, role.end)}</span>
+                    </div>
+                    {role.highlights ? <Highlights items={role.highlights} /> : null}
+                    {role.groups?.map((group) => (
+                      <div key={group.label} className="flex flex-col gap-2 pt-1">
+                        <h5 className="reveal reveal-blur eyebrow m-0 text-accent">
+                          {group.url ? (
+                            <NewTabLink
+                              href={group.url}
+                              label={visitLabel(group.label, group.url)}
+                              className="inline-flex items-center gap-1 underline-offset-4 hover:underline pointer-coarse:min-h-11"
+                            >
+                              {group.label}
+                              <ArrowUpRight size={13} aria-hidden="true" className="flex-none" />
+                            </NewTabLink>
+                          ) : (
+                            group.label
+                          )}
+                        </h5>
+                        <Highlights items={group.items} />
+                      </div>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

@@ -1,228 +1,221 @@
-"use client";
-import Link from "next/link";
-import React from "react";
-import { LuInstagram, LuFacebook, LuGithub, LuLinkedin } from "react-icons/lu";
-import { FaMinus, FaXmark, FaRegFilePdf } from "react-icons/fa6";
-import { FaRegWindowRestore } from "react-icons/fa";
-import { MdOutlineEmail } from "react-icons/md";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import Button from "../ui/Button";
+import Image from "next/image";
+import { ArrowRight } from "@/components/ui/icons";
+import { splitWords } from "@/components/ui/WordSpans";
+import { certifications } from "@/content/certifications";
+import { anchors, copy } from "@/content/copy";
+import { profile } from "@/content/profile";
+import { site } from "@/content/site";
+import type { Stat } from "@/content/types";
+import { cssVars } from "@/lib/css-vars";
+import { badgeAlt, phrasePauseLabel } from "@/lib/labels";
 
-const container: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
+/** The name's characters: TypedName types them out, and the hero's timing scales with their count. */
+const NAME_CHARS = [...site.name];
 
-const item: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-};
-
-export default function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-  const initial = prefersReducedMotion ? "visible" : "hidden";
-
+/**
+ * The name types out one character at a time with a caret (timing in globals.css).
+ * Screen readers and search engines get the plain name; the animated copy is hidden from them.
+ */
+function TypedName() {
+  const name = site.name;
   return (
-    <div className="flex flex-col-reverse lg:h-[calc(100vh-112px)] lg:max-h-[800px] lg:flex-row gap-0 lg:gap-32">
-      <motion.div
-        variants={container}
-        initial={initial}
-        animate="visible"
-        className="flex flex-col gap-6 w-full lg:w-[37%] font-bold text-offWhite h-full justify-center">
-        <div className="flex flex-col gap-2 text-3xl lg:text-5xl">
-          <div className="leading-tight">
-            <motion.span variants={item}>Hi,</motion.span> <br />
-            <motion.span variants={item}>I am</motion.span>{" "}
-            <motion.span variants={item} className="text-green">
-              Bijen Gurung,
-            </motion.span>
-            <br />
-            <motion.span variants={item}>a professional</motion.span> <br />
-            <motion.span variants={item} className="text-orange-400">
-              Full-Stack Developer
-            </motion.span>
-          </div>
-        </div>
-        <div className="flex gap-2 lg:gap-10">
-          {socials.map((social) => (
-            <motion.div
-              key={social.id}
-              variants={item}
-              className="text-2xl lg:text-3xl hover:text-navy hover:bg-offWhite p-3 rounded-full transition-colors duration-100">
-              <Link
-                href={social.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit my ${social.id} profile`}>
-                {social.icon}
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-        <div className="flex gap-6 lg:gap-10">
-          <motion.div variants={item}>
-            <Button
-              link="mailto:bijeng695@gmail.com"
-              name="contact me"
-              icon={<MdOutlineEmail className="text-xl" />}
-            />
-          </motion.div>
-          <motion.div variants={item}>
-            <Button
-              link="/resume.pdf"
-              name="resume"
-              icon={<FaRegFilePdf className="text-lg" />}
-            />
-          </motion.div>
-        </div>
-      </motion.div>
-      <div className="w-full lg:w-1 lg:flex-grow pt-10 pb-16">
-        <motion.div
-          initial={prefersReducedMotion ? { borderWidth: 2 } : { borderWidth: 0 }}
-          animate={{ borderWidth: 2 }}
-          transition={{ duration: 0.1 }}
-          className="border-2 border-green rounded-lg w-full lg:h-full flex flex-col">
-          <motion.div
-            initial={initial}
-            animate="visible"
-            variants={item}
-            className="h-8 lg:h-14 border-b-2 border-green w-full flex items-center justify-end gap-6 pr-6 text-slate">
-            {windowIcons.map((windowIcon) => (
-              <div key={windowIcon.id}>{windowIcon.icon}</div>
-            ))}
-          </motion.div>
-          <div className="px-6 py-6 lg:py-0 lg:h-1 lg:flex-grow flex items-center">
-            <motion.code
-              variants={container}
-              initial={initial}
-              animate="visible"
-              className="font-mono text-xs md:text-sm lg:text-base">
-              <motion.div variants={item} className="blink">
-                <span className="mr-2 text-pink-500">const</span>
-                <span className="mr-2 text-white">coder</span>
-                <span className="mr-2 text-pink-500">=</span>
-                <span className="text-gray-400">{"{"}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-white">name:</span>
-                <span className="text-gray-400">{`'`}</span>
-                <span className="text-amber-300">Bijen Gurung</span>
-                <span className="text-gray-400">{`',`}</span>
-              </motion.div>
-              <motion.div variants={item} className="ml-4 lg:ml-8 mr-2">
-                <span className=" text-white">skills:</span>
-                <span className="text-gray-400">{`['`}</span>
-                <span className="text-amber-300">React</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">NextJS</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">TypeScript</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">JavaScript</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">NodeJS</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">Tailwind</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">MongoDB</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">Git</span>
-                <span className="text-gray-400">{"', '"}</span>
-                <span className="text-amber-300">Python</span>
-                <span className="text-gray-400">{"'],"}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-white">
-                  hardWorker:
+    <>
+      <span className="sr-only">{name}</span>
+      <span aria-hidden="true">
+        {splitWords(name).map((word, w, words) => {
+          const start = words.slice(0, w).join(" ").length + (w > 0 ? 1 : 0);
+          return (
+            <span key={`${word}-${w}`}>
+              {w > 0 ? (
+                <span className="typed-char" style={cssVars({ "--c": start - 1 })}>
+                  {" "}
                 </span>
-                <span className="text-orange-400">true</span>
-                <span className="text-gray-400">,</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-white">
-                  quickLearner:
-                </span>
-                <span className="text-orange-400">true</span>
-                <span className="text-gray-400">,</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-white">
-                  problemSolver:
-                </span>
-                <span className="text-orange-400">true</span>
-                <span className="text-gray-400">,</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 mr-2 text-green">hireable:</span>
-                <span className="text-orange-400">function</span>
-                <span className="text-gray-400">{"() {"}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-8 lg:ml-16 mr-2 text-orange-400">
-                  return
-                </span>
-                <span className="text-gray-400">{`(`}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
-                <span className="mr-2 text-white">hardWorker</span>
-                <span className="text-amber-300">&amp;&amp;</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
-                <span className="mr-2 text-white">problemSolver</span>
-                <span className="text-amber-300">&amp;&amp;</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-12 lg:ml-24 text-cyan-400">this.</span>
-                <span className="mr-2 text-white">skills.length</span>
-                <span className="mr-2 text-amber-300">&gt;=</span>
-                <span className="text-orange-400">5</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-8 lg:ml-16 mr-2 text-gray-400">{`);`}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="ml-4 lg:ml-8 text-gray-400">{`};`}</span>
-              </motion.div>
-              <motion.div variants={item}>
-                <span className="text-gray-400">{`};`}</span>
-              </motion.div>
-            </motion.code>
-          </div>
-        </motion.div>
-      </div>
-    </div>
+              ) : null}
+              <span className="whitespace-nowrap">
+                {[...word].map((ch, c) => {
+                  const index = start + c;
+                  return (
+                    <span
+                      key={index}
+                      className={index === NAME_CHARS.length - 1 ? "typed-char typed-last" : "typed-char"}
+                      style={cssVars({ "--c": index })}
+                    >
+                      {ch}
+                    </span>
+                  );
+                })}
+              </span>
+            </span>
+          );
+        })}
+      </span>
+    </>
   );
 }
 
-const socials = [
-  {
-    id: "facebook",
-    icon: <LuFacebook />,
-    link: "https://www.facebook.com/zengrg777",
-  },
-  {
-    id: "instagram",
-    icon: <LuInstagram />,
-    link: "https://www.instagram.com/zengrg77",
-  },
-  { id: "github", icon: <LuGithub />, link: "https://github.com/zengrg7" },
-  {
-    id: "linkedin",
-    icon: <LuLinkedin />,
-    link: "https://www.linkedin.com/in/bijen-gurung-b1067618b/",
-  },
-];
+const PHRASE_PAUSE_ID = "phrase-pause";
 
-const windowIcons = [
-  { id: "minimize", icon: <FaMinus className="text-sm lg:text-xl" /> },
-  {
-    id: "restore",
-    icon: <FaRegWindowRestore className="text-xs lg:text-base" />,
-  },
-  { id: "remove", icon: <FaXmark className="text-sm lg:text-xl" /> },
-];
+/**
+ * The underlined phrase cycles through its phrases, each rolling in letter by letter.
+ * They all share one grid cell, so the line never reflows. Pure CSS.
+ * It pauses on hover, and the phrase is a label for PhrasePause: tapping it, or toggling
+ * the checkbox from the keyboard, pauses and resumes it (WCAG 2.2.2).
+ */
+function RotatingPhrase({ phrases, hint }: { phrases: readonly string[]; hint: string }) {
+  return (
+    <>
+      <span className="sr-only">{phrases[0]}</span>
+      <label
+        htmlFor={PHRASE_PAUSE_ID}
+        aria-hidden="true"
+        title={hint}
+        className="rotator text-accent"
+        // the cycle is one slot per phrase (see .rotator in globals.css)
+        style={cssVars({ "--rot-n": phrases.length })}
+      >
+        {phrases.map((phrase, w) => (
+          <span key={phrase} className="rotator-word" style={cssVars({ "--w": w })}>
+            {[...phrase].map((ch, c) => (
+              <span key={c} className="rotator-char" style={cssVars({ "--c": c })}>
+                {/* each letter is inline-block so it can move; a plain space would collapse */}
+                {ch === " " ? "\u00a0" : ch}
+              </span>
+            ))}
+          </span>
+        ))}
+      </label>
+    </>
+  );
+}
+
+/**
+ * Visually hidden pause switch for RotatingPhrase; its focus ring shows on the phrase.
+ * The name includes every phrase, so voice control can target whichever one is showing.
+ */
+function PhrasePause({ phrases }: { phrases: readonly string[] }) {
+  return (
+    <input
+      id={PHRASE_PAUSE_ID}
+      type="checkbox"
+      role="switch"
+      aria-label={phrasePauseLabel(phrases)}
+      className="phrase-pause sr-only"
+    />
+  );
+}
+
+/** Stat value such as "4+": the number counts up from 0, any suffix stays put. */
+function StatValue({ count, suffix = "" }: Pick<Stat, "count" | "suffix">) {
+  return (
+    <>
+      <span className="sr-only">{`${count}${suffix}`}</span>
+      <span aria-hidden="true">
+        <span className="count" style={cssVars({ "--to": count })} />
+        {suffix}
+      </span>
+    </>
+  );
+}
+
+export function Hero() {
+  const { tagline } = profile;
+  return (
+    <section
+      id={anchors.top}
+      className="hero"
+      aria-labelledby="hero-name"
+      // the hero's entrance is timed off the name's length (see .hero in globals.css)
+      style={cssVars({ "--name-len": NAME_CHARS.length })}
+    >
+      <div className="page-gutter relative flex flex-col gap-[clamp(40px,5cqi,72px)] pt-[clamp(48px,7cqi,112px)] pb-[clamp(32px,4cqi,56px)]">
+        <div className="flex flex-wrap items-center gap-x-[clamp(40px,6cqi,96px)] gap-y-12">
+          <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[clamp(20px,3cqi,32px)]">
+            <p className="rise rise-1 eyebrow eyebrow-rule m-0 text-accent">
+              {profile.eyebrow}
+            </p>
+
+            <h1
+              id="hero-name"
+              className="m-0 display-heading text-[clamp(56px,8.4cqi,124px)] leading-[0.92]"
+            >
+              <TypedName />
+            </h1>
+
+            <p className="rise rise-3 m-0 max-w-[22em] font-display text-[clamp(24px,3.2cqi,42px)] leading-[1.2] font-medium tracking-[-0.015em] text-muted italic">
+              {tagline.before}
+              <RotatingPhrase phrases={tagline.highlights} hint={copy.hero.pauseHint} />
+              {tagline.after}
+            </p>
+            <PhrasePause phrases={tagline.highlights} />
+
+            <div className="rise rise-4 flex flex-wrap gap-3">
+              <a
+                href={copy.hero.primary.href}
+                className="btn nudge inline-flex h-[52px] items-center gap-2 rounded-md px-6 font-semibold text-accent-ink shadow-md [background:var(--accent-grad)] hover:shadow-lg hover:[background:var(--accent-grad-hover)]"
+              >
+                <span>{copy.hero.primary.label}</span>
+                <ArrowRight />
+              </a>
+              <a
+                href={copy.hero.secondary.href}
+                className="btn btn-ghost inline-flex h-[52px] items-center rounded-md px-6"
+              >
+                {copy.hero.secondary.label}
+              </a>
+            </div>
+          </div>
+
+          <div className="portrait-in reveal reveal-scale relative mx-auto max-w-[360px] flex-[1_1_280px]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-lg border border-line-strong bg-accent-soft"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-surface-2 shadow-lg">
+              <Image
+                src={profile.portrait.src}
+                alt={profile.portrait.alt}
+                fill
+                preload
+                quality={95}
+                sizes="(max-width: 760px) 90vw, 360px"
+                placeholder="blur"
+                className="object-cover"
+              />
+              <div className="absolute right-3.5 bottom-3.5 flex gap-1.5 drop-shadow-badge">
+                {certifications.map((cert, i) => (
+                  <Image
+                    key={cert.name}
+                    src={cert.badge}
+                    alt={badgeAlt(cert)}
+                    width={48}
+                    height={48}
+                    quality={95}
+                    className="hero-badge block size-12 object-contain"
+                    style={cssVars({ "--b": i })}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul
+          aria-label={copy.hero.statsLabel}
+          className="rise rise-5 reveal m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap-px overflow-hidden rounded-lg border border-line bg-line p-0 shadow-sm"
+        >
+          {profile.stats.map((stat) => (
+            <li
+              key={stat.label}
+              className="flex flex-col gap-1.5 bg-surface px-[clamp(20px,2.6cqi,32px)] py-[clamp(18px,2.4cqi,28px)]"
+            >
+              <span className="grad-num display-heading text-[clamp(34px,3.6cqi,46px)] leading-none tabular-nums">
+                <StatValue count={stat.count} suffix={stat.suffix} />
+              </span>
+              <span className="text-sm text-muted">{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

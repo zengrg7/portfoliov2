@@ -1,50 +1,30 @@
-"use client";
-import React from "react";
-import SkillCard from "../ui/SkillCard";
-import TitleTwo from "../ui/TitleTwo";
-import { motion, useReducedMotion } from "framer-motion";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { anchors, copy } from "@/content/copy";
+import { skills } from "@/content/skills";
+import { countLabel } from "@/lib/count";
 
-export default function Skills() {
-  const mySkills = [
-    { name: "Next.js", icon: "/nextJS.png" },
-    { name: "React", icon: "/react.png" },
-    // { name: "AWS", icon: "/aws.png" },
-    { name: "JavaScript", icon: "/javascript.png" },
-    { name: "TypeScript", icon: "/typescript.png" },
-    { name: "HTML", icon: "/html.png" },
-    { name: "CSS", icon: "/css.png" },
-    // { name: "Figma", icon: "/figma.png" },
-    // { name: "Firebase", icon: "/firebase.png" },
-    { name: "MongoDB", icon: "/mongoDB.png" },
-    { name: "Git", icon: "/git.png" },
-    { name: "Material UI", icon: "/materialui.png" },
-    { name: "Tailwind", icon: "/tailwind.png" },
-    { name: "Bootstrap", icon: "/bootstrap.png" },
-  ];
-  const prefersReducedMotion = useReducedMotion();
-
+export function Skills() {
   return (
-    <motion.div
-      id="skills"
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
-      whileInView={{
-        opacity: 1,
-        scale: 1,
-        transition: {
-          type: "spring",
-          stiffness: 100,
-          duration: 0.5,
-          ease: "backInOut",
-        },
-      }}
-      viewport={{ margin: "-100px 0px 0px 0px", once: true }}
-      className="flex flex-col gap-10 lg:gap-20 items-center pt-10 lg:pt-20">
-      <TitleTwo name="My Expertise" />
-      <div className="flex gap-10 items-center justify-center overflow-hidden flex-wrap">
-        {mySkills.map((skill) => (
-          <SkillCard key={skill.name} name={skill.name} icon={skill.icon} />
+    <section id={anchors.skills} aria-labelledby="skills-h" className="flex flex-col gap-8 pt-section">
+      <SectionHeading id="skills-h" label={countLabel(skills.length, copy.skills.areas)} title={copy.skills.title} />
+      {/* one panel, one row per area: the area on the left, its skills as a line of text */}
+      <dl className="m-0 overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
+        {skills.map((group) => (
+          <div
+            key={group.group}
+            className="reveal reveal-blur grid grid-cols-[minmax(0,220px)_1fr] items-baseline gap-x-8 gap-y-1.5 border-t border-line px-[clamp(20px,3cqi,32px)] py-4 first:border-t-0 @max-[640px]:grid-cols-1"
+          >
+            <dt className="eyebrow text-muted">{group.group}</dt>
+            <dd className="m-0">
+              <ul className="dot-list m-0 flex list-none flex-wrap p-0 font-medium">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
         ))}
-      </div>
-    </motion.div>
+      </dl>
+    </section>
   );
 }

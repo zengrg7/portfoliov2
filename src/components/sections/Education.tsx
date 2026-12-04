@@ -1,43 +1,24 @@
-import React from "react";
-import TitleTwo from "../ui/TitleTwo";
-import EducationCard from "../ui/EducationCard";
-import { RiSchoolFill } from "react-icons/ri";
-import { BiSolidSchool } from "react-icons/bi";
-import { FaSchool } from "react-icons/fa6";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { anchors, copy } from "@/content/copy";
+import { education } from "@/content/education";
+import { educationYears, yearsOf } from "@/lib/dates";
 
-export default function Education() {
-  const myEducation = [
-    {
-      year: "2017-2022",
-      degree: "Bachelor's Degree",
-      institution: "Amrit Campus",
-      course: "Bsc. CSIT",
-      icon: <FaSchool />,
-    },
-    {
-      year: "2015-2017",
-      degree: "Higher Secondary School",
-      institution: "Prasadi Academy",
-      course: "Science",
-      icon: <BiSolidSchool />,
-    },
-    {
-      year: "2015",
-      degree: "Secondary School",
-      institution: "Harati Shikshya Mandir",
-      icon: <RiSchoolFill />,
-    },
-  ];
+export function Education() {
   return (
-    <div
-      id="education"
-      className="w-full flex flex-col items-center justify-center gap-10 lg:gap-20 pt-10 lg:pt-20">
-      <TitleTwo name="My Education" />
-      <div className="w-full flex flex-col items-center justify-center gap-10">
-        {myEducation.map((item) => (
-          <EducationCard key={item.year} {...item} />
+    <section id={anchors.education} aria-labelledby="edu-h" className="flex flex-col gap-8 pt-section">
+      <SectionHeading id="edu-h" label={educationYears(education)} title={copy.education.title} />
+      <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,480px),1fr))] gap-4 p-0">
+        {education.map((entry) => (
+          <li
+            key={entry.degree}
+            className="reveal reveal-left flex flex-col gap-1 rounded-md border border-line bg-surface px-6 py-5 shadow-sm"
+          >
+            <span className="text-[13px] text-muted">{yearsOf(entry)}</span>
+            <h3 className="m-0 display-heading text-xl leading-[1.3]">{entry.degree}</h3>
+            <p className="m-0 text-muted">{entry.school}</p>
+          </li>
         ))}
-      </div>
-    </div>
+      </ol>
+    </section>
   );
 }

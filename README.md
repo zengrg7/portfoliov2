@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Bijen Gurung · Portfolio
 
-## Getting Started
+Personal portfolio at [bijengurung.com.np](https://www.bijengurung.com.np). Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
-First, run the development server:
+## Run it
+
+Requires Node.js 20.9 or newer and pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Command          | What it does                    |
+| ---------------- | ------------------------------- |
+| `pnpm dev`       | Start the dev server            |
+| `pnpm build`     | Production build                |
+| `pnpm start`     | Serve the production build      |
+| `pnpm lint`      | ESLint (flat config)            |
+| `pnpm typecheck` | TypeScript, no emit             |
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+All copy, links and images live in `src/content/`. See [AGENTS.md](AGENTS.md) for how the project is organised.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment settings
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Hosted on Vercel. DNS is Vercel DNS (nameservers `ns1.vercel-dns.com`, `ns2.vercel-dns.com`); `bijengurung.com.np` redirects to `https://www.bijengurung.com.np`.
 
-## Deploy on Vercel
+### Search consoles
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Both are verified by DNS, so they cover the apex, `www`, HTTP and HTTPS, and need no code change.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+| Service                | Property                                       | Verification record (Vercel → Domains → `bijengurung.com.np` → DNS Records)    |
+| ---------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| Google Search Console  | Domain property `bijengurung.com.np`            | Name `@` (leave blank), Type `TXT`, Value `google-site-verification=…` from Google |
+| Bing Webmaster Tools   | Imported from Google Search Console             | None: Bing reuses Google's verification                                        |
+
+Sitemap submitted to both: `https://www.bijengurung.com.np/sitemap.xml`.
+
+### Environment variables
+
+Optional fallbacks if a meta tag is ever needed instead of DNS. Set in the Vercel project (Settings → Environment Variables, Production); when one is unset its tag is left out.
+
+| Variable                   | Value                                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| `GOOGLE_SITE_VERIFICATION` | The `content` value of Google Search Console's HTML tag method for `https://www.bijengurung.com.np` |
+| `BING_SITE_VERIFICATION`   | The `content` value of Bing Webmaster Tools' `msvalidate.01` meta tag                    |
+
+Vercel sets `VERCEL` itself; the page loads Vercel Web Analytics only when it is present.
