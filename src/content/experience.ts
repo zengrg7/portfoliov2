@@ -69,7 +69,6 @@ export const experience: Job[] = [
             items: [
               "Built a Next.js booking site with an admin CMS where the client edits every package, page, blog post and team profile.",
               "Integrated HBL bank card payments with signed and encrypted gateway messages.",
-              "Migrated content from the client’s old WordPress site and shipped the app in Docker.",
             ],
           },
           {
@@ -78,7 +77,6 @@ export const experience: Job[] = [
             items: [
               "Built trip search by destination, activity and duration for tours across Nepal, Tibet and Bhutan, plus a B2B partner section.",
               "Integrated Cybersource card checkout with webhook-based payment confirmation.",
-              "Added ISR with cache invalidation on every content save, per-page metadata and structured data for SEO.",
             ],
           },
           {
@@ -86,7 +84,6 @@ export const experience: Job[] = [
             items: [
               "Built an admin dashboard and public website on Next.js, PostgreSQL, Prisma and Better Auth.",
               "Built a visual page editor with device-frame previews, undo history and a save queue.",
-              "Added online payments, staff payment checks and redirects that keep old URLs working.",
             ],
           },
           {
@@ -100,7 +97,6 @@ export const experience: Job[] = [
             items: [
               "Built a trekking booking site and admin panel on Next.js, MongoDB, Prisma and Auth.js, where staff manage packages, departure dates, bookings and reviews.",
               "Integrated Stripe Checkout with webhook-confirmed payments, plus customer refund requests tracked from the booking history.",
-              "Sent booking, inquiry and password-reset emails to customers and staff with React Email and Resend.",
             ],
           },
           {
