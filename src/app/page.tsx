@@ -10,6 +10,7 @@ import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { copy } from "@/content/copy";
 import { profilePageJsonLd, toJsonLdScript } from "@/lib/structured-data";
 
 export default function HomePage() {
@@ -19,7 +20,7 @@ export default function HomePage() {
     <div className="@container relative isolate min-h-dvh overflow-clip">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(profilePageJsonLd()) }} />
       <a className="skip-link" href="#main">
-        Skip to content
+        {copy.skipLink}
       </a>
       <CursorGlow />
       <SiteHeader />

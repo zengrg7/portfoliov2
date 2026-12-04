@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { ArrowUpRight, ExternalLink, VisitArrow } from "@/components/ui/icons";
+import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { copy } from "@/content/copy";
 import { featuredProjects, moreProjects } from "@/content/projects";
 import type { FeaturedProject } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -8,9 +10,9 @@ import { cn } from "@/lib/cn";
 const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function Stack({ items }: { items: string[] }) {
+function Stack({ items }: { items: readonly string[] }) {
   return (
-    <ul aria-label="Built with" className="proj-stack m-0 flex list-none flex-wrap gap-y-0.5 p-0 font-mono text-xs text-muted">
+    <ul aria-label={copy.projects.stackLabel} className="proj-stack m-0 flex list-none flex-wrap gap-y-0.5 p-0 font-mono text-xs text-muted">
       {items.map((item) => (
         <li key={item} className="whitespace-nowrap">
           {item}
@@ -23,15 +25,13 @@ function Stack({ items }: { items: string[] }) {
 function Visit({ project }: { project: FeaturedProject }) {
   const host = hostOf(project.url);
   return (
-    <a
+    <NewTabLink
       href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${project.name}, visit ${host} (opens in new tab)`}
+      label={`${project.name}, ${copy.projects.visit} ${host}`}
       className="proj-visit inline-flex min-h-7 w-fit items-center gap-1.5 border-b border-accent pb-0.5 font-mono text-[13px] font-medium text-fg pointer-coarse:min-h-11"
     >
       {host} <VisitArrow />
-    </a>
+    </NewTabLink>
   );
 }
 
@@ -82,8 +82,8 @@ export function Projects() {
   const total = featuredProjects.length + moreProjects.length;
 
   return (
-    <section id="projects" aria-labelledby="proj-h" className="flex flex-col gap-8 pt-[clamp(72px,9cqi,128px)]">
-      <SectionHeading id="proj-h" label={`${total} builds`} title="Selected projects" />
+    <section id="projects" aria-labelledby="proj-h" className="flex flex-col gap-8 pt-section">
+      <SectionHeading id="proj-h" label={`${total} ${copy.projects.builds}`} title={copy.projects.title} />
 
       <div>
         {lead ? (
@@ -117,15 +117,15 @@ export function Projects() {
       </div>
 
       <div className="mt-4 flex flex-col gap-3">
-        <h3 className="reveal reveal-left m-0 text-xs font-semibold tracking-[0.12em] text-muted uppercase">More builds</h3>
+        <h3 className="reveal reveal-left m-0 text-xs font-semibold tracking-[0.12em] text-muted uppercase">
+          {copy.projects.moreTitle}
+        </h3>
         <ul className="m-0 list-none border-t border-line-strong p-0">
           {moreProjects.map((project, i) => (
             <li key={project.url} className="reveal reveal-row">
-              <a
+              <NewTabLink
                 href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.name}, ${project.kind} (opens in new tab)`}
+                label={`${project.name}, ${project.kind}`}
                 className="row flex items-center gap-x-[clamp(16px,2.4cqi,28px)] gap-y-4 border-b border-line px-[clamp(8px,1.2cqi,16px)] py-4 @max-[560px]:items-start @max-[560px]:gap-x-3.5 @max-[560px]:px-0"
               >
                 <span className="w-6 flex-none font-mono text-xs font-medium text-accent @max-[560px]:hidden">
@@ -157,7 +157,7 @@ export function Projects() {
                 >
                   <ExternalLink />
                 </span>
-              </a>
+              </NewTabLink>
             </li>
           ))}
         </ul>

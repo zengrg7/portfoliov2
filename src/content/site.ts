@@ -1,5 +1,13 @@
 import type { NavItem, Site } from "./types";
 
+const github = { label: "GitHub", text: "zengrg7", href: "https://github.com/zengrg7" } as const;
+const linkedin = {
+  label: "LinkedIn",
+  text: "Bijen Gurung",
+  href: "https://www.linkedin.com/in/bijen-gurung-b1067618b/",
+} as const;
+const x = { label: "X", text: "@zengrg77", href: "https://x.com/zengrg77" } as const;
+
 export const site = {
   name: "Bijen Gurung",
   givenName: "Bijen",
@@ -32,21 +40,17 @@ export const site = {
     timezone: "UTC+5:45",
   },
   resume: { href: "/resume.pdf", fileName: "Bijen-Gurung-Resume.pdf" },
-  github: { label: "GitHub", text: "zengrg7", href: "https://github.com/zengrg7" },
-  linkedin: {
-    label: "LinkedIn",
-    text: "Bijen Gurung",
-    href: "https://www.linkedin.com/in/bijen-gurung-b1067618b/",
-  },
-  x: { label: "X", text: "@zengrg77", href: "https://x.com/zengrg77" },
+  github,
+  linkedin,
+  x,
   // Links come from each certification's own Credly URL; the badges sit on two accounts.
   credly: { label: "Credly" },
   sameAs: [
-    "https://github.com/zengrg7",
-    "https://www.linkedin.com/in/bijen-gurung-b1067618b/",
+    github.href,
+    linkedin.href,
     "https://www.facebook.com/zengrg777",
     "https://www.instagram.com/zengrg77",
-    "https://x.com/zengrg77",
+    x.href,
   ],
 } as const satisfies Site;
 

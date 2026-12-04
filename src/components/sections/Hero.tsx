@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "@/components/ui/icons";
 import { certifications } from "@/content/certifications";
+import { copy } from "@/content/copy";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 import { cssVars as vars } from "@/lib/css-vars";
@@ -52,8 +53,7 @@ const PHRASE_PAUSE_ID = "phrase-pause";
  * The underlined phrase cycles through three phrases, each rolling in letter by letter.
  * All three share one grid cell, so the line never reflows. Pure CSS.
  * It pauses on hover, and the phrase is a label for PhrasePause: tapping it, or toggling
- * the checkbox from the keyboard, pauses and resumes it, and stops the availability dot's
- * pulse along with it (WCAG 2.2.2).
+ * the checkbox from the keyboard, pauses and resumes it (WCAG 2.2.2).
  */
 function RotatingPhrase({ phrases, hint }: { phrases: readonly string[]; hint: string }) {
   return (
@@ -113,17 +113,9 @@ export function Hero() {
       <div className="relative mx-auto flex max-w-[1280px] flex-col gap-[clamp(40px,5cqi,72px)] px-[clamp(16px,4cqi,48px)] pt-[clamp(48px,7cqi,112px)] pb-[clamp(32px,4cqi,56px)]">
         <div className="flex flex-wrap items-center gap-x-[clamp(40px,6cqi,96px)] gap-y-12">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[clamp(20px,3cqi,32px)]">
-            <div className="rise rise-1 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <p className="eyebrow-rule m-0 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
-                {profile.eyebrow}
-              </p>
-              {profile.availability ? (
-                <span className="inline-flex items-center gap-2 rounded-full border border-live-line bg-live-soft py-1 pr-3 pl-2.5 text-[13px] font-medium text-live-ink">
-                  <span className="live-dot" aria-hidden="true" />
-                  {profile.availability}
-                </span>
-              ) : null}
-            </div>
+            <p className="rise rise-1 eyebrow-rule m-0 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
+              {profile.eyebrow}
+            </p>
 
             <h1
               id="hero-name"
@@ -141,17 +133,17 @@ export function Hero() {
 
             <div className="rise rise-4 flex flex-wrap gap-3">
               <a
-                href="#contact"
+                href={copy.hero.primary.href}
                 className="btn nudge inline-flex h-[52px] items-center gap-2 rounded-md px-6 font-semibold text-accent-ink shadow-md [background:var(--accent-grad)] hover:shadow-lg hover:[background:var(--accent-grad-hover)]"
               >
-                <span>Get in touch</span>
+                <span>{copy.hero.primary.label}</span>
                 <ArrowRight />
               </a>
               <a
-                href="#projects"
+                href={copy.hero.secondary.href}
                 className="btn inline-flex h-[52px] items-center rounded-md border border-line-strong bg-surface px-6 font-semibold text-fg shadow-sm hover:border-accent hover:bg-accent-soft hover:text-accent"
               >
-                View projects
+                {copy.hero.secondary.label}
               </a>
             </div>
           </div>
@@ -171,7 +163,7 @@ export function Hero() {
                 sizes="(max-width: 760px) 90vw, 360px"
                 className="object-cover"
               />
-              <div className="absolute right-3.5 bottom-3.5 flex gap-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]">
+              <div className="absolute right-3.5 bottom-3.5 flex gap-1.5 drop-shadow-badge">
                 {certifications.map((cert, i) => (
                   <Image
                     key={cert.name}
@@ -190,7 +182,7 @@ export function Hero() {
         </div>
 
         <ul
-          aria-label="Highlights"
+          aria-label={copy.hero.statsLabel}
           className="rise rise-5 reveal m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap-px overflow-hidden rounded-lg border border-line bg-line p-0 shadow-sm"
         >
           {profile.stats.map((stat) => (

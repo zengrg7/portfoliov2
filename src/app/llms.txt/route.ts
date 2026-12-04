@@ -1,30 +1,30 @@
 import { certifications } from "@/content/certifications";
 import { experience } from "@/content/experience";
-import { profile } from "@/content/profile";
+import { education, yearsOf } from "@/content/education";
+import { profile, taglineText } from "@/content/profile";
 import { featuredProjects, moreProjects } from "@/content/projects";
 import { site } from "@/content/site";
-import { education, skills } from "@/content/skills";
+import { skills } from "@/content/skills";
+import { formatRange } from "@/lib/dates";
 
 // Built once at build time from the same content as the page, so it never drifts from it.
 export const dynamic = "force-static";
 
 /** /llms.txt (llmstxt.org): a plain Markdown summary of the page for AI assistants and search. */
 export function GET() {
-  const tagline = `${profile.tagline.before}${profile.tagline.highlights[0]}${profile.tagline.after}`;
-
   const lines = [
     `# ${site.name}`,
     "",
     `> ${site.description}`,
     "",
-    `${tagline} ${profile.about.lead}`,
+    `${taglineText} ${profile.about.lead}`,
     "",
     profile.about.body,
     "",
     "## Experience",
     "",
     ...experience.flatMap((job) =>
-      job.roles.map((role) => `- ${role.title}, ${job.company} (${role.dates})`),
+      job.roles.map((role) => `- ${role.title}, ${job.company} (${formatRange(role.start, role.end)})`),
     ),
     "",
     "## Certifications",
@@ -42,7 +42,7 @@ export function GET() {
     "",
     "## Education",
     "",
-    ...education.map((entry) => `- ${entry.degree}, ${entry.school} (${entry.years})`),
+    ...education.map((entry) => `- ${entry.degree}, ${entry.school} (${yearsOf(entry)})`),
     "",
     "## Links",
     "",

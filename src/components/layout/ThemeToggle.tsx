@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useSyncExternalStore } from "react";
+import { copy } from "@/content/copy";
 import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 
-// The new theme grows out of the button as a circle. Values mirror --dur-4 and --ease-out in globals.css:
+// The new theme grows out of the button as a circle, timed by --dur-4 and --ease-out in globals.css:
 // a strong ease-out, so the circle answers the click at once and slows as it fills the screen.
-const REVEAL_MS = 600;
-const REVEAL_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+const REVEAL_DURATION = "--dur-4";
+const REVEAL_EASING = "--ease-out";
 // Set on <html> while switching: colours change at once instead of fading (see globals.css).
 const SWITCHING_CLASS = "theme-switching";
 
@@ -18,6 +19,9 @@ function subscribe(onChange: () => void) {
 
 const getTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 const getServerTheme = (): Theme | null => null;
+
+/** A CSS time token ("600ms" or "1s") in milliseconds. */
+const toMs = (value: string) => parseFloat(value) * (value.trim().endsWith("ms") ? 1 : 1000);
 
 /** Sun that morphs into a moon. Its state comes from data-theme in CSS, so server and client markup match. */
 function SunMoonIcon() {
@@ -71,12 +75,16 @@ export function ThemeToggle() {
     const y = rect.top + rect.height / 2;
     const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
+    const tokens = getComputedStyle(root);
+    const duration = toMs(tokens.getPropertyValue(REVEAL_DURATION));
+    const easing = tokens.getPropertyValue(REVEAL_EASING).trim();
+
     const transition = document.startViewTransition(apply);
     transition.ready
       .then(() => {
         root.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: REVEAL_MS, easing: REVEAL_EASING, pseudoElement: "::view-transition-new(root)" },
+          { duration, easing, pseudoElement: "::view-transition-new(root)" },
         );
       })
       // A skipped transition (hidden tab, rapid clicks) rejects `ready`; the theme still applies.
@@ -85,7 +93,7 @@ export function ThemeToggle() {
   };
 
   const label =
-    theme === null ? "Toggle colour theme" : theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    theme === null ? copy.theme.toggle : theme === "dark" ? copy.theme.toLight : copy.theme.toDark;
 
   return (
     <button

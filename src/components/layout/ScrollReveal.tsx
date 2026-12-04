@@ -6,7 +6,6 @@ import { useEffect } from "react";
 // plays where it can be seen, not just under the fold. Short blocks at the very end of the page
 // that never get this high are caught by the bottom-of-page check below.
 const TRIGGER_MARGIN = "-18%";
-const STAGGER_MS = 90; // delay between blocks that come into view together, e.g. cards in one row
 const MAX_STAGGER_STEPS = 4;
 
 // Experience timelines: the line's tip is held this far down the viewport while it draws.
@@ -104,7 +103,8 @@ export function ScrollReveal() {
           // Already showing for a keyboard user: just unmark it, with no entrance to play.
           delete el.dataset.reveal;
         } else {
-          el.style.setProperty("--reveal-delay", `${Math.min(step, MAX_STAGGER_STEPS) * STAGGER_MS}ms`);
+          // --stagger-block (globals.css): the gap between blocks that come into view together
+          el.style.setProperty("--reveal-delay", `calc(${Math.min(step, MAX_STAGGER_STEPS)} * var(--stagger-block))`);
           el.dataset.reveal = "in";
         }
         pending.delete(el);

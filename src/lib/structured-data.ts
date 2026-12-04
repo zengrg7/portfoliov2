@@ -2,7 +2,8 @@ import { certifications } from "@/content/certifications";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
-import { education, skills } from "@/content/skills";
+import { education } from "@/content/education";
+import { skills } from "@/content/skills";
 
 const absolute = (path: string) => new URL(path, site.url).toString();
 

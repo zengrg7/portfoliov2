@@ -30,3 +30,6 @@ export const certifications: Certification[] = [
     skills: ["Agent development", "MCP server development", "Eval and debugging", "Application security"],
   },
 ];
+
+/** "Claude Certified Architect & Developer", for the Open Graph image. */
+export const certificationLine = `Claude Certified ${certifications.map((cert) => cert.shortName).join(" & ")}`;

@@ -3,16 +3,16 @@ import type { Job } from "./types";
 /**
  * Work history, newest first. Keep bullets ATS-friendly: start with a strong verb,
  * name the outcome, and keep company-internal names, systems and processes out.
+ * Client names appear only for sites that are live and public; others are named by their kind.
+ * Date labels, role counts and the current badge are derived from `start` and `end`.
  */
 export const experience: Job[] = [
   {
     company: "DIGU, LLC",
-    meta: "May 2025 – Present",
     roles: [
       {
         title: "Full-Stack Developer",
-        dates: "May 2025 – Present",
-        current: true,
+        start: "2025-05",
         groups: [
           {
             label: "E-commerce platform",
@@ -52,11 +52,12 @@ export const experience: Job[] = [
   },
   {
     company: "I.T. Sansaar",
-    meta: "Apr 2022 – Apr 2025 · 3 roles · Nepal",
+    location: "Nepal",
     roles: [
       {
         title: "Full-Stack Developer",
-        dates: "Jan 2024 – Apr 2025",
+        start: "2024-01",
+        end: "2025-04",
         groups: [
           {
             label: "Alpine Club of Himalaya",
@@ -83,13 +84,11 @@ export const experience: Job[] = [
             ],
           },
           {
-            label: "Explore Himalaya Nepal",
-            items: [
-              "Developed a travel website on Next.js and MongoDB, still in development ahead of launch.",
-            ],
+            label: "Tour operator website",
+            items: ["Built a tour operator website on Next.js and MongoDB."],
           },
           {
-            label: "Everest Vista",
+            label: "Trekking booking platform",
             items: [
               "Built a trekking booking site and admin panel on Next.js, MongoDB, Prisma and Auth.js, where staff manage packages, departure dates, bookings and reviews.",
               "Integrated Stripe Checkout with webhook-confirmed payments, plus customer refund requests tracked from the booking history.",
@@ -107,7 +106,8 @@ export const experience: Job[] = [
       },
       {
         title: "Front-End Developer",
-        dates: "Aug 2022 – Dec 2023",
+        start: "2022-08",
+        end: "2023-12",
         highlights: [
           "Built responsive React interfaces and helped migrate client projects to Next.js.",
           "Integrated REST APIs with backend engineers and contributed to UI and UX decisions in design reviews.",
@@ -115,7 +115,8 @@ export const experience: Job[] = [
       },
       {
         title: "Front-End Intern",
-        dates: "Apr 2022 – Jul 2022",
+        start: "2022-04",
+        end: "2022-07",
         highlights: [
           "Built UI components in JavaScript and React under senior mentorship, and took part in code reviews, testing and documentation.",
         ],

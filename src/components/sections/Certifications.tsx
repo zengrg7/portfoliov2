@@ -1,13 +1,16 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { certifications } from "@/content/certifications";
+import { copy } from "@/content/copy";
 
 export function Certifications() {
   const count = certifications.length;
+  const [one, many] = copy.certifications.credentials;
   return (
-    <section id="certifications" aria-labelledby="cert-h" className="flex flex-col gap-8 pt-[clamp(72px,9cqi,128px)]">
-      <SectionHeading id="cert-h" label={`${count} credential${count === 1 ? "" : "s"}`} title="Certifications" />
+    <section id="certifications" aria-labelledby="cert-h" className="flex flex-col gap-8 pt-section">
+      <SectionHeading id="cert-h" label={`${count} ${count === 1 ? one : many}`} title={copy.certifications.title} />
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,440px),1fr))] gap-5 p-0">
         {certifications.map((cert) => (
           <li
@@ -36,7 +39,7 @@ export function Certifications() {
               </div>
             </div>
             <p className="m-0 text-[15px] text-muted">{cert.description}</p>
-            <ul aria-label="Skills validated" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+            <ul aria-label={copy.certifications.skillsLabel} className="m-0 flex list-none flex-wrap gap-1.5 p-0">
               {cert.skills.map((skill) => (
                 <li key={skill} className="rounded-sm bg-surface-2 px-2 py-0.5 text-[13px] font-medium">
                   {skill}
@@ -44,17 +47,17 @@ export function Certifications() {
               ))}
             </ul>
             <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4">
-              <a
+              <NewTabLink
                 href={cert.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Verify ${cert.name} on Credly (opens in new tab)`}
+                label={`${copy.certifications.verify}: ${cert.name}`}
                 className="u-link inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent"
               >
-                <span>Verify on Credly</span>
+                <span>{copy.certifications.verify}</span>
                 <ArrowUpRight size={16} />
-              </a>
-              <span className="text-[13px] text-muted">Valid until {cert.expires}</span>
+              </NewTabLink>
+              <span className="text-[13px] text-muted">
+                {copy.certifications.validUntil} {cert.expires}
+              </span>
             </div>
           </li>
         ))}

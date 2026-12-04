@@ -5,7 +5,6 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   eyebrow: "Full-Stack Developer at DIGU · Nepal",
-  availability: null,
   tagline: {
     before: "Building fast web products and ",
     highlights: ["AI-powered tools", "agentic workflows", "MCP integrations"],
@@ -26,3 +25,6 @@ export const profile: Profile = {
     body: "I care about the parts users never see: payments that can't charge twice, data one tenant can never read from another, and tests that run against a real database. I build with Claude Code and the Agent SDK every day, and I hold Anthropic's Claude Developer and Architect certifications.",
   },
 };
+
+/** The hero line as plain text, with the first highlight: for the Open Graph image and /llms.txt. */
+export const taglineText = `${profile.tagline.before}${profile.tagline.highlights[0]}${profile.tagline.after}`;

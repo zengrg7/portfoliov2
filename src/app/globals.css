@@ -40,10 +40,8 @@
   --accent-grad-hover: linear-gradient(180deg, #c96841 0%, #b0532f 100%);
   --panel-btn-bg-hover: linear-gradient(180deg, #eb9d80 0%, #e3896a 100%);
   --panel-ghost-hover: rgb(250 249 245 / 0.1);
-  --live: #22a05a;
-  --live-ink: #17733f;
-  --live-soft: rgb(34 160 90 / 0.1);
-  --live-line: rgb(34 160 90 / 0.32);
+  --logo-ink: #faf9f5; /* the monogram's strokes; the same in both themes */
+  --badge-drop: 0 2px 6px rgb(0 0 0 / 0.28); /* lifts the certification badges off the portrait */
 
   /* motion: one rhythm for the whole page. Theme-independent. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* arriving: strong ease-out, fast start, long soft landing */
@@ -61,6 +59,7 @@
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1); /* wipes that travel the full width */
   --ease-count: cubic-bezier(0.3, 0.2, 0.2, 1); /* counters: even early steps so small numbers visibly count */
   --stagger: 80ms; /* between rows in one group, e.g. contact rows */
+  --stagger-block: 90ms; /* between blocks that come into view together, e.g. cards in one row (ScrollReveal) */
   --stagger-word: 50ms; /* between words of a title */
 }
 
@@ -116,9 +115,6 @@
   --accent-grad-hover: linear-gradient(180deg, #c16a48 0%, #a05233 100%);
   --panel-btn-bg-hover: linear-gradient(180deg, #c16a48 0%, #a05233 100%);
   --panel-ghost-hover: rgb(245 244 238 / 0.08);
-  --live-ink: #6fd39b;
-  --live-soft: rgb(34 160 90 / 0.14);
-  --live-line: rgb(34 160 90 / 0.4);
 }
 
 @theme inline {
@@ -137,10 +133,10 @@
   --color-panel-btn-fg: var(--panel-btn-fg);
   --color-panel-line: var(--panel-line);
   --color-panel-ghost-hover: var(--panel-ghost-hover);
-  --color-live: var(--live);
-  --color-live-ink: var(--live-ink);
-  --color-live-soft: var(--live-soft);
-  --color-live-line: var(--live-line);
+  --color-panel-border: var(--panel-border);
+
+  /* top gap above each section: pt-section, mt-section */
+  --spacing-section: clamp(72px, 9cqi, 128px);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
@@ -153,6 +149,8 @@
   --shadow-sm: var(--elev-sm);
   --shadow-md: var(--elev-md);
   --shadow-lg: var(--elev-lg);
+
+  --drop-shadow-badge: var(--badge-drop);
 }
 
 /* ---------------------------------------------------------------------------
@@ -390,27 +388,11 @@
     color: transparent;
   }
 
-  /* Availability dot: a soft ring keeps radiating from it while the page is open.
-     The ring only scales and fades, so it runs on the compositor and costs no repaints.
-     The hero pause switch stops it too (WCAG 2.2.2, see .phrase-pause). */
-  .live-dot {
-    position: relative;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--live);
-  }
-  .live-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--live);
-    opacity: 0;
-    animation: live-ping 2.4s var(--ease-out) 0.8s infinite;
-  }
-  .hero:has(.phrase-pause:checked) .live-dot::after {
-    animation: none;
+  /* Primary nav: on narrow screens it scrolls sideways, and its right edge fades out to hint at more. */
+  @container (max-width: 1100px) {
+    .nav-scroll {
+      mask-image: linear-gradient(90deg, black calc(100% - 28px), transparent);
+    }
   }
 
   /* hover colours are utilities on each button (they must beat its base utilities) */
@@ -702,7 +684,6 @@
   .hero:has(.phrase-pause:checked) .rotator-word {
     background-image: linear-gradient(90deg, var(--muted), var(--muted));
   }
-  /* the same switch stops the availability dot's pulse (see .live-dot) */
   .hero:has(.phrase-pause:focus-visible) .rotator {
     outline: 2px solid var(--focus);
     outline-offset: 4px;
@@ -1079,17 +1060,6 @@
     outline-offset: 0;
   }
 }
-@keyframes live-ping {
-  0% {
-    opacity: 0.5;
-    scale: 1;
-  }
-  70%,
-  100% {
-    opacity: 0;
-    scale: 2.75;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1101,7 +1071,6 @@
   .rise,
   .portrait-in,
   .reveal[data-reveal],
-  .live-dot::after,
   a:focus-visible,
   button:focus-visible,
   ::view-transition-old(root),
@@ -1185,7 +1154,6 @@
     visibility: hidden;
   }
   .story-rail::after,
-  .live-dot::after,
   .cursor-glow {
     display: none;
   }

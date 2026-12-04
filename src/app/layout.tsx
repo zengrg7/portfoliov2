@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
+import { brand } from "@/lib/brand";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -62,8 +63,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF9F5" },
-    { media: "(prefers-color-scheme: dark)", color: "#262624" },
+    { media: "(prefers-color-scheme: light)", color: brand.paper },
+    { media: "(prefers-color-scheme: dark)", color: brand.night },
   ],
   colorScheme: "light dark",
 };

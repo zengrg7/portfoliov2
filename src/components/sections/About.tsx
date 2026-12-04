@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { copy } from "@/content/copy";
 import { profile } from "@/content/profile";
 import { cssVars } from "@/lib/css-vars";
 
@@ -22,8 +23,8 @@ function ScrubText({ text }: { text: string }) {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-h" className="flex flex-wrap gap-x-16 gap-y-6 pt-[clamp(72px,9cqi,128px)]">
-      <SectionHeading id="about-h" label={profile.about.since} title="About" className="flex-[0_1_380px]" />
+    <section id="about" aria-labelledby="about-h" className="flex flex-wrap gap-x-16 gap-y-6 pt-section">
+      <SectionHeading id="about-h" label={profile.about.since} title={copy.about.title} className="flex-[0_1_380px]" />
       <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-5 text-lg leading-[1.65]">
         <ScrubText text={profile.about.lead} />
         <p className="reveal reveal-blur m-0 max-w-[64ch] text-muted">{profile.about.body}</p>

@@ -1,4 +1,4 @@
-import type { EducationEntry, SkillGroup } from "./types";
+import type { SkillGroup } from "./types";
 
 export const skills: SkillGroup[] = [
   { group: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Python", "HTML", "CSS"] },
@@ -26,18 +26,5 @@ export const skills: SkillGroup[] = [
   {
     group: "Quality and performance",
     items: ["Automated testing", "Playwright", "Code review", "SSR and ISR", "Caching", "Core Web Vitals", "Technical SEO"],
-  },
-];
-
-export const education: EducationEntry[] = [
-  {
-    years: "2017 – 2022",
-    degree: "B.Sc. in Computer Science and Information Technology (CSIT)",
-    school: "Amrit Campus, Tribhuvan University",
-  },
-  {
-    years: "2015 – 2017",
-    degree: "Higher Secondary Education, Science",
-    school: "Prasadi Academy",
   },
 ];
