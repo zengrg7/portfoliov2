@@ -3,7 +3,6 @@ import type { Job } from "./types";
 /**
  * Work history, newest first. Keep bullets ATS-friendly: start with a strong verb,
  * name the outcome, and keep company-internal names, systems and processes out.
- * Client names appear only for sites that are live and public; others are named by their kind.
  * Date labels, role counts and the current badge are derived from `start` and `end`.
  */
 export const experience: Job[] = [
@@ -84,11 +83,11 @@ export const experience: Job[] = [
             ],
           },
           {
-            label: "Tour operator website",
-            items: ["Built a tour operator website on Next.js and MongoDB."],
+            label: "Explore Himalaya Nepal",
+            items: ["Built a travel website on Next.js and MongoDB."],
           },
           {
-            label: "Trekking booking platform",
+            label: "Everest Vista",
             items: [
               "Built a trekking booking site and admin panel on Next.js, MongoDB, Prisma and Auth.js, where staff manage packages, departure dates, bookings and reviews.",
               "Integrated Stripe Checkout with webhook-confirmed payments, plus customer refund requests tracked from the booking history.",

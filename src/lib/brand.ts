@@ -14,8 +14,9 @@ export const brand = {
 
 /**
  * The "bg" monogram on its 64×64 tile: a stem and bowl for "b", a bowl and descender for "g".
- * LogoMark and the Open Graph image draw from this. src/app/icon.svg and the PNGs in
- * public/brand/ are exports of the same mark; regenerate them when it changes.
+ * LogoMark, the Open Graph image and every app icon (src/app/icon.tsx, apple-icon.tsx and the
+ * manifest icons under /brand/) draw from this. Only src/app/favicon.ico is a static export,
+ * because Next.js can't generate it: regenerate that file when the mark changes.
  */
 export const logoMark = {
   viewBox: "0 0 64 64",
@@ -29,8 +30,16 @@ export const logoMark = {
   ],
 } as const;
 
-/** The mark as a standalone SVG string, for places that take an image URL. */
-export function logoMarkSvg(tile: string, ink: string): string {
+/**
+ * The mark as a standalone SVG string, for places that take an image URL. `square` drops the
+ * rounded corners, for icons the platform masks itself (Apple touch icon, maskable icon).
+ */
+export function logoMarkSvg({ square = false }: { square?: boolean } = {}): string {
   const paths = logoMark.paths.map((d) => `<path d="${d}"/>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${logoMark.viewBox}"><rect width="64" height="64" rx="${logoMark.radius}" fill="${tile}"/><g fill="none" stroke="${ink}" stroke-width="${logoMark.strokeWidth}">${paths}</g></svg>`;
+  const rx = square ? 0 : logoMark.radius;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${logoMark.viewBox}"><rect width="64" height="64" rx="${rx}" fill="${brand.accent}"/><g fill="none" stroke="${brand.paper}" stroke-width="${logoMark.strokeWidth}">${paths}</g></svg>`;
 }
+
+/** The same SVG as a data URL. */
+export const logoMarkDataUrl = (options?: { square?: boolean }) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(logoMarkSvg(options))}`;

@@ -9,7 +9,7 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 - Links that open in a new tab use `NewTabLink`, which adds the new-tab note to the accessible name.
 - Section components in `src/components/sections/` are server components. Client code is limited to `src/components/layout/ThemeToggle.tsx`, `AutoHideHeader.tsx`, `ScrollReveal.tsx` and `CursorGlow.tsx`; keep it that way so the page ships almost no JavaScript.
 - Counts in section labels ("6 builds", "2 credentials", "8 areas") and the hero's project and certification stats are derived from the content arrays. Adding an item updates them.
-- Images are static imports from `src/assets/` so `next/image` gets real dimensions and blur placeholders. `public/` holds only files served at a fixed URL: `resume.pdf` and `brand/` icons for the manifest.
+- Images are static imports from `src/assets/` so `next/image` gets real dimensions and blur placeholders. `public/` holds only `resume.pdf`, served at a fixed URL.
 
 ## Writing copy
 
@@ -19,7 +19,7 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 
 ## Design system
 
-- Where CSS variables can't reach (Open Graph image, manifest, browser theme colour), brand colours and the logo paths come from `src/lib/brand.ts`, which mirrors the tokens.
+- Where CSS variables can't reach (Open Graph image, manifest, browser theme colour), brand colours and the logo paths come from `src/lib/brand.ts`, which mirrors the tokens. Every app icon is generated from it at build time (`icon.tsx`, `apple-icon.tsx`, `/brand/[file]` for the manifest); only `favicon.ico` is a static export.
 - Tokens are CSS custom properties in `src/app/globals.css` (`:root` for light, `[data-theme="dark"]` for dark), exposed to Tailwind through `@theme inline` as `bg`, `surface`, `surface-2`, `fg`, `muted`, `line`, `line-strong`, `accent*`, `panel-*`. Use those names; a raw hex in a component is a token that belongs in `globals.css`.
 - Theme comes from `data-theme` on `<html>`, set before paint by `themeInitScript` in `src/lib/theme.ts` (saved choice, then OS preference). Theme-dependent markup swaps in CSS, not React state, so server and client HTML match.
 - The page wrapper in `src/app/page.tsx` is a size container: fluid sizes use `cqi` and breakpoints use `@max-[…px]:` container variants.

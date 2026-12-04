@@ -5,6 +5,7 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   eyebrow: "Full-Stack Developer at DIGU · Nepal",
+  shareLine: "Fast web products and AI-powered tools with React, Next.js, NestJS and TypeScript.",
   tagline: {
     before: "Building fast web products and ",
     highlights: ["AI-powered tools", "agentic workflows", "MCP integrations"],
@@ -26,5 +27,5 @@ export const profile: Profile = {
   },
 };
 
-/** The hero line as plain text, with the first highlight: for the Open Graph image and /llms.txt. */
+/** The hero line as plain text, with the first highlight: for /llms.txt. */
 export const taglineText = `${profile.tagline.before}${profile.tagline.highlights[0]}${profile.tagline.after}`;

@@ -50,6 +50,8 @@ export interface Profile {
    * rotation keyframes in globals.css are timed for three. `pauseHint` is the tooltip on the
    * phrase; `pauseLabel` names its pause switch for assistive tech (the phrases are appended).
    */
+  /** One line for link previews (the Open Graph image). */
+  shareLine: string;
   tagline: {
     before: string;
     highlights: [string, string, string];

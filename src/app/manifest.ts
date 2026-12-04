@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { brand } from "@/lib/brand";
+import { brandIcons } from "@/lib/logo-image";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -12,9 +13,12 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: brand.paper,
     theme_color: brand.accent,
     icons: [
-      { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/brand/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      ...brandIcons.map(({ file, size, maskable }) => ({
+        src: `/brand/${file}`,
+        sizes: `${size}x${size}`,
+        type: "image/png",
+        ...(maskable ? { purpose: "maskable" as const } : {}),
+      })),
     ],
   };
 }
