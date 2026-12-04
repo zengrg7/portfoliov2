@@ -87,7 +87,10 @@ export function Contact() {
         <Row term={site.linkedin.label} index={3}>
           <ProfileLink href={site.linkedin.href} text={site.linkedin.text} label={`LinkedIn profile, ${site.name}`} />
         </Row>
-        <Row term={site.credly.label} index={4}>
+        <Row term={site.x.label} index={4}>
+          <ProfileLink href={site.x.href} text={site.x.text} label={`X profile, ${site.x.text}`} />
+        </Row>
+        <Row term={site.credly.label} index={5}>
           {/* The badges live on two Credly accounts, so each gets its own link. */}
           <span className="flex flex-wrap justify-end gap-x-4">
             {certifications.map((cert) => (

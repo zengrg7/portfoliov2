@@ -41,8 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: site.xHandle,
-    creator: site.xHandle,
+    site: site.x.text,
+    creator: site.x.text,
     title: site.title,
     description: site.description,
   },

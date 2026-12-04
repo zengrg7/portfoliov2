@@ -50,7 +50,7 @@ export function GET() {
     `- [Résumé (PDF)](${new URL(site.resume.href, site.url)})`,
     `- [GitHub](${site.github.href})`,
     `- [LinkedIn](${site.linkedin.href})`,
-    `- [X](https://x.com/${site.xHandle.slice(1)})`,
+    `- [X](${site.x.href})`,
     `- Location: ${site.location.label}`,
     `- Email: ${site.email}`,
     "",

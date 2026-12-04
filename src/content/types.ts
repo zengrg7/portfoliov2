@@ -22,8 +22,8 @@ export interface Site {
   email: string;
   /** `label` is shown on the page; `city`, `countryName` and `country` (ISO 3166 code) feed structured data. */
   location: { label: string; city: string; countryName: string; country: string; timezone: string };
-  /** X (Twitter) handle with the @, used for twitter:site and twitter:creator. */
-  xHandle: `@${string}`;
+  /** X (Twitter) profile. `text` is the handle with the @, also used for twitter:site and twitter:creator. */
+  x: SocialLink & { text: `@${string}` };
   resume: { href: string; fileName: string };
   github: SocialLink;
   linkedin: SocialLink;

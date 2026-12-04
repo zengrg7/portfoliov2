@@ -31,7 +31,6 @@ export const site = {
     country: "NP",
     timezone: "UTC+5:45",
   },
-  xHandle: "@zengrg77",
   resume: { href: "/resume.pdf", fileName: "Bijen-Gurung-Resume.pdf" },
   github: { label: "GitHub", text: "zengrg7", href: "https://github.com/zengrg7" },
   linkedin: {
@@ -39,6 +38,7 @@ export const site = {
     text: "Bijen Gurung",
     href: "https://www.linkedin.com/in/bijen-gurung-b1067618b/",
   },
+  x: { label: "X", text: "@zengrg77", href: "https://x.com/zengrg77" },
   // Links come from each certification's own Credly URL; the badges sit on two accounts.
   credly: { label: "Credly" },
   sameAs: [
