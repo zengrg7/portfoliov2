@@ -406,7 +406,11 @@
     }
   }
 
-  /* hover colours are utilities on each button (they must beat its base utilities) */
+  /* outlined button on the page surface (header and hero résumé/projects buttons) */
+  .btn-ghost {
+    @apply border border-line-strong bg-surface font-semibold text-fg shadow-sm hover:border-accent hover:bg-accent-soft hover:text-accent;
+  }
+  /* motion shared by every button; the primary button's hover colours are utilities on it */
   .btn {
     transition:
       transform var(--dur-1) var(--ease-std),
@@ -530,6 +534,14 @@
   }
   .proj:hover .proj-frame img {
     transform: scale(1.03);
+  }
+  /* project numbers, 01 onwards, across the featured projects and the More builds list */
+  .proj-list {
+    counter-reset: proj;
+  }
+  .proj-num::before {
+    counter-increment: proj;
+    content: counter(proj, decimal-leading-zero);
   }
   .proj-stack li:not(:last-child)::after {
     content: "·";

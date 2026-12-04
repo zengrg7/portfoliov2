@@ -1,11 +1,11 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { copy } from "@/content/copy";
+import { anchors, copy } from "@/content/copy";
 import { skills } from "@/content/skills";
 import { countLabel } from "@/lib/count";
 
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-h" className="flex flex-col gap-8 pt-section">
+    <section id={anchors.skills} aria-labelledby="skills-h" className="flex flex-col gap-8 pt-section">
       <SectionHeading id="skills-h" label={countLabel(skills.length, copy.skills.areas)} title={copy.skills.title} />
       {/* one panel, one row per area: the area on the left, its skills as a line of text */}
       <dl className="m-0 overflow-hidden rounded-lg border border-line bg-surface shadow-sm">

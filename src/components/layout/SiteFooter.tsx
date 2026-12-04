@@ -1,6 +1,6 @@
 import { ArrowUp } from "@/components/ui/icons";
 import { HomeLink } from "@/components/ui/HomeLink";
-import { copy } from "@/content/copy";
+import { anchors, copy, hash } from "@/content/copy";
 import { site } from "@/content/site";
 import { buildYear } from "@/lib/dates";
 
@@ -27,7 +27,7 @@ export function SiteFooter() {
           {site.name}
         </span>
         <script dangerouslySetInnerHTML={{ __html: yearScript }} />
-        <a href="#top" className="u-link inline-flex min-h-11 items-center gap-2 @max-[560px]:hidden">
+        <a href={hash(anchors.top)} className="u-link inline-flex min-h-11 items-center gap-2 @max-[560px]:hidden">
           <span>{copy.footer.backToTop}</span>
           <ArrowUp size={16} />
         </a>

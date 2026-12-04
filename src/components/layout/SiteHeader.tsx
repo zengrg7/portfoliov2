@@ -32,7 +32,7 @@ export function SiteHeader() {
           <a
             href={site.resume.href}
             download={site.resume.fileName}
-            className="btn inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm @max-[480px]:px-3 font-semibold text-fg shadow-sm hover:border-accent hover:bg-accent-soft hover:text-accent"
+            className="btn btn-ghost inline-flex h-11 items-center gap-2 rounded-md px-4 text-sm @max-[480px]:px-3"
           >
             <span>{copy.header.resume}</span>
             <Download size={16} />

@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import { brandIcons } from "./src/lib/brand";
+
+/** The generated icons only, so a 404 for any other /brand/ path is not cached. */
+const brandFiles = brandIcons.map(({ file }) => file.replaceAll(".", "\\.")).join("|");
 
 // Sent with every response. No Content-Security-Policy with script-src: the theme script, JSON-LD
 // and Next's inline RSC payload would need per-request nonces, which would make the page dynamic.
@@ -35,7 +39,11 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // Fixed URLs that change rarely: cache for a day, then revalidate in the background.
       {
-        source: "/brand/:file*",
+        source: `/brand/:file(${brandFiles})`,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+      {
+        source: "/portrait.webp",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
       {

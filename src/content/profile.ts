@@ -1,5 +1,6 @@
 import portrait from "@/assets/bijen-gurung.webp";
 import { careerStartYear, currentJob, yearsWorked } from "@/lib/dates";
+import { portraitAlt } from "@/lib/labels";
 import { joinParts } from "@/lib/separator";
 import { certificationNames, certifications } from "./certifications";
 import { experience } from "./experience";
@@ -22,7 +23,7 @@ export const profile: Profile = {
     highlights: ["AI-powered tools", "agentic workflows", "MCP integrations"],
     after: " with Next.js, NestJS, PostgreSQL and TypeScript.",
   },
-  portrait: { src: portrait, alt: "Portrait of Bijen Gurung" },
+  portrait: { src: portrait, path: "/portrait.webp", alt: portraitAlt },
   stats: [
     { count: yearsWorked(experience), suffix: "+", label: "Years in production web development" },
     { count: backendServices.length, label: atEmployer("Backend services built") },

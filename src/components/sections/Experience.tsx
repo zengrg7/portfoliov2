@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "@/components/ui/icons";
 import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { copy } from "@/content/copy";
+import { anchors, copy } from "@/content/copy";
 import { experience } from "@/content/experience";
 import { cn } from "@/lib/cn";
 import { careerYears, formatRange, isCurrent, jobMeta } from "@/lib/dates";
-import { visitLabel } from "@/lib/url";
+import { visitLabel } from "@/lib/labels";
 
 function Highlights({ items }: { items: string[] }) {
   return (
@@ -22,7 +22,7 @@ function Highlights({ items }: { items: string[] }) {
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="exp-h" className="flex flex-col gap-8 pt-section">
+    <section id={anchors.experience} aria-labelledby="exp-h" className="flex flex-col gap-8 pt-section">
       <SectionHeading id="exp-h" label={careerYears(experience)} title={copy.experience.title} />
       <ol className="m-0 flex list-none flex-col gap-4 p-0">
         {experience.map((job) => (

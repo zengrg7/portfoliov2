@@ -41,8 +41,8 @@ export function profilePageJsonLd() {
       {
         "@type": "ImageObject",
         "@id": portraitId,
-        url: absoluteUrl(portrait.src),
-        contentUrl: absoluteUrl(portrait.src),
+        url: absoluteUrl(profile.portrait.path),
+        contentUrl: absoluteUrl(profile.portrait.path),
         width: portrait.width,
         height: portrait.height,
         caption: profile.portrait.alt,

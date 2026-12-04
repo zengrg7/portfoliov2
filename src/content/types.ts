@@ -57,7 +57,8 @@ export interface Profile {
     highlights: [string, string, string];
     after: string;
   };
-  portrait: { src: StaticImageData; alt: string };
+  /** `path` is the fixed URL src/app/portrait.webp serves the same image at, for the sitemap and JSON-LD. */
+  portrait: { src: StaticImageData; path: `/${string}`; alt: string };
   stats: Stat[];
   about: { lead: string; body: string };
 }
@@ -164,6 +165,8 @@ export interface Copy {
     pauseHint: string;
     /** Accessible name of the phrase's pause switch; the phrases are appended. */
     pauseLabel: string;
+    /** Start of the portrait's alt text; the name follows. */
+    portrait: string;
   };
   about: { title: string; since: string };
   experience: { title: string; current: string; roles: CountNoun };

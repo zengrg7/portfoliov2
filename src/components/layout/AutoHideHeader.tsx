@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const REVEAL_ZONE = 80; // always visible this close to the top
 const IDLE_MS = 250; // slide back in once scrolling stops
@@ -8,7 +9,8 @@ const JITTER = 4; // ignore tiny scroll changes
 
 /**
  * Sticky header that slides up while scrolling down and returns when scrolling
- * up or stops. It stays put while focus is inside (handled in CSS).
+ * up or stops. It stays put while focus is inside (handled in CSS), and never hides when the
+ * visitor asks for reduced motion.
  */
 export function AutoHideHeader({ children }: { children: ReactNode }) {
   const [hidden, setHidden] = useState(false);
@@ -16,6 +18,7 @@ export function AutoHideHeader({ children }: { children: ReactNode }) {
   const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
     lastY.current = window.scrollY;
 
     // Scroll events already fire at most once per frame, and setState with an

@@ -1,6 +1,6 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { splitWords, WordSpans } from "@/components/ui/WordSpans";
-import { copy } from "@/content/copy";
+import { anchors, copy } from "@/content/copy";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { cssVars } from "@/lib/css-vars";
@@ -20,7 +20,7 @@ function ScrubText({ text }: { text: string }) {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-h" className="flex flex-wrap gap-x-16 gap-y-6 pt-section">
+    <section id={anchors.about} aria-labelledby="about-h" className="flex flex-wrap gap-x-16 gap-y-6 pt-section">
       <SectionHeading id="about-h" label={`${copy.about.since} ${careerStartYear(experience)}`} title={copy.about.title} className="flex-[0_1_380px]" />
       <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-5 text-lg leading-[1.65]">
         <ScrubText text={profile.about.lead} />

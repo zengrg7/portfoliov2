@@ -1,11 +1,11 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { copy } from "@/content/copy";
+import { anchors, copy } from "@/content/copy";
 import { education } from "@/content/education";
 import { educationYears, yearsOf } from "@/lib/dates";
 
 export function Education() {
   return (
-    <section id="education" aria-labelledby="edu-h" className="flex flex-col gap-8 pt-section">
+    <section id={anchors.education} aria-labelledby="edu-h" className="flex flex-col gap-8 pt-section">
       <SectionHeading id="edu-h" label={educationYears(education)} title={copy.education.title} />
       <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,480px),1fr))] gap-4 p-0">
         {education.map((entry) => (

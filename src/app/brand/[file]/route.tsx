@@ -1,4 +1,5 @@
-import { brandIcons, logoPng } from "@/lib/logo-image";
+import { brandIcons } from "@/lib/brand";
+import { logoPng } from "@/lib/logo-image";
 
 // Each icon is rendered once at build time; any other /brand/ path is a 404.
 export const dynamicParams = false;

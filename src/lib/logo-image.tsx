@@ -10,10 +10,3 @@ export function logoPng(size: number, { square = false }: { square?: boolean } =
     { width: size, height: size },
   );
 }
-
-/** Manifest icons, served at /brand/<file>. Maskable icons are square: the platform crops them. */
-export const brandIcons = [
-  { file: "icon-192.png", size: 192, maskable: false },
-  { file: "icon-512.png", size: 512, maskable: false },
-  { file: "icon-maskable-512.png", size: 512, maskable: true },
-] as const;

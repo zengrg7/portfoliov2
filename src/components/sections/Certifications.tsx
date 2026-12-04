@@ -2,15 +2,16 @@ import Image from "next/image";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { NewTabLink } from "@/components/ui/NewTabLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { badgeAlt, certifications } from "@/content/certifications";
-import { copy } from "@/content/copy";
+import { certifications } from "@/content/certifications";
+import { anchors, copy } from "@/content/copy";
 import { countLabel } from "@/lib/count";
 import { formatMonth } from "@/lib/dates";
 import { joinParts } from "@/lib/separator";
+import { badgeAlt, verifyLabel } from "@/lib/labels";
 
 export function Certifications() {
   return (
-    <section id="certifications" aria-labelledby="cert-h" className="flex flex-col gap-8 pt-section">
+    <section id={anchors.certifications} aria-labelledby="cert-h" className="flex flex-col gap-8 pt-section">
       <SectionHeading id="cert-h" label={countLabel(certifications.length, copy.certifications.credentials)} title={copy.certifications.title} />
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,440px),1fr))] gap-5 p-0">
         {certifications.map((cert) => (
@@ -50,7 +51,7 @@ export function Certifications() {
             <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4">
               <NewTabLink
                 href={cert.url}
-                label={`${copy.certifications.verify}: ${cert.name}`}
+                label={verifyLabel(cert)}
                 className="u-link inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent"
               >
                 <span>{copy.certifications.verify}</span>

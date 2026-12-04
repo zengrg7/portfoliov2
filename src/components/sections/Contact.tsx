@@ -3,9 +3,10 @@ import { ArrowUpRight, Download, Mail } from "@/components/ui/icons";
 import { MaskedWords } from "@/components/ui/MaskedWords";
 import { NewTabLink } from "@/components/ui/NewTabLink";
 import { certifications } from "@/content/certifications";
-import { copy } from "@/content/copy";
+import { anchors, copy } from "@/content/copy";
 import { site } from "@/content/site";
 import { cssVars } from "@/lib/css-vars";
+import { badgeLinkLabel, profileLinkLabel } from "@/lib/labels";
 import { SEP } from "@/lib/separator";
 
 function Row({ term, index, children }: { term: string; index: number; children: ReactNode }) {
@@ -59,7 +60,7 @@ function rows(): { key: string; term: string; content: ReactNode }[] {
       key: profile.href,
       term: profile.label,
       content: (
-        <ProfileLink href={profile.href} text={profile.text} label={`${profile.label} ${copy.contact.profile}, ${profile.text}`} />
+        <ProfileLink href={profile.href} text={profile.text} label={profileLinkLabel(profile)} />
       ),
     })),
     {
@@ -69,7 +70,7 @@ function rows(): { key: string; term: string; content: ReactNode }[] {
         // The badges live on two Credly accounts, so each gets its own link.
         <span className="flex flex-wrap justify-end gap-x-4">
           {certifications.map((cert) => (
-            <ProfileLink key={cert.url} href={cert.url} text={cert.shortName} label={`${cert.name} ${copy.contact.badge}`} />
+            <ProfileLink key={cert.url} href={cert.url} text={cert.shortName} label={badgeLinkLabel(cert)} />
           ))}
         </span>
       ),
@@ -80,7 +81,7 @@ function rows(): { key: string; term: string; content: ReactNode }[] {
 export function Contact() {
   return (
     <section
-      id="contact"
+      id={anchors.contact}
       aria-labelledby="contact-h"
       className="panel reveal reveal-scale mt-section flex flex-wrap items-start gap-x-[clamp(40px,6cqi,96px)] gap-y-10 rounded-lg border border-panel-border px-[clamp(24px,6cqi,72px)] py-[clamp(32px,6cqi,72px)] text-panel-fg shadow-lg [background:var(--panel-bg)]"
     >

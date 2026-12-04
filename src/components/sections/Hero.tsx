@@ -1,19 +1,23 @@
 import Image from "next/image";
 import { ArrowRight } from "@/components/ui/icons";
 import { splitWords } from "@/components/ui/WordSpans";
-import { badgeAlt, certifications } from "@/content/certifications";
-import { copy } from "@/content/copy";
+import { certifications } from "@/content/certifications";
+import { anchors, copy } from "@/content/copy";
 import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 import type { Stat } from "@/content/types";
 import { cssVars } from "@/lib/css-vars";
+import { badgeAlt } from "@/lib/labels";
+
+/** The name's characters: TypedName types them out, and the hero's timing scales with their count. */
+const NAME_CHARS = [...site.name];
 
 /**
  * The name types out one character at a time with a caret (timing in globals.css).
  * Screen readers and search engines get the plain name; the animated copy is hidden from them.
  */
-function TypedName({ name }: { name: string }) {
-  const chars = [...name];
+function TypedName() {
+  const name = site.name;
   return (
     <>
       <span className="sr-only">{name}</span>
@@ -33,7 +37,7 @@ function TypedName({ name }: { name: string }) {
                   return (
                     <span
                       key={index}
-                      className={index === chars.length - 1 ? "typed-char typed-last" : "typed-char"}
+                      className={index === NAME_CHARS.length - 1 ? "typed-char typed-last" : "typed-char"}
                       style={cssVars({ "--c": index })}
                     >
                       {ch}
@@ -86,6 +90,7 @@ function PhrasePause({ phrases, label }: { phrases: readonly string[]; label: st
     <input
       id={PHRASE_PAUSE_ID}
       type="checkbox"
+      role="switch"
       aria-label={`${label}: ${phrases.join(", ")}`}
       className="phrase-pause sr-only"
     />
@@ -109,11 +114,11 @@ export function Hero() {
   const { tagline } = profile;
   return (
     <section
-      id="top"
+      id={anchors.top}
       className="hero"
       aria-labelledby="hero-name"
       // the hero's entrance is timed off the name's length (see .hero in globals.css)
-      style={cssVars({ "--name-len": [...site.name].length })}
+      style={cssVars({ "--name-len": NAME_CHARS.length })}
     >
       <div className="page-gutter relative flex flex-col gap-[clamp(40px,5cqi,72px)] pt-[clamp(48px,7cqi,112px)] pb-[clamp(32px,4cqi,56px)]">
         <div className="flex flex-wrap items-center gap-x-[clamp(40px,6cqi,96px)] gap-y-12">
@@ -126,7 +131,7 @@ export function Hero() {
               id="hero-name"
               className="m-0 font-display text-[clamp(56px,8.4cqi,124px)] leading-[0.92] font-semibold tracking-[-0.02em]"
             >
-              <TypedName name={site.name} />
+              <TypedName />
             </h1>
 
             <p className="rise rise-3 m-0 max-w-[22em] font-display text-[clamp(24px,3.2cqi,42px)] leading-[1.2] font-medium tracking-[-0.015em] text-muted italic">
@@ -146,7 +151,7 @@ export function Hero() {
               </a>
               <a
                 href={copy.hero.secondary.href}
-                className="btn inline-flex h-[52px] items-center rounded-md border border-line-strong bg-surface px-6 font-semibold text-fg shadow-sm hover:border-accent hover:bg-accent-soft hover:text-accent"
+                className="btn btn-ghost inline-flex h-[52px] items-center rounded-md px-6"
               >
                 {copy.hero.secondary.label}
               </a>

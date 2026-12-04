@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: builtAt,
       changeFrequency: "monthly",
       priority: 1,
-      images: [absoluteUrl(profile.portrait.src.src)],
+      images: [absoluteUrl(profile.portrait.path)],
     },
   ];
 }

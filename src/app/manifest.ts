@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { brandIcons } from "@/lib/logo-image";
+import { brandIcons } from "@/lib/brand";
 import { joinParts } from "@/lib/separator";
 import { THEME_COLOR } from "@/lib/theme";
 

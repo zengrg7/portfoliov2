@@ -47,3 +47,13 @@ export function logoMarkSvg({ square = false }: { square?: boolean } = {}): stri
 /** The same SVG as a data URL. */
 export const logoMarkDataUrl = (options?: { square?: boolean }) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(logoMarkSvg(options))}`;
+
+/**
+ * Manifest icons, served at /brand/<file> and rendered by src/app/brand/[file]. next.config.ts
+ * reads this list for their cache header, so this file must not import anything.
+ * Maskable icons are square: the platform crops them. */
+export const brandIcons = [
+  { file: "icon-192.png", size: 192, maskable: false },
+  { file: "icon-512.png", size: 512, maskable: false },
+  { file: "icon-maskable-512.png", size: 512, maskable: true },
+] as const;

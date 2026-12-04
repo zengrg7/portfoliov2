@@ -10,7 +10,7 @@ import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
-import { copy } from "@/content/copy";
+import { anchors, copy, hash } from "@/content/copy";
 import { profilePageJsonLd, toJsonLdScript } from "@/lib/structured-data";
 
 export default function HomePage() {
@@ -19,12 +19,12 @@ export default function HomePage() {
     // so the glow that bleeds below the last section adds no scroll space under the footer.
     <div className="@container relative isolate min-h-dvh overflow-clip">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(profilePageJsonLd()) }} />
-      <a className="skip-link" href="#main">
+      <a className="skip-link" href={hash(anchors.main)}>
         {copy.skipLink}
       </a>
       <CursorGlow />
       <SiteHeader />
-      <main id="main" className="[counter-reset:section]">
+      <main id={anchors.main} className="[counter-reset:section]">
         <Hero />
         <div className="glows page-gutter">
           <About />
