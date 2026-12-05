@@ -10,7 +10,7 @@ Single-page portfolio for Bijen Gurung: Next.js App Router, React Server Compone
 - Links that open in a new tab use `NewTabLink`, which adds the new-tab note to the accessible name.
 - Section components in `src/components/sections/` are server components. Client code is limited to `src/components/layout/ThemeToggle.tsx`, `AutoHideHeader.tsx`, `ScrollReveal.tsx` and `CursorGlow.tsx`; keep it that way so the page ships almost no JavaScript. They check reduced motion with `prefersReducedMotion` from `src/lib/motion.ts`.
 - Counts in section labels ("6 builds", "2 credentials", "8 areas") and the hero's project and certification stats are derived from the content arrays. Adding an item updates them.
-- Images are static imports from `src/assets/` so `next/image` gets real dimensions and blur placeholders. `public/` holds only `resume.pdf`, served at a fixed URL. The portrait also has a fixed URL, `/portrait.webp` (a static route that reads the same asset), for the sitemap and JSON-LD.
+- Images are static imports from `src/assets/` so `next/image` gets real dimensions and blur placeholders. Fraunces is self-hosted from `src/assets/fonts/` (Google's files with the weight fixed and the `opsz` axis kept, which `next/font/google` can't do), so it stays small next to the LCP portrait; `layout.tsx` says how to add a weight. `public/` holds only `resume.pdf`, served at a fixed URL. The portrait also has a fixed URL, `/portrait.webp` (a static route that reads the same asset), for the sitemap and JSON-LD.
 
 ## Writing copy
 

@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { joinParts } from "@/lib/separator";
@@ -8,12 +9,19 @@ import { THEME_COLOR, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+// Fraunces is self-hosted because next/font/google can keep its optical-size (opsz) axis only
+// with every weight (100 to 900): 149 KB of preloaded fonts racing the LCP portrait on mobile.
+// These are Google Fonts' own latin files with the weight fixed at the two the page sets
+// (600 upright for headings, 500 italic for the hero tagline) and opsz kept: 77 KB, same glyphs.
+// To change a weight, download it from fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@…
+const fraunces = localFont({
+  src: [
+    { path: "../assets/fonts/fraunces-600.woff2", weight: "600", style: "normal" },
+    { path: "../assets/fonts/fraunces-italic-500.woff2", weight: "500", style: "italic" },
+  ],
   variable: "--font-fraunces",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
