@@ -14,41 +14,40 @@ const NAME_CHARS = [...site.name];
 
 /**
  * The name types out one character at a time with a caret (timing in globals.css).
- * Screen readers and search engines get the plain name; the animated copy is hidden from them.
+ * The letters are the heading's own text, not an aria-hidden copy beside a visually hidden
+ * one: crawlers such as Bingbot skip both kinds of hidden text and report the h1 as empty.
+ * The spans are inline with no whitespace inside a word, so the heading still reads as the name.
  */
 function TypedName() {
   const name = site.name;
   return (
     <>
-      <span className="sr-only">{name}</span>
-      <span aria-hidden="true">
-        {splitWords(name).map((word, w, words) => {
-          const start = words.slice(0, w).join(" ").length + (w > 0 ? 1 : 0);
-          return (
-            <span key={`${word}-${w}`}>
-              {w > 0 ? (
-                <span className="typed-char" style={cssVars({ "--c": start - 1 })}>
-                  {" "}
-                </span>
-              ) : null}
-              <span className="whitespace-nowrap">
-                {[...word].map((ch, c) => {
-                  const index = start + c;
-                  return (
-                    <span
-                      key={index}
-                      className={index === NAME_CHARS.length - 1 ? "typed-char typed-last" : "typed-char"}
-                      style={cssVars({ "--c": index })}
-                    >
-                      {ch}
-                    </span>
-                  );
-                })}
+      {splitWords(name).map((word, w, words) => {
+        const start = words.slice(0, w).join(" ").length + (w > 0 ? 1 : 0);
+        return (
+          <span key={`${word}-${w}`}>
+            {w > 0 ? (
+              <span className="typed-char" style={cssVars({ "--c": start - 1 })}>
+                {" "}
               </span>
+            ) : null}
+            <span className="whitespace-nowrap">
+              {[...word].map((ch, c) => {
+                const index = start + c;
+                return (
+                  <span
+                    key={index}
+                    className={index === NAME_CHARS.length - 1 ? "typed-char typed-last" : "typed-char"}
+                    style={cssVars({ "--c": index })}
+                  >
+                    {ch}
+                  </span>
+                );
+              })}
             </span>
-          );
-        })}
-      </span>
+          </span>
+        );
+      })}
     </>
   );
 }
@@ -175,7 +174,11 @@ export function Hero() {
                 src={profile.portrait.src}
                 alt={profile.portrait.alt}
                 fill
+                // The portrait is the LCP element. `preload` alone makes a low-priority
+                // request that waits behind the font preloads; high priority starts it at once
+                // and keeps mobile Lighthouse LCP clear of the 2.5s line it otherwise straddles.
                 preload
+                fetchPriority="high"
                 quality={95}
                 sizes="(max-width: 760px) 90vw, 360px"
                 placeholder="blur"
