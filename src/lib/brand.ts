@@ -20,7 +20,8 @@ export const brand = {
  * The "bg" monogram on its 64×64 tile: a stem and bowl for "b", a bowl and descender for "g".
  * LogoMark, the Open Graph image and every app icon (src/app/icon.tsx, apple-icon.tsx and the
  * manifest icons under /brand/) draw from this. Only src/app/favicon.ico is a static export,
- * because Next.js can't generate it: regenerate that file when the mark changes.
+ * because Next.js can't generate it: regenerate that file when the mark changes, with
+ * `node --experimental-strip-types scripts/generate-favicon.mjs`.
  */
 export const logoMark = {
   viewBox: "0 0 64 64",
