@@ -69,8 +69,6 @@ export interface HighlightGroup {
   /** The client's live site, for client work that is public; the label links to it. */
   url?: string;
   items: string[];
-  /** Set on groups that describe a backend service built in the role; the hero counts them. */
-  backendService?: true;
 }
 
 /** A calendar month as "YYYY-MM", for example "2022-04". */
@@ -94,6 +92,8 @@ export interface Job {
   shortName?: string;
   /** Shown after the dates and role count, for example "Nepal". */
   location?: string;
+  /** How many backend services and front ends were built at the company; the hero and About read the current job's. */
+  built?: { backendServices: number; frontEnds: number };
   roles: Role[];
 }
 
