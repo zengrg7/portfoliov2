@@ -1,16 +1,17 @@
-import type { HighlightGroup, Job } from "./types";
+import type { Job } from "./types";
 
 /**
  * Work history, newest first. Keep bullets ATS-friendly: start with a strong verb,
  * name the outcome, and keep company-internal names, systems and processes out.
  * Client projects that are live on the public web may be named.
  * Date labels, role counts and the current badge are derived from `start` and `end`.
- * Mark each group that is a backend service with `backendService`: the hero counts them.
+ * Set `built` on a job to the number of backend services and front ends built there: the hero counts them.
  */
 export const experience: Job[] = [
   {
     company: "DIGU, LLC",
     shortName: "DIGU",
+    built: { backendServices: 5, frontEnds: 3 },
     roles: [
       {
         title: "Full-Stack Developer",
@@ -18,7 +19,6 @@ export const experience: Job[] = [
         groups: [
           {
             label: "E-commerce platform",
-            backendService: true,
             items: [
               "Build secure checkout for a multi-tenant e-commerce platform on NestJS and PostgreSQL, keeping prices and stock levels correct when many customers order at once.",
               "Integrate digital wallet payments and refunds, so a customer is never charged twice for one order.",
@@ -26,7 +26,6 @@ export const experience: Job[] = [
           },
           {
             label: "Notification service",
-            backendService: true,
             items: [
               "Build a NestJS service that turns platform events into email, push and real-time in-app notifications.",
               "Set up staging and production deployment pipelines for the service.",
@@ -128,6 +127,3 @@ export const experience: Job[] = [
   },
 ];
 
-/** The groups in a job that are backend services: the hero counts them. */
-export const backendServices = (job: Job | undefined): HighlightGroup[] =>
-  (job?.roles ?? []).flatMap((role) => role.groups ?? []).filter((group) => group.backendService);
