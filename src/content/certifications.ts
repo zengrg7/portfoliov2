@@ -1,4 +1,5 @@
 import architectBadge from "@/assets/certifications/claude-certified-architect.png";
+import developerProfessionalBadge from "@/assets/certifications/claude-certified-developer-professional.png";
 import developerBadge from "@/assets/certifications/claude-certified-developer.png";
 import type { Certification } from "./types";
 
@@ -7,8 +8,22 @@ const PREFIX = "Claude Certified";
 
 export const certifications: Certification[] = [
   {
+    name: `${PREFIX} Developer – Professional`,
+    shortName: "Developer Professional",
+    role: "Developer",
+    issuer: "Anthropic",
+    issued: "2026-12",
+    expires: "2027-12",
+    url: "https://www.credly.com/badges/fd783fc7-6179-4cf3-b052-9f9cf3553d5a",
+    badge: developerProfessionalBadge,
+    description:
+      "Running Claude-powered systems in production: durable multi-agent orchestration, release-gating evaluations, incident response, and control of cost, latency and security.",
+    skills: ["Multi-agent orchestration", "LLM evaluation", "LLM observability", "AI agent security"],
+  },
+  {
     name: `${PREFIX} Architect – Foundations`,
-    shortName: "Architect",
+    shortName: "Architect Foundations",
+    role: "Architect",
     issuer: "Anthropic",
     issued: "2026-11",
     expires: "2027-11",
@@ -20,7 +35,8 @@ export const certifications: Certification[] = [
   },
   {
     name: `${PREFIX} Developer – Foundations`,
-    shortName: "Developer",
+    shortName: "Developer Foundations",
+    role: "Developer",
     issuer: "Anthropic",
     issued: "2026-09",
     expires: "2027-09",
@@ -32,8 +48,8 @@ export const certifications: Certification[] = [
   },
 ];
 
-/** "Architect and Developer": the certifications' short names, joined. */
-export const certificationNames = (joiner: string) => certifications.map((cert) => cert.shortName).join(joiner);
+/** "A, B and C": the certifications' short names as a list. */
+export const certificationNames = new Intl.ListFormat("en-GB").format(certifications.map((cert) => cert.shortName));
 
-/** "Claude Certified Architect & Developer", for the Open Graph image. */
-export const certificationLine = `${PREFIX} ${certificationNames(" & ")}`;
+/** "Claude Certified Developer & Architect": each role once, for the Open Graph image. */
+export const certificationLine = `${PREFIX} ${[...new Set(certifications.map((cert) => cert.role))].join(" & ")}`;

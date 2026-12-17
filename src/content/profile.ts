@@ -33,7 +33,7 @@ export const profile: Profile = {
   ],
   about: {
     lead: `I'm a full-stack developer who turns business requirements into reliable, well-structured software. Today that means ${countLabel(built.backendServices, ["NestJS and PostgreSQL backend service", "NestJS and PostgreSQL backend services"])}, among them a multi-tenant commerce platform and a real-time notification service, and ${countLabel(built.frontEnds, ["front end", "front ends"])}, drawing on the Next.js and React work I've shipped since ${since}.`,
-    body: `I care about the parts users never see: payments people can trust, customer data that stays private, and tests that run against a real database. I build with Claude Code and the Agent SDK every day, and I hold Anthropic's Claude ${certificationNames(" and ")} certifications.`,
+    body: `I care about the parts users never see: payments people can trust, customer data that stays private, and tests that run against a real database. I build with Claude Code and the Agent SDK every day, and I hold Anthropic's Claude ${certificationNames} certifications.`,
   },
 };
 

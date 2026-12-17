@@ -99,8 +99,10 @@ export interface Job {
 
 export interface Certification {
   name: string;
-  /** Short link text, for example "Architect". */
+  /** Short link text with the level, for example "Architect Foundations". */
   shortName: string;
+  /** The role certified, without the level, for example "Architect". */
+  role: string;
   issuer: string;
   issued: YearMonth;
   expires: YearMonth;
