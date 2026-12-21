@@ -1,8 +1,6 @@
 import alpineClub from "@/assets/projects/alpine-club-of-himalaya.jpg";
 import bondspotless from "@/assets/projects/bondspotless.jpg";
 import femaleGuide from "@/assets/projects/female-guide-kathmandu.jpg";
-import lakheyWears from "@/assets/projects/lakhey-wears.png";
-import leafHolidays from "@/assets/projects/leaf-holidays.png";
 import zengpt from "@/assets/projects/zengpt.png";
 import { joinParts } from "@/lib/separator";
 import type { FeaturedProject, MoreProject, Project } from "./types";
@@ -55,22 +53,6 @@ export const moreProjects: MoreProject[] = [
     description: "Real-time streaming chatbot built on the Vercel AI SDK and Gemini Flash.",
     url: "https://zengpt-ashy.vercel.app/",
     image: zengpt,
-  },
-  {
-    name: "Lakhey Wears",
-    kind: "E-commerce",
-    context: "Personal",
-    description: "Clothing storefront with product browsing, cart and secure checkout.",
-    url: "https://lakhey-wears.vercel.app",
-    image: lakheyWears,
-  },
-  {
-    name: "Leaf Holidays",
-    kind: "Travel website",
-    context: "Personal",
-    description: "Package browsing, trip booking and online payments for a travel agency.",
-    url: "https://leafholidays.vercel.app",
-    image: leafHolidays,
   },
 ];
 
